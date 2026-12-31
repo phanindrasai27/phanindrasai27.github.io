@@ -459,8 +459,16 @@ async function main() {
       .join('\n');
 
   const selected = entries(work.filter((w) => w.selected), true);
+  // the sentence on the home page names the repositories the merged changes went to,
+  // so that list is generated too: a merge in a repository the sentence does not name
+  // would make it false while the number beside it stayed right
+  const repoName = (full) => full.split('/').pop();
+  const listWords = (xs) =>
+    xs.length === 1 ? xs[0] : xs.length === 2 ? `${xs[0]} and ${xs[1]}` : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`;
   const counts = {
     mergedCount: numberWord(ossLive.merged_count).replace(/^./, (c) => c.toUpperCase()),
+    mergedNoun: ossLive.merged_count === 1 ? 'change' : 'changes',
+    mergedRepos: listWords(Object.keys(ossLive.merged).map(repoName)),
     openCount: numberWord(ossLive.open_count),
     snapshot: ossLive.snapshot,
   };
