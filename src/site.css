@@ -36,12 +36,22 @@
   --accent: #d7a15c;
   --accent-text: #c08d4e;
   --accent-dim: #6b4e29;
+  --ink-hover: #fff6e8;
+  --code-bg: #17130f;
+  --code-ink: #e3d3b9;
+  --select-bg: #3b2a15;
+  --select-ink: #f6efe2;
+  --scroll-thumb: #4a4036;
 
   --serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   --mono: "Fragment Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
   --measure: 34rem;
   --wrap: 62rem;
+
+  /* two micro steps, not five: meta for labels and numbers, note for sentences */
+  --text-meta: 0.75rem;
+  --text-note: 0.78rem;
 }
 
 *,
@@ -53,10 +63,14 @@
 html {
   color-scheme: dark;
   -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+  scrollbar-color: var(--scroll-thumb) var(--paper);
 }
 
 body {
   margin: 0;
+  overflow-x: clip;
+  caret-color: var(--accent);
   background: var(--paper);
   color: var(--ink);
   font-family: var(--serif);
@@ -70,8 +84,8 @@ body {
 }
 
 ::selection {
-  background: #3b2a15;
-  color: #f6efe2;
+  background: var(--select-bg);
+  color: var(--select-ink);
 }
 
 :focus-visible {
@@ -116,7 +130,7 @@ body {
 
 .brand {
   font-family: var(--mono);
-  font-size: 0.76rem;
+  font-size: var(--text-meta);
   letter-spacing: 0.015em;
   color: var(--ink-2);
   text-decoration: none;
@@ -130,7 +144,7 @@ body {
   flex-wrap: wrap;
   gap: 0.35rem 1.35rem;
   font-family: var(--mono);
-  font-size: 0.76rem;
+  font-size: var(--text-meta);
 }
 .nav a {
   color: var(--ink-2);
@@ -153,7 +167,7 @@ main {
 }
 .foot p {
   margin: 0 0 0.45rem;
-  font-size: 0.74rem;
+  font-size: var(--text-meta);
   color: var(--ink-2);
 }
 .foot p.dim {
@@ -198,12 +212,12 @@ h3 {
 
 h2.label {
   font-family: var(--mono);
-  font-size: 0.74rem;
-  letter-spacing: 0.05em;
+  font-size: var(--text-meta);
+  letter-spacing: 0;
   color: var(--ink-3);
   font-weight: 400;
   margin: 3.4rem 0 0.9rem;
-  text-wrap: none;
+  text-wrap: nowrap;
 }
 
 a {
@@ -215,7 +229,7 @@ a {
 }
 a:hover {
   text-decoration-color: var(--accent);
-  color: #fff6e8;
+  color: var(--ink-hover);
 }
 
 a.ext::after {
@@ -238,12 +252,12 @@ code,
 }
 
 code {
-  background: #17130f;
+  background: var(--code-bg);
   border: 0;
   border-radius: 2px;
   padding: 0.06em 0.3em;
   font-size: 0.78em;
-  color: #e3d3b9;
+  color: var(--code-ink);
 }
 
 pre {
@@ -304,7 +318,7 @@ li::marker {
   padding-left: 0.75rem;
   border-left: 1px solid var(--accent-dim);
   font-family: var(--mono);
-  font-size: 0.72rem;
+  font-size: var(--text-note);
   line-height: 1.55;
   color: var(--ink-2);
   text-align: left;
@@ -333,7 +347,7 @@ li::marker {
 
 .kicker {
   font-family: var(--mono);
-  font-size: 0.74rem;
+  font-size: var(--text-meta);
   color: var(--ink-3);
   margin: 1.05rem 0 0;
   letter-spacing: 0.015em;
@@ -386,7 +400,7 @@ main > p {
 .entries li::before {
   content: counter(entry, decimal-leading-zero);
   font-family: var(--mono);
-  font-size: 0.7rem;
+  font-size: var(--text-meta);
   color: var(--ink-3);
   padding-top: 0.42rem;
   font-variant-numeric: tabular-nums;
@@ -419,7 +433,7 @@ main > p {
 
 .limit {
   font-family: var(--mono);
-  font-size: 0.72rem;
+  font-size: var(--text-note);
   line-height: 1.6;
   color: var(--ink-3);
   margin: 0.65rem 0 0;
@@ -462,7 +476,7 @@ main > p {
 .work-item .meta p {
   margin: 0 0 0.3rem;
   font-family: var(--mono);
-  font-size: 0.7rem;
+  font-size: var(--text-meta);
   line-height: 1.6;
   color: var(--ink-3);
 }
@@ -490,7 +504,7 @@ main > p {
 }
 .repo h3 {
   font-family: var(--mono);
-  font-size: 0.72rem;
+  font-size: var(--text-meta);
   font-weight: 400;
   letter-spacing: 0.02em;
   color: var(--ink-2);
@@ -525,7 +539,7 @@ main > p {
 }
 .prs .num {
   color: var(--accent);
-  font-size: 0.76rem;
+  font-size: var(--text-meta);
   margin-right: 0.5rem;
   font-variant-numeric: tabular-nums;
 }
