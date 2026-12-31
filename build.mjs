@@ -345,35 +345,57 @@ async function main() {
 
   const oss = JSON.parse(await readFile(path.join(ROOT, 'data', 'oss.json'), 'utf8'));
 
-  // The counts are facts about GitHub, not about this file. The open rows are the
-  // only ones that can change (a merged pull request stays merged), so a build makes
-  // ten requests, not twenty-six, which stays inside the unauthenticated 60-an-hour
-  // limit even when the build runs several times in an hour. If a request fails the
-  // snapshot is used exactly as it stands and the build says so, rather than printing
-  // a number nobody checked. On 31 Dec 2026 the typed counts said sixteen and ten
-  // while FinancePy#687 had merged six hours after the snapshot was taken.
+  // The counts are facts about GitHub, not about this file, and so is the list they
+  // count. Both are fetched at build time: two search requests give the membership and
+  // the state at once, which is cheaper than re-reading ten pull requests one at a
+  // time, and it means a pull request opened by another lane appears without anyone
+  // editing data/oss.json. On 31 Dec 2026 the typed counts said sixteen and ten while
+  // FinancePy#687 had merged six hours after the snapshot, and three deepeval pull
+  // requests opened the same day were missing from the list entirely.
+  // A repository he owns is excluded, because the page is about other people's code.
+  // If a request fails the snapshot in data/oss.json is used exactly as it stands and
+  // the build says so, rather than printing a number nobody checked.
   let ossLive = oss;
   try {
-    const openRows = Object.entries(oss.open).flatMap(([repo, rows]) => rows.map((r) => ({ repo, r })));
-    const states = await Promise.all(
-      openRows.map(async ({ repo, r }) => {
-        const res = await fetch(`https://api.github.com/repos/${repo}/pulls/${r.number}`, {
-          headers: { 'user-agent': 'phanindrasai27.github.io build', accept: 'application/vnd.github+json' },
-          signal: AbortSignal.timeout(15000),
-        });
-        if (!res.ok) throw new Error(`${repo}#${r.number} returned ${res.status}`);
-        const j = await res.json();
-        return { repo, r, mergedAt: j.merged_at, state: j.state };
-      })
-    );
-    const merged = Object.fromEntries(Object.entries(oss.merged).map(([k, v]) => [k, [...v]]));
-    const open = Object.fromEntries(Object.entries(oss.open).map(([k]) => [k, []]));
-    for (const s of states) {
-      if (s.mergedAt) (merged[s.repo] ||= []).push({ ...s.r, merged_at: s.mergedAt });
-      else if (s.state === 'open') (open[s.repo] ||= []).push(s.r);
-      else console.warn(`  dropped ${s.repo}#${s.r.number}: closed without merging`);
-    }
-    for (const group of [merged, open]) for (const k of Object.keys(group)) group[k].sort((a, b) => b.number - a.number);
+    const search = async (q) => {
+      const res = await fetch(`https://api.github.com/search/issues?per_page=100&q=${encodeURIComponent(q)}`, {
+        headers: { 'user-agent': 'phanindrasai27.github.io build', accept: 'application/vnd.github+json' },
+        signal: AbortSignal.timeout(15000),
+      });
+      if (!res.ok) throw new Error(`search "${q}" returned ${res.status}`);
+      const j = await res.json();
+      if (j.total_count > j.items.length) throw new Error(`search "${q}" has ${j.total_count} results, more than one page`);
+      return j.items;
+    };
+    const [openItems, mergedItems] = await Promise.all([
+      search('author:phanindrasai27 type:pr is:open -user:phanindrasai27'),
+      search('author:phanindrasai27 type:pr is:merged -user:phanindrasai27'),
+    ]);
+    const rowOf = (it) => ({
+      repo: it.repository_url.replace(/^https:\/\/api\.github\.com\/repos\//, ''),
+      number: it.number,
+      title: it.title,
+      url: it.html_url,
+    });
+    const group = (items, previous) => {
+      const byRepo = new Map();
+      for (const it of items) {
+        const r = rowOf(it);
+        if (!byRepo.has(r.repo)) byRepo.set(r.repo, []);
+        byRepo.get(r.repo).push(r);
+      }
+      // a repository the page already carries keeps its place; a new one joins after
+      // them, larger first, so the order does not shuffle on every build
+      const kept = Object.keys(previous).filter((k) => byRepo.has(k));
+      const added = [...byRepo.keys()]
+        .filter((k) => !kept.includes(k))
+        .sort((a, b) => byRepo.get(b).length - byRepo.get(a).length || a.localeCompare(b));
+      return Object.fromEntries(
+        [...kept, ...added].map((k) => [k, byRepo.get(k).sort((a, b) => b.number - a.number)])
+      );
+    };
+    const merged = group(mergedItems, oss.merged);
+    const open = group(openItems, oss.open);
     ossLive = {
       merged,
       open,
@@ -384,7 +406,7 @@ async function main() {
       }).format(new Date()),
     };
   } catch (e) {
-    console.warn(`  pull request states not refreshed (${e.message}); using the snapshot dated ${oss.snapshot}`);
+    console.warn(`  pull requests not refreshed (${e.message}); using the snapshot dated ${oss.snapshot}`);
   }
 
   const entries = (list, showLimit) =>
