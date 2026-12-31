@@ -27,6 +27,6 @@ The journals, the daily notes and the private half of the notes stay private. Th
 
 # Corrections
 
-The prose was drafted with an assistant from the repositories' own documentation, then edited. Every claim links to the artefact that makes it checkable, and where a line here disagrees with the repository, the repository is right.
+The prose was drafted with an assistant from the repositories' own documentation, then edited. Every claim about a project links to the repository that holds it, and where a line here disagrees with the repository, the repository is right.
 
 The site's own repository is [phanindrasai27.github.io](https://github.com/phanindrasai27/phanindrasai27.github.io). Open an issue there if something is wrong.
