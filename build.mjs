@@ -279,6 +279,7 @@ function page({ title, description, body, pages, current, wide = false, kicker =
 <meta property="og:description" content="${escape(description || '')}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="${SITE}${current}">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/newsreader-roman.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 </head>
@@ -416,6 +417,17 @@ async function main() {
 ${pages.map((p) => `  <url><loc>${SITE}${p.url}</loc><lastmod>${BUILT}</lastmod></url>`).join('\n')}
 </urlset>
 `
+  );
+  await writeFile(
+    path.join(OUT, '404.html'),
+    page({
+      title: 'Not found',
+      description: 'Nothing at this address.',
+      body: `<h1 class="page-title">Nothing at this address</h1>
+<p>The page you asked for is not here. <a href="/">Start again</a>, or read <a href="/work/">the work</a>.</p>`,
+      pages,
+      current: '',
+    })
   );
   await writeFile(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
   await writeFile(path.join(OUT, '.nojekyll'), '');
