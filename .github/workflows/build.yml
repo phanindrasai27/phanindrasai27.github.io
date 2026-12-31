@@ -8,6 +8,11 @@ on:
       - 'src/**'
       - 'data/**'
       - 'build.mjs'
+  schedule:
+    # the counts on /open-source/ and the home page are fetched at build time, so a
+    # daily rebuild keeps them true on days when nothing else changes; the commit step
+    # only commits when the rebuilt pages actually differ
+    - cron: '17 3 * * *'
   workflow_dispatch:
 
 permissions:

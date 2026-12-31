@@ -17,6 +17,6 @@ Most of what I write lives in my own repositories. This page is the other half: 
 
 :: How to read this
 
-Sixteen merged and ten open, read from GitHub on 31 December 2026. The counts are a snapshot and the links are the record: if a line here disagrees with the pull request, the pull request is right.
+{{mergedCount}} merged and {{openCount}} open, read from GitHub on {{snapshot}}. The counts are a snapshot and the links are the record: if a line here disagrees with the pull request, the pull request is right.
 
 Two repositories were tried and left alone. sqlglot and hono keep pull requests to collaborators, so the patches sit on forks instead of in the queue.

@@ -58,7 +58,19 @@ function unquote(v) {
 const escape = (s) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-const state = { notes: [], sidenotes: 0 };
+const state = { notes: [], sidenotes: 0, inlineVars: {} };
+
+const ONES = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine',
+  'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen',
+  'eighteen', 'nineteen'];
+const TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+
+// the page writes its numbers as words, so the build has to as well
+function numberWord(n) {
+  if (n < 20) return ONES[n];
+  if (n < 100) return TENS[Math.floor(n / 10)] + (n % 10 ? '-' + ONES[n % 10] : '');
+  return String(n);
+}
 
 function inline(text) {
   const tokens = [];
@@ -68,6 +80,12 @@ function inline(text) {
   };
 
   let s = text;
+
+  // {{word}} inside a sentence: values only, never HTML, so they can be escaped
+  s = s.replace(/\{\{(\w+)\}\}/g, (m, k) => {
+    const v = state.inlineVars?.[k];
+    return typeof v === 'string' && !v.includes('<') ? v : m;
+  });
 
   // code spans first, so nothing inside them is touched
   s = s.replace(/`([^`]+)`/g, (_, code) => hold(`<code>${escape(code)}</code>`));
@@ -244,6 +262,7 @@ function footnotes() {
 
 function render(src, vars = {}) {
   state.notes = [];
+  state.inlineVars = vars;
   for (const m of src.matchAll(/^\[\^([a-z0-9-]+)\]:\s*(.*)$/gim)) {
     state.notes.push({ id: m[1], text: m[2] });
   }
@@ -326,6 +345,48 @@ async function main() {
 
   const oss = JSON.parse(await readFile(path.join(ROOT, 'data', 'oss.json'), 'utf8'));
 
+  // The counts are facts about GitHub, not about this file. The open rows are the
+  // only ones that can change (a merged pull request stays merged), so a build makes
+  // ten requests, not twenty-six, which stays inside the unauthenticated 60-an-hour
+  // limit even when the build runs several times in an hour. If a request fails the
+  // snapshot is used exactly as it stands and the build says so, rather than printing
+  // a number nobody checked. On 31 Dec 2026 the typed counts said sixteen and ten
+  // while FinancePy#687 had merged six hours after the snapshot was taken.
+  let ossLive = oss;
+  try {
+    const openRows = Object.entries(oss.open).flatMap(([repo, rows]) => rows.map((r) => ({ repo, r })));
+    const states = await Promise.all(
+      openRows.map(async ({ repo, r }) => {
+        const res = await fetch(`https://api.github.com/repos/${repo}/pulls/${r.number}`, {
+          headers: { 'user-agent': 'phanindrasai27.github.io build', accept: 'application/vnd.github+json' },
+          signal: AbortSignal.timeout(15000),
+        });
+        if (!res.ok) throw new Error(`${repo}#${r.number} returned ${res.status}`);
+        const j = await res.json();
+        return { repo, r, mergedAt: j.merged_at, state: j.state };
+      })
+    );
+    const merged = Object.fromEntries(Object.entries(oss.merged).map(([k, v]) => [k, [...v]]));
+    const open = Object.fromEntries(Object.entries(oss.open).map(([k]) => [k, []]));
+    for (const s of states) {
+      if (s.mergedAt) (merged[s.repo] ||= []).push({ ...s.r, merged_at: s.mergedAt });
+      else if (s.state === 'open') (open[s.repo] ||= []).push(s.r);
+      else console.warn(`  dropped ${s.repo}#${s.r.number}: closed without merging`);
+    }
+    for (const group of [merged, open]) for (const k of Object.keys(group)) group[k].sort((a, b) => b.number - a.number);
+    ossLive = {
+      merged,
+      open,
+      merged_count: Object.values(merged).reduce((n, v) => n + v.length, 0),
+      open_count: Object.values(open).reduce((n, v) => n + v.length, 0),
+      snapshot: new Intl.DateTimeFormat('en-GB', {
+        day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata',
+      }).format(new Date()),
+    };
+  } catch (e) {
+    console.warn(`  pull request states not refreshed (${e.message}); using the snapshot dated ${oss.snapshot}`);
+  }
+
   const entries = (list, showLimit) =>
     `<ol class="entries">\n` +
     list
@@ -359,6 +420,7 @@ async function main() {
 
   const prList = (group) =>
     Object.entries(group)
+      .filter(([, rows]) => rows.length)
       .map(
         ([repo, rows]) => `<div class="repo">
   <h3>${escape(repo)} <span class="n">· ${rows.length}</span></h3>
@@ -375,15 +437,18 @@ async function main() {
       .join('\n');
 
   const selected = entries(work.filter((w) => w.selected), true);
+  const counts = {
+    mergedCount: numberWord(ossLive.merged_count).replace(/^./, (c) => c.toUpperCase()),
+    openCount: numberWord(ossLive.open_count),
+    snapshot: ossLive.snapshot,
+  };
   const extra = {
-    '/': { selected },
+    '/': { selected, ...counts },
     '/work/': { all: workSections },
     '/open-source/': {
-      merged: prList(oss.merged),
-      open: prList(oss.open),
-      mergedCount: oss.merged_count,
-      openCount: oss.open_count,
-      snapshot: oss.snapshot,
+      merged: prList(ossLive.merged),
+      open: prList(ossLive.open),
+      ...counts,
     },
   };
 
