@@ -19,4 +19,4 @@ Eleven repositories, one habit: a result says what it measured, over what, and w
 
 :: Record
 
-Sixteen changes merged into other people's projects in December, in FinancePy, pypdf and inspect_ai, and ten more open for review. [The record](/open-source/)
+Sixteen changes merged into other people's projects so far, in FinancePy, pypdf and inspect_ai, and ten more open for review. [The record](/open-source/)
