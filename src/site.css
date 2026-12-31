@@ -41,17 +41,28 @@
   --code-ink: #e3d3b9;
   --select-bg: #3b2a15;
   --select-ink: #f6efe2;
-  --scroll-thumb: #4a4036;
+  --scroll-thumb: #6b5c4a;
 
   --serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   --mono: "Fragment Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
-  --measure: 34rem;
+  /* 30rem, not 34: measured with a Range, the widest running line at 34rem was
+     81 characters (the face is narrow, so a 544px column holds more than 75).
+     30rem is the widest column where no page exceeds 75 on any line. */
+  --measure: 30rem;
   --wrap: 62rem;
 
-  /* two micro steps, not five: meta for labels and numbers, note for sentences */
+  /* Two micro steps, and they are two different jobs, so the step is one the
+     eye can see: 12px for markers (labels, nav, meta rows, numbers) and 14px
+     for sentences (the "cannot see" captions, margin notes, footer prose).
+     12 and 14 are 2px apart, which clears the "nothing within a pixel" rule;
+     the earlier 12/12.48 pair did not, and read as one size doing three jobs.
+     Tracking stays at 0 on the labels: mono is this site's metadata face, used
+     for every piece of metadata on every page, so it is a system rather than a
+     costume on an ordinary label. The label is separated from the headings it
+     introduces by colour (ink-2), not by size or letter-spacing. */
   --text-meta: 0.75rem;
-  --text-note: 0.78rem;
+  --text-note: 0.875rem;
 }
 
 *,
@@ -63,13 +74,11 @@
 html {
   color-scheme: dark;
   -webkit-text-size-adjust: 100%;
-  overflow-x: clip;
   scrollbar-color: var(--scroll-thumb) var(--paper);
 }
 
 body {
   margin: 0;
-  overflow-x: clip;
   caret-color: var(--accent);
   background: var(--paper);
   color: var(--ink);
@@ -172,6 +181,10 @@ main {
 }
 .foot p.dim {
   color: var(--ink-3);
+  /* the footer sentence is prose, so it is set in the reading face at the note
+     size. Mono in the footer is kept for the address line, which is data. */
+  font-family: var(--serif);
+  font-size: var(--text-note);
 }
 .foot a {
   color: inherit;
@@ -214,7 +227,9 @@ h2.label {
   font-family: var(--mono);
   font-size: var(--text-meta);
   letter-spacing: 0;
-  color: var(--ink-3);
+  /* ink-2, not ink-3: a label introduces the headings under it, so it has to
+     outrank them. At 12px it can no longer outrank them by size. */
+  color: var(--ink-2);
   font-weight: 400;
   margin: 3.4rem 0 0.9rem;
   text-wrap: nowrap;
@@ -424,7 +439,9 @@ main > p {
   color: var(--ink-2);
   font-size: 1rem;
   line-height: 1.5;
-  max-width: 40rem;
+  /* the same measure as the prose: a claim is a running line, and at 40rem it
+     ran to 88 characters on the home page. */
+  max-width: var(--measure);
 }
 
 .entries .limit {
@@ -432,9 +449,11 @@ main > p {
 }
 
 .limit {
+  /* mono here is a decision, not a leftover: a limit line is data about the
+     claim above it (68 changes, 113 tests, 706 answers), not prose, so it keeps
+     the metadata face. The footer sentence is prose and does not. */
   font-family: var(--mono);
-  font-size: var(--text-note);
-  line-height: 1.6;
+  font-size: var(--text-note);  line-height: 1.6;
   color: var(--ink-3);
   margin: 0.65rem 0 0;
   max-width: 38rem;
@@ -532,6 +551,9 @@ main > p {
 .prs a {
   text-decoration: none;
   color: var(--ink);
+  /* a long unbroken PR title wraps here instead of running off the page; there
+     is no overflow-x: clip to hide it any more, and hiding it was the bug. */
+  overflow-wrap: anywhere;
 }
 .prs a:hover {
   text-decoration: underline;

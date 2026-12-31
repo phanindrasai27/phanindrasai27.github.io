@@ -9,4 +9,4 @@ year: 2026
 claim: Save what you share into a library you own.
 cannot_see: much. There is no instrumented test, and the README says so.
 ---
-Android link capture into a searchable local library, with optional Markdown sync to a repository you own. Built for one person's phone.
+Android link capture into a searchable local library, with optional Markdown sync to a repository you own. Built for one person’s phone.
