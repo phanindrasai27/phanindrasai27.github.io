@@ -5,7 +5,7 @@ order: 10
 selected: false
 lang: Kotlin
 year: 2026
-limit_src: README.md
+limit_src: protocols/DAY-DESIGN.md
 claim: Offline Android planner for your day and workout, with evidence strength for each habit.
 cannot_see: whether you did it. It does not track you and is not medical advice.
 ---
