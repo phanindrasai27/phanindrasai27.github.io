@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Builds the site from the markdown in content/ into docs/.
+ * Builds the site from the markdown in content/ into the repository root.
  *
  * No dependencies. Markdown in, static HTML out.
  *   content/*.md        pages
@@ -9,6 +9,7 @@
  */
 
 import { readFile, writeFile, mkdir, readdir, copyFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 import path from 'node:path';
 
 const ROOT = path.dirname(new URL(import.meta.url).pathname);
@@ -16,6 +17,24 @@ const CONTENT = path.join(ROOT, 'content');
 const OUT = ROOT; // GitHub Pages serves this repository from its root
 const SITE = 'https://phanindrasai27.github.io';
 const BUILT = new Date().toISOString().slice(0, 10);
+
+/* --------------------------------------------------------------- the three values
+   These are the only things on the site a person has to type, because nobody else
+   holds them: his public email, his LinkedIn profile, and the resume file. Fill one
+   in here and it appears in the footer, in the links under the home page name, and
+   in the About contact line. Leave it empty and no link is shown, rather than a
+   dead one. The resume link appears by itself when assets/resume.pdf exists. */
+const EMAIL = '';
+const LINKEDIN = '';
+const RESUME = 'assets/resume.pdf';
+
+const GITHUB = 'https://github.com/phanindrasai27';
+const OG_IMAGE = '/assets/og-image.png';
+
+/* The order the merged record is grouped in: the strongest outside proof first.
+   A repository not named here joins after these, largest first, so the page does
+   not reshuffle on every build. */
+const REPO_ORDER = ['UKGovernmentBEIS/inspect_ai', 'py-pdf/pypdf', 'FinancePy-Org/FinancePy'];
 
 /* ------------------------------------------------------------------ frontmatter */
 
@@ -207,7 +226,9 @@ function blocks(src, vars = {}) {
       while (i < lines.length && !/^```/.test(lines[i])) code.push(lines[i++]);
       i++;
       out.push(
-        `<pre${lang ? ` data-lang="${lang}"` : ''}><code>${escape(code.join('\n'))}</code></pre>`
+        // tabindex, because a code block that scrolls has to be reachable by
+        // keyboard: axe flags a scrollable region nobody can focus
+        `<pre${lang ? ` data-lang="${lang}"` : ''} tabindex="0"><code>${escape(code.join('\n'))}</code></pre>`
       );
       continue;
     }
@@ -283,8 +304,42 @@ function nav(pages, current) {
     .join('');
 }
 
-function page({ title, description, body, pages, current, wide = false, kicker = '' }) {
-  const full = title ? `${title} — Phanindra Sai Bollarapu` : 'Phanindra Sai Bollarapu';
+/* One list, used in the footer and under the home page name, so a link is added
+   in one place. Anything not filled in is simply absent. */
+function contactLinks(extraClass = '') {
+  const items = [`<a class="ext" href="${GITHUB}">GitHub</a>`];
+  if (LINKEDIN) items.push(`<a class="ext" href="${LINKEDIN}">LinkedIn</a>`);
+  if (EMAIL) items.push(`<a href="mailto:${EMAIL}">Email</a>`);
+  if (existsSync(path.join(ROOT, RESUME))) items.push(`<a href="/${RESUME}">Resume</a>`);
+  return `<ul class="links${extraClass ? ' ' + extraClass : ''}">${items
+    .map((a) => `<li>${a}</li>`)
+    .join('')}</ul>`;
+}
+
+function structuredData() {
+  const person = {
+    '@type': 'Person',
+    name: 'Phanindra Sai Bollarapu',
+    url: `${SITE}/`,
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Chennai',
+      addressRegion: 'Tamil Nadu',
+      addressCountry: 'IN',
+    },
+    knowsAbout: ['Analytics', 'Product', 'Applied AI', 'Retrieval evaluation', 'AI agents'],
+    sameAs: [GITHUB, LINKEDIN].filter(Boolean),
+  };
+  const ld = { '@context': 'https://schema.org', '@type': 'ProfilePage', mainEntity: person };
+  return `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>`;
+}
+
+function page({ title, description, body, pages, current, wide = false, home = false }) {
+  // the home title has to say what he does: a name alone tells a search result nothing
+  const full = title
+    ? `${title} · Phanindra Sai Bollarapu`
+    : 'Phanindra Sai Bollarapu · Analytics, product and applied AI';
+  const canonical = `${SITE}${current}`;
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -294,14 +349,25 @@ function page({ title, description, body, pages, current, wide = false, kicker =
 <meta name="description" content="${escape(description || '')}">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0e0c0a">
+<link rel="canonical" href="${canonical}">
 <meta property="og:title" content="${escape(full)}">
 <meta property="og:description" content="${escape(description || '')}">
 <meta property="og:type" content="website">
-<meta property="og:url" content="${SITE}${current}">
+<meta property="og:url" content="${canonical}">
+<meta property="og:site_name" content="Phanindra Sai Bollarapu">
+<meta property="og:image" content="${SITE}${OG_IMAGE}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Phanindra Sai Bollarapu · Analytics, product and applied AI · Chennai">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${escape(full)}">
+<meta name="twitter:description" content="${escape(description || '')}">
+<meta name="twitter:image" content="${SITE}${OG_IMAGE}">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/newsreader-roman.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
-</head>
+${home ? structuredData() + '\n' : ''}</head>
 <body${wide ? ' class="is-home"' : ''}>
 <a class="skip" href="#main">Skip to text</a>
 <header class="head wrap">
@@ -312,7 +378,8 @@ function page({ title, description, body, pages, current, wide = false, kicker =
 ${body}
 </main>
 <footer class="foot wrap">
-  <p class="mono">Chennai, India · <a class="ext" href="https://github.com/phanindrasai27">github.com/phanindrasai27</a></p>
+  <p class="mono">Chennai, India</p>
+  ${contactLinks('foot-links')}
   <p class="dim">Set in Newsreader and Fragment Mono. Markdown in, HTML out. No analytics, no cookies. <a href="/colophon/">Colophon</a></p>
 </footer>
 </body>
@@ -355,11 +422,21 @@ async function main() {
   // A repository he owns is excluded, because the page is about other people's code.
   // If a request fails the snapshot in data/oss.json is used exactly as it stands and
   // the build says so, rather than printing a number nobody checked.
+  //
+  // Two things keep the fallback honest: the token (an unauthenticated search is
+  // limited to 10 requests a minute per address, and a rate-limited call is exactly
+  // the failure this catches), and the write-back below, so the snapshot is never
+  // older than the last good read instead of never being updated at all.
+  const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || '';
   let ossLive = oss;
   try {
     const search = async (q) => {
       const res = await fetch(`https://api.github.com/search/issues?per_page=100&q=${encodeURIComponent(q)}`, {
-        headers: { 'user-agent': 'phanindrasai27.github.io build', accept: 'application/vnd.github+json' },
+        headers: {
+          'user-agent': 'phanindrasai27.github.io build',
+          accept: 'application/vnd.github+json',
+          ...(token ? { authorization: `Bearer ${token}` } : {}),
+        },
         signal: AbortSignal.timeout(15000),
       });
       if (!res.ok) throw new Error(`search "${q}" returned ${res.status}`);
@@ -377,34 +454,43 @@ async function main() {
       title: it.title,
       url: it.html_url,
     });
-    const group = (items, previous) => {
+    const group = (items) => {
       const byRepo = new Map();
       for (const it of items) {
         const r = rowOf(it);
         if (!byRepo.has(r.repo)) byRepo.set(r.repo, []);
         byRepo.get(r.repo).push(r);
       }
-      // a repository the page already carries keeps its place; a new one joins after
-      // them, larger first, so the order does not shuffle on every build
-      const kept = Object.keys(previous).filter((k) => byRepo.has(k));
-      const added = [...byRepo.keys()]
-        .filter((k) => !kept.includes(k))
-        .sort((a, b) => byRepo.get(b).length - byRepo.get(a).length || a.localeCompare(b));
-      return Object.fromEntries(
-        [...kept, ...added].map((k) => [k, byRepo.get(k).sort((a, b) => b.number - a.number)])
+      // the order is stated once, in REPO_ORDER; anything else follows, larger first,
+      // so the page does not reshuffle on every build
+      const rank = (k) => {
+        const i = REPO_ORDER.indexOf(k);
+        return i === -1 ? REPO_ORDER.length : i;
+      };
+      const keys = [...byRepo.keys()].sort(
+        (a, b) => rank(a) - rank(b) || byRepo.get(b).length - byRepo.get(a).length || a.localeCompare(b)
       );
+      return Object.fromEntries(keys.map((k) => [k, byRepo.get(k).sort((a, b) => b.number - a.number)]));
     };
-    const merged = group(mergedItems, oss.merged);
-    const open = group(openItems, oss.open);
+    const merged = group(mergedItems);
+    const open = group(openItems);
     ossLive = {
-      merged,
-      open,
+      snapshot: BUILT,
       merged_count: Object.values(merged).reduce((n, v) => n + v.length, 0),
       open_count: Object.values(open).reduce((n, v) => n + v.length, 0),
-      snapshot: new Intl.DateTimeFormat('en-GB', {
-        day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata',
-      }).format(new Date()),
+      merged,
+      open,
     };
+
+    // the snapshot is written after every good read, so the fallback below can only
+    // ever be one failed request old, never one release old
+    const target = path.join(ROOT, 'data', 'oss.json');
+    const next = JSON.stringify(ossLive, null, 2) + '\n';
+    const previous = await readFile(target, 'utf8').catch(() => '');
+    if (previous !== next) {
+      await writeFile(target, next);
+      console.log(`  data/oss.json updated: ${ossLive.merged_count} merged, ${ossLive.open_count} open`);
+    }
   } catch (e) {
     console.warn(`  pull requests not refreshed (${e.message}); using the snapshot dated ${oss.snapshot}`);
   }
@@ -440,6 +526,12 @@ async function main() {
     )
     .join('\n');
 
+  // the row of links at the top of /work/, generated from the same list, so it cannot
+  // fall out of step with the sections under it
+  const jump = `<nav class="jump" aria-label="Projects">
+${work.map((w) => `<a href="#${w.slug}">${escape(w.name)}</a>`).join('\n')}
+</nav>`;
+
   const prList = (group) =>
     Object.entries(group)
       .filter(([, rows]) => rows.length)
@@ -458,34 +550,50 @@ async function main() {
       )
       .join('\n');
 
-  const selected = entries(work.filter((w) => w.selected), true);
+  // three on the home page, in the order stated here, led by the one with the demo
+  const selected = entries(
+    work.filter((w) => w.selected).sort((a, b) => (a.selected_order ?? a.order) - (b.selected_order ?? b.order)),
+    true
+  );
+
   // the sentence on the home page names the repositories the merged changes went to,
   // so that list is generated too: a merge in a repository the sentence does not name
   // would make it false while the number beside it stayed right
   const repoName = (full) => full.split('/').pop();
   const listWords = (xs) =>
     xs.length === 1 ? xs[0] : xs.length === 2 ? `${xs[0]} and ${xs[1]}` : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`;
+  const displayDate = (iso) =>
+    new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(
+      new Date(`${iso}T00:00:00Z`)
+    );
   const counts = {
     mergedCount: numberWord(ossLive.merged_count).replace(/^./, (c) => c.toUpperCase()),
     mergedNoun: ossLive.merged_count === 1 ? 'change' : 'changes',
     mergedRepos: listWords(Object.keys(ossLive.merged).map(repoName)),
-    openCount: numberWord(ossLive.open_count),
-    snapshot: ossLive.snapshot,
+    repoWord: numberWord(work.length),
+    repoWordCap: numberWord(work.length).replace(/^./, (c) => c.toUpperCase()),
+    snapshot: displayDate(ossLive.snapshot),
   };
   const extra = {
     '/': { selected, ...counts },
-    '/work/': { all: workSections },
-    '/open-source/': {
-      merged: prList(ossLive.merged),
-      open: prList(ossLive.open),
-      ...counts,
+    '/work/': { all: workSections, jump, ...counts },
+    '/open-source/': { merged: prList(ossLive.merged), ...counts },
+    '/about/': {
+      contact: `<div class="page-aside">\n  <p class="aside-label">Contact</p>\n  ${contactLinks()}\n</div>`,
     },
   };
 
   for (const p of pages) {
     const hero =
       p.data.layout === 'home' && p.data.name
-        ? `<header class="hero">\n  <h1 class="site-name">${inline(p.data.name)}</h1>\n  ${p.data.kicker ? `<p class="kicker">${inline(p.data.kicker)}</p>` : ''}\n</header>\n`
+        ? `<header class="hero">
+  <h1 class="site-name">${inline(p.data.name)}</h1>
+  <div class="hero-side">
+    ${p.data.kicker ? `<p class="kicker">${inline(p.data.kicker)}</p>` : ''}
+    ${contactLinks()}
+  </div>
+</header>
+`
         : `<h1 class="page-title">${inline(p.data.title)}</h1>\n`;
     const bodyHtml = hero + render(p.body, extra[p.url] || {});
     const html = page({
@@ -495,7 +603,7 @@ async function main() {
       pages,
       current: p.url,
       wide: p.data.layout === 'home',
-      kicker: p.data.kicker || '',
+      home: p.url === '/',
     });
     const dir = p.slug === 'index' ? OUT : path.join(OUT, p.slug);
     await mkdir(dir, { recursive: true });
