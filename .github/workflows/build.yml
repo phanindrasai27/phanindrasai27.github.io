@@ -26,7 +26,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
+      # GITHUB_TOKEN is what keeps this build from being rate limited: an
+      # unauthenticated search allows 10 requests a minute per address, and a
+      # rate-limited read is the failure that used to republish old counts
       - run: node build.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Commit the rebuilt pages
         run: |
           git config user.name "github-actions[bot]"
