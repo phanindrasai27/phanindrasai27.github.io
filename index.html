@@ -48,60 +48,25 @@
 <h2 class="label">Selected work</h2>
 <ol class="entries">
 <li>
-  <a class="entry" href="/work/#basis">
-    <h3>basis</h3>
-    <p class="claim">One record for one claim: what it rests on, what it covered, and what it cannot see.</p>
+  <a class="entry" href="/work/#trueline">
+    <h3>trueline</h3>
+    <p class="claim">Fails your CI build when a change makes search or RAG retrieval worse, and says why.</p>
   </a>
-  <p class="limit"><span>cannot see</span> it measures nothing by itself. A claim is only as good as the check that wrote it.</p>
+  <p class="limit"><span>cannot see</span> whether your retrieval was good to begin with. It scores retrieval, not answers.</p>
 </li>
 <li>
   <a class="entry" href="/work/#precedent">
     <h3>precedent</h3>
-    <p class="claim">One wrong turn, frozen into a case that replays on every change.</p>
+    <p class="claim">Turns an agent’s past mistake into a check that runs again on every change.</p>
   </a>
-  <p class="limit"><span>cannot see</span> a correct answer from a wrong one on data it has not seen. It is a regression harness, not an oracle.</p>
-</li>
-<li>
-  <a class="entry" href="/work/#trueline">
-    <h3>trueline</h3>
-    <p class="claim">A gate that fails a build when retrieval got worse.</p>
-  </a>
-  <p class="limit"><span>cannot see</span> whether your retrieval is good. It catches a change that made it worse.</p>
+  <p class="limit"><span>cannot see</span> whether a new answer is correct. It needs the source documents to stay frozen.</p>
 </li>
 <li>
   <a class="entry" href="/work/#undone">
     <h3>undone</h3>
-    <p class="claim">Changes that real projects merged, then reverted, as a corpus to test a checker against.</p>
+    <p class="claim">68 code changes that were merged then reverted, plus 54 controls, to test review tools.</p>
   </a>
-  <p class="limit"><span>cannot see</span> the reverts git does not name. Three in ten reverted commits carry no line the harness can follow.</p>
-</li>
-<li>
-  <a class="entry" href="/work/#swarmtest">
-    <h3>swarmtest</h3>
-    <p class="claim">Evidence before a maintainer accepts a generated test.</p>
-  </a>
-  <p class="limit"><span>cannot see</span> whether mutation gates improve real test suites. The demo tests the harness, not the method.</p>
-</li>
-<li>
-  <a class="entry" href="/work/#forward-deployed-engineer">
-    <h3>forward-deployed-engineer</h3>
-    <p class="claim">A practice range for the six ways a deployment actually fails.</p>
-  </a>
-  <p class="limit"><span>cannot see</span> a person. Six exercises are six exercises; the range drills a habit, it does not certify one.</p>
-</li>
-<li>
-  <a class="entry" href="/work/#two-answers">
-    <h3>two-answers</h3>
-    <p class="claim">Does a checker accept a correct answer it did not write?</p>
-  </a>
-  <p class="limit"><span>cannot see</span> truth. A downvote measures fit between an answer and its readers, and 65% of the wrong answers were correct in substance.</p>
-</li>
-<li>
-  <a class="entry" href="/work/#cadence">
-    <h3>cadence</h3>
-    <p class="claim">The day, and the training session in it, planned on the phone with no network.</p>
-  </a>
-  <p class="limit"><span>cannot see</span> whether you moved. It does not watch you, and the evidence tiers are a reading of the literature, not a clinician’s.</p>
+  <p class="limit"><span>cannot see</span> reverts that don’t name the commit they undo. Python only.</p>
 </li>
 </ol>
 <h2 class="label">A change that breaks search</h2>

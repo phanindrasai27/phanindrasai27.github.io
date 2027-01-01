@@ -52,23 +52,23 @@
 </nav>
 <section class="work-item" id="basis">
   <h2>basis</h2>
-  <p class="claim">One record for one claim: what it rests on, what it covered, and what it cannot see.</p>
+  <p class="claim">One JSON file per claim: what was checked, what was missed, what would prove it wrong.</p>
   <p>A green result is a claim, and a claim can be true of what was measured while saying something wider. <code>basis</code> is the smallest thing that stops that: one JSON file per claim, carrying a coverage number, a blind spot and a falsifier, plus a reader that answers a set of them with <code>holds</code>, <code>refuted</code> or <code>incomplete</code>.</p>
 <p>It is a standard, not a monorepo. Tools keep their own code, their own tests and their own release. They write a claim set, and one reader answers across all of them.</p>
-  <p class="limit"><span>cannot see</span> it measures nothing by itself. A claim is only as good as the check that wrote it.</p>
+  <p class="limit"><span>cannot see</span> whether the check was any good. It records a claim and measures nothing.</p>
   <div class="meta">
     <p>Python · 2026</p>
-    <p>a standard, 113 tests</p>
+    <p>a standard</p>
     <p><a class="ext" href="https://github.com/phanindrasai27/basis">phanindrasai27/basis</a></p>
   </div>
 </section>
 <section class="work-item" id="precedent">
   <h2>precedent</h2>
-  <p class="claim">One wrong turn, frozen into a case that replays on every change.</p>
+  <p class="claim">Turns an agent’s past mistake into a check that runs again on every change.</p>
   <p>Your agent got something wrong once. You fixed it. Nothing stops it coming back.</p>
 <p><code>precedent</code> takes the transcript of that turn, freezes it as a case, and replays the case against the agent on every change. Keyless, no model, no network, standard library only.</p>
 <p>It is built for the failure that is hardest to notice: an answer that is fluent, cites a real passage, and is wrong. Nothing crashes, no test fails, and a person reading it nods.</p>
-  <p class="limit"><span>cannot see</span> a correct answer from a wrong one on data it has not seen. It is a regression harness, not an oracle.</p>
+  <p class="limit"><span>cannot see</span> whether a new answer is correct. It needs the source documents to stay frozen.</p>
   <div class="meta">
     <p>Python · 2026</p>
     <p>keyless, standard library</p>
@@ -77,35 +77,35 @@
 </section>
 <section class="work-item" id="trueline">
   <h2>trueline</h2>
-  <p class="claim">A gate that fails a build when retrieval got worse.</p>
+  <p class="claim">Fails your CI build when a change makes search or RAG retrieval worse, and says why.</p>
   <p>You change a chunker, re-import a folder, or add a week of meeting notes, and search gets quietly worse. No error, no failing test, nothing in the logs. The first you hear about it is someone who could not find a note they know exists.</p>
 <p><code>trueline</code> records a baseline of the questions your corpus can answer, re-runs them on every change, and exits 1 with the cause and the fix when one stops working. No key, no model, no network. It ships as a package:</p>
 <pre data-lang="console" tabindex="0"><code>pip install trueline-gate</code></pre>
-  <p class="limit"><span>cannot see</span> whether your retrieval is good. It catches a change that made it worse.</p>
+  <p class="limit"><span>cannot see</span> whether your retrieval was good to begin with. It scores retrieval, not answers.</p>
   <div class="meta">
     <p>Python · 2026</p>
-    <p>v0.4.2 on PyPI</p>
+    <p>v0.6.2 in the repository, 0.4.2 on PyPI</p>
     <p><a class="ext" href="https://github.com/phanindrasai27/trueline">phanindrasai27/trueline</a> · <a class="ext" href="https://pypi.org/project/trueline-gate/">trueline-gate on PyPI</a></p>
   </div>
 </section>
 <section class="work-item" id="undone">
   <h2>undone</h2>
-  <p class="claim">Changes that real projects merged, then reverted, as a corpus to test a checker against.</p>
+  <p class="claim">68 code changes that were merged then reverted, plus 54 controls, to test review tools.</p>
   <p>68 reverted changes and 54 controls from 11 Python repositories. Every fixture is a commit that passed review, passed CI, landed on the default branch, and was later reverted by a commit whose body names it. The project’s own history states the verdict, so the ground truth is a fact in git rather than an opinion about what bad code looks like.</p>
 <p>Point a linter, a review agent or a grader at it, then count both sides: would it have stopped the change, and would it have stayed quiet on the controls?</p>
-  <p class="limit"><span>cannot see</span> the reverts git does not name. Three in ten reverted commits carry no line the harness can follow.</p>
+  <p class="limit"><span>cannot see</span> reverts that don’t name the commit they undo. Python only.</p>
   <div class="meta">
     <p>Python · 2026</p>
-    <p>68 changes, 54 controls</p>
+    <p>11 Python repositories</p>
     <p><a class="ext" href="https://github.com/phanindrasai27/undone">phanindrasai27/undone</a></p>
   </div>
 </section>
 <section class="work-item" id="swarmtest">
   <h2>swarmtest</h2>
-  <p class="claim">Evidence before a maintainer accepts a generated test.</p>
+  <p class="claim">Checks whether a generated test catches planted bugs before you accept it.</p>
   <p><code>swarmtest</code> plans the work, runs each candidate test in its own git worktree, checks it with the combined suite, and then measures whether it fails against deliberate small code changes.</p>
 <p>Each ticket gets a recorded accept or reject, instead of every generated file counting as a success.</p>
-  <p class="limit"><span>cannot see</span> whether mutation gates improve real test suites. The demo tests the harness, not the method.</p>
+  <p class="limit"><span>cannot see</span> whether the method improves real test suites. The demo only tests the harness.</p>
   <div class="meta">
     <p>Python · 2026</p>
     <p>harness</p>
@@ -114,11 +114,11 @@
 </section>
 <section class="work-item" id="forward-deployed-engineer">
   <h2>forward-deployed-engineer</h2>
-  <p class="claim">A practice range for the six ways a deployment actually fails.</p>
+  <p class="claim">Six offline drills for the ways customer deployments break, with a scorer.</p>
   <p>The customer’s data, the eval, the silent upstream change, the handover, the MCP server that writes to their records, and the demo. Each exercise ships messy data with ground truth, a referee that scores your implementation offline in seconds, a reference solution that passes, and a naive solution that fails a declared set of checks.</p>
 <p>42 checks, of which the naive solutions fail 30. One command re-proves all of it with no model, no key and no network.</p>
 <pre data-lang="console" tabindex="0"><code>python3 -m range verify</code></pre>
-  <p class="limit"><span>cannot see</span> a person. Six exercises are six exercises; the range drills a habit, it does not certify one.</p>
+  <p class="limit"><span>cannot see</span> the person. Six drills build a habit and certify nobody.</p>
   <div class="meta">
     <p>Python · 2026</p>
     <p>42 checks</p>
@@ -127,10 +127,10 @@
 </section>
 <section class="work-item" id="two-answers">
   <h2>two-answers</h2>
-  <p class="claim">Does a checker accept a correct answer it did not write?</p>
+  <p class="claim">Tests whether an answer checker accepts correct answers and rejects bad ones.</p>
   <p>A corpus of 706 answers to 300 real questions, with two or three answers by different people for each, so a checker can be measured on the question that matters rather than on agreement with one reference.</p>
 <p>On this corpus a keyless checker catches 70.1% of the downvoted answers and rejects half the correct ones. That is what a keyless check does on answers it did not write, and it is the number the corpus exists to produce.</p>
-  <p class="limit"><span>cannot see</span> truth. A downvote measures fit between an answer and its readers, and 65% of the wrong answers were correct in substance.</p>
+  <p class="limit"><span>cannot see</span> truth. “Wrong” means downvoted, and a second pass found 65% of those correct.</p>
   <div class="meta">
     <p>Python · 2026</p>
     <p>706 answers</p>
@@ -139,10 +139,10 @@
 </section>
 <section class="work-item" id="github-talker">
   <h2>github-talker</h2>
-  <p class="claim">Ask a codebase a question, get an answer that cites line numbers.</p>
+  <p class="claim">Ask about a public GitHub repository and get answers that cite lines.</p>
   <p>Hybrid semantic and lexical retrieval over any public repository: line-aware chunking, embeddings and symbol scoring together, streamed answers with clickable citations, and an architectural summary you can export.</p>
 <p>Model calls stay server-side. The app is Next.js and TypeScript.</p>
-  <p class="limit"><span>cannot see</span> the files it did not index. The architecture it describes is only as good as what got in.</p>
+  <p class="limit"><span>cannot see</span> the files it did not index.</p>
   <div class="meta">
     <p>TypeScript · 2026</p>
     <p>Next.js</p>
@@ -151,9 +151,9 @@
 </section>
 <section class="work-item" id="twice">
   <h2>twice</h2>
-  <p class="claim">Is a reported repeat-run result inside the interval its own repeats support?</p>
+  <p class="claim">Re-runs an evaluation and fails CI if the published pass count does not hold.</p>
   <p><code>twice</code> reruns an evaluation command, records the count, the spread across runs and which task IDs changed verdict, and returns an exit code CI can use. It calls no models and needs no keys.</p>
-  <p class="limit"><span>cannot see</span> whether the task set, the model or the study design is any good. It checks a count.</p>
+  <p class="limit"><span>cannot see</span> whether the task set is any good. It checks a count.</p>
   <div class="meta">
     <p>Rust · 2026</p>
     <p>CI exit codes</p>
@@ -162,11 +162,11 @@
 </section>
 <section class="work-item" id="cadence">
   <h2>cadence</h2>
-  <p class="claim">The day, and the training session in it, planned on the phone with no network.</p>
+  <p class="claim">Offline Android planner for your day and workout, with evidence strength for each habit.</p>
   <p>Open it and the day is already planned from the hour you wake and the hour you go to bed: the light, the last coffee, the session, the walk, the wind-down. The session moves, and a runner walks you through it one set at a time.</p>
 <p>Everything runs on the phone. No account, no sync, no server, and no network permission in the manifest.</p>
 <p>The protocol library carries 23 protocols, each with the studies behind it and an evidence tier the app shows you on the sheet: 4 well established, 10 plausible, 8 thin, and 1 that is the author’s own practice and not evidence at all.</p>
-  <p class="limit"><span>cannot see</span> whether you moved. It does not watch you, and the evidence tiers are a reading of the literature, not a clinician’s.</p>
+  <p class="limit"><span>cannot see</span> whether you did it. It does not track you and is not medical advice.</p>
   <div class="meta">
     <p>Kotlin · 2026</p>
     <p>v1.1.1</p>
@@ -177,7 +177,7 @@
   <h2>vault-bookmarks</h2>
   <p class="claim">Save what you share into a library you own.</p>
   <p>Android link capture into a searchable local library, with optional Markdown sync to a repository you own. Built for one person’s phone.</p>
-  <p class="limit"><span>cannot see</span> much. There is no instrumented test, and the README says so.</p>
+  <p class="limit"><span>cannot see</span> how it behaves on other phones. No instrumented tests yet.</p>
   <div class="meta">
     <p>Kotlin · 2026</p>
     <p>no instrumented test</p>
