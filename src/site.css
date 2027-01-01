@@ -1091,7 +1091,7 @@ main > p {
   margin: 0;
   border-bottom: 1px solid var(--rule);
 }
-.others a {
+.others li > a {
   display: grid;
   grid-template-columns: 11.5rem minmax(0, 1fr);
   gap: 0 1.4rem;
@@ -1113,7 +1113,7 @@ main > p {
   line-height: 1.45;
 }
 @media (max-width: 620px) {
-  .others a {
+  .others li > a {
     grid-template-columns: 1fr;
     gap: 0.15rem;
     padding: 0.9rem 0;
@@ -1199,4 +1199,12 @@ main > p {
 /* the kicker is one sentence, and it broke with the city alone on the last line */
 .kicker {
   text-wrap: balance;
+}
+
+/* on the projects page the compact entries name the file their limit is read from,
+   so the link is checkable where the detail lives; the home list keeps it hidden */
+.limit-min-full .limit-from {
+  display: block;
+  margin-top: 0.3rem;
+  color: var(--ink-3);
 }

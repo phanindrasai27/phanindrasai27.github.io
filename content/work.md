@@ -17,6 +17,6 @@ Eleven were created between 18 December 2026 and 1 January 2027; github-talker i
 
 :: The other eight
 
-Each states the limit it cannot see. The command or the file that settles its claim is on its note, which is a click away, because twelve identical pages is a catalogue rather than a body of work.
+Each states the limit it cannot see and names the file that limit is read from. The four above carry the command or the file that settles them; these eight are a line each, because twelve identical pages is a catalogue rather than a body of work.
 
 {{rest}}

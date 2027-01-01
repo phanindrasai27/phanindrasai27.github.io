@@ -649,11 +649,14 @@ ${work.filter((w) => w.selected).map((w) => `<a href="#${w.slug}">${escape(w.nam
      receipt and limit, and the eye slid off it by the third: a wall is not a list.
      It is now a two-column list of name and claim, and each note states its own limit
      at the top, where a reader who follows the link lands on it. */
-  const othersList = `<ul class="others">
+  // the compact list of the eight. On the projects page it names the file each limit
+  // is read from, so a reader can check it there; on the home page that line stays
+  // hidden to keep the list to one line per project.
+  const othersList = (withSource = false) => `<ul class="others">
 ${work
   .filter((w) => w.slug !== 'docclaims' && !w.selected)
   .map(
-    (w) => `<li><a href="/work/#${w.slug}"><span class="o-name">${escape(w.name)}</span><span class="o-claim">${inline(w.claim)}</span></a>${limitBlock(w, 'limit-min')}</li>`
+    (w) => `<li id="${w.slug}"><a href="/work/#${w.slug}"><span class="o-name">${escape(w.name)}</span><span class="o-claim">${inline(w.claim)}</span></a>${limitBlock(w, withSource ? 'limit-min limit-min-full' : 'limit-min')}</li>`
   )
   .join('\n')}
 </ul>`;
@@ -689,8 +692,8 @@ ${work
   </dl>`;
 
   const extra = {
-    '/': { selected, ...counts, family, othersList, record, reach: contactLinks('reach-links'), stats },
-    '/work/': { full: workSections, rest: othersList, jump, ...counts },
+    '/': { selected, ...counts, family, othersList: othersList(), record, reach: contactLinks('reach-links'), stats },
+    '/work/': { full: workSections, rest: othersList(true), jump, ...counts },
     '/open-source/': { merged: prList(ossLive.merged), ...counts },
     '/about/': {
       contact: `<div class="page-aside">\n  <p class="aside-label">Contact</p>\n  ${contactLinks()}\n</div>`,
