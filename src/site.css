@@ -732,11 +732,17 @@ main > p {
   }
   /* the trueline block is real output, so the lines are the program's and not
      shortened to fit. A smaller size on a phone fits most of them, and the block
-     scrolls inside its own border for the two long ones rather than running off
-     the page. */
+     scrolls inside its own border for the long ones rather than running off the
+     page. Wrapping would destroy the column alignment, which is the evidence, so
+     instead the right edge fades: the text visibly continues, which is the only
+     thing that tells a thumb there is more. background-attachment: scroll keeps
+     the fade still while the code moves under it. */
   pre {
     font-size: 0.74rem;
     padding: 0.8rem 0.85rem;
+    background-image: linear-gradient(to right, rgba(20, 17, 13, 0) 84%, var(--paper-lift) 99%);
+    background-attachment: scroll;
+    background-repeat: no-repeat;
   }
   /* the one line saying what he does has to stay on one line on a phone, and at
      14px this sentence is a few pixels too wide for 390; the metadata size is
