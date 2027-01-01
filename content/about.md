@@ -2,15 +2,31 @@
 title: About
 nav: About
 order: 4
-description: AI and data in Chennai, and the habit behind the tools.
+description: Analytics, product and applied AI in Chennai, and the habit behind the tools.
 ---
 
-I work in AI and data in Chennai, on the part that comes after the demo: whether a system still does what it was said to do, and what evidence there is for that.
+{{contact}}
 
-The habit is the same in everything above. A number without its coverage is not a result. A test that passes is not proof. A demo that works is not a deployment. So the tools are small, they run offline, and they say what they cannot see. A result that cannot be checked by a stranger is not a result yet.
+I work in analytics, product and applied AI in Chennai, on the part that comes after the demo: whether a system still does what it was said to do, and what evidence there is for that.
 
-What I want out of work is the part that resists a template: a problem that is under-specified, more than one route to an answer, and room for judgement. In AI that has meant evaluation, retrieval, and the deployment side, where a system meets a customer’s real data for the first time.
+# Analytics
+
+Power BI dashboards with DAX and row-level security, product analytics on active users, churn, funnels and event data, and Databricks pipelines in Python and SQL.
+
+# Product
+
+Requirements, PRDs, API evaluation and post-launch fixes for vehicle registration and warranty apps.
+
+# Applied AI
+
+Multi-agent systems in Copilot Studio, with MCP, and an agent that answers plain-language questions over a Power BI semantic model.
+
+# Tools
+
+SQL, Python, Power BI, Databricks, Copilot Studio, MCP, LangGraph, Power Apps, Azure APIM, Postman.
+
+# The habit
+
+A number without its coverage is not a result. A test that passes is not proof. A demo that works is not a deployment. So the tools are small, they run offline, and they say what they cannot see. A result that cannot be checked by a stranger is not a result yet.
 
 Off the keyboard: a motorcycle, a gym, and films in a theatre.
-
-The best way to reach me is [GitHub](https://github.com/phanindrasai27).
