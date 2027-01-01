@@ -1,7 +1,8 @@
 {
   "snapshot": "2027-01-01",
+  "fetched_at": "2027-01-01T18:12:11.747Z",
   "merged_count": 17,
-  "open_count": 12,
+  "open_count": 9,
   "merged": {
     "UKGovernmentBEIS/inspect_ai": [
       {
@@ -113,26 +114,6 @@
     ]
   },
   "open": {
-    "confident-ai/deepeval": [
-      {
-        "repo": "confident-ai/deepeval",
-        "number": 4519,
-        "title": "fix(summarization): read coverage answers like other QAG verdicts",
-        "url": "https://github.com/confident-ai/deepeval/pull/4519"
-      },
-      {
-        "repo": "confident-ai/deepeval",
-        "number": 4514,
-        "title": "fix(goal_accuracy): stop repeating earlier assistant turns in steps_taken",
-        "url": "https://github.com/confident-ai/deepeval/pull/4514"
-      },
-      {
-        "repo": "confident-ai/deepeval",
-        "number": 4513,
-        "title": "fix(dataset): keep the caller's goldens intact when uploading",
-        "url": "https://github.com/confident-ai/deepeval/pull/4513"
-      }
-    ],
     "Data-Engineering-for-Multimodal-AI/playbook-08-multimodal-mlops": [
       {
         "repo": "Data-Engineering-for-Multimodal-AI/playbook-08-multimodal-mlops",
@@ -153,26 +134,28 @@
         "url": "https://github.com/Data-Engineering-for-Multimodal-AI/playbook-08-multimodal-mlops/pull/13"
       }
     ],
-    "EleutherAI/lm-evaluation-harness": [
-      {
-        "repo": "EleutherAI/lm-evaluation-harness",
-        "number": 4877,
-        "title": "fix(metrics): give rolling perplexity and brier score a bootstrapped stderr",
-        "url": "https://github.com/EleutherAI/lm-evaluation-harness/pull/4877"
-      },
-      {
-        "repo": "EleutherAI/lm-evaluation-harness",
-        "number": 4876,
-        "title": "fix(caching): include few-shot sampling state in the request cache key",
-        "url": "https://github.com/EleutherAI/lm-evaluation-harness/pull/4876"
-      }
-    ],
     "docling-project/docling-core": [
       {
         "repo": "docling-project/docling-core",
         "number": 1159,
         "title": "fix(validation): report a dangling reference instead of raising IndexError",
         "url": "https://github.com/docling-project/docling-core/pull/1159"
+      }
+    ],
+    "EleutherAI/lm-evaluation-harness": [
+      {
+        "repo": "EleutherAI/lm-evaluation-harness",
+        "number": 4877,
+        "title": "fix(metrics): give rolling perplexity and brier score a bootstrapped stderr",
+        "url": "https://github.com/EleutherAI/lm-evaluation-harness/pull/4877"
+      }
+    ],
+    "promptfoo/promptfoo": [
+      {
+        "repo": "promptfoo/promptfoo",
+        "number": 13778,
+        "title": "fix(blobs): read media data URLs with the shared parser",
+        "url": "https://github.com/promptfoo/promptfoo/pull/13778"
       }
     ],
     "punkpeye/awesome-mcp-servers": [

@@ -1,6 +1,9 @@
 ---
 name: trueline
 slug: trueline
+proof: make demo-gate
+proof_kind: command
+proof_note: from a clone: the first gate passes, the second must fail and name the cause
 order: 3
 selected: true
 selected_order: 1

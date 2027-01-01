@@ -1,6 +1,9 @@
 ---
 name: precedent
 slug: precedent
+proof: docs/research.md
+proof_kind: file
+proof_note: no single command settles it: the five experiments, the bar each was measured against, and what each check would have to do to be worth keeping
 order: 2
 selected: true
 selected_order: 2

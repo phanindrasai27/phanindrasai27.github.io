@@ -26,6 +26,14 @@ npm run serve       # build, then serve the site on :8000
 npm run fonts       # re-subset the fonts (needs fonttools and brotli)
 ```
 
+## The receipts
+
+The home page is a set of claims, and each one carries the thing that settles it: a
+command to run, or a file to read. `proof` and `proof_note` on a project note are that
+line, and `proof_kind` says which it is, so a path never gets a `$` in front of it. The
+live block is read from GitHub while the page is built and says when; everything else
+is quoted from a file in the repository it describes.
+
 ## Adding a project
 
 Copy a note in `content/work/`, change the properties, run the build. `order` sets its

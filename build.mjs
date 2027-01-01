@@ -479,6 +479,7 @@ async function main() {
     const open = group(openItems);
     ossLive = {
       snapshot: BUILT,
+      fetched_at: new Date().toISOString(),
       merged_count: Object.values(merged).reduce((n, v) => n + v.length, 0),
       open_count: Object.values(open).reduce((n, v) => n + v.length, 0),
       merged,
@@ -518,6 +519,11 @@ async function main() {
       (w) => `<section class="work-item" id="${w.slug}">
   <h2>${escape(w.name)}</h2>
   <p class="claim">${inline(w.claim)}</p>
+  ${
+    w.proof
+      ? `<div class="receipt"><p class="cmd mono">${w.proof_kind === 'file' ? '' : '<span class="prompt">$</span> '}${escape(String(w.proof))}</p>${w.proof_note ? `<p class="cmd-note">${inline(w.proof_note)}</p>` : ''}</div>`
+      : ''
+  }
   ${render(w.body)}
   ${w.cannot_see ? `<p class="limit"><span>cannot see</span> ${inline(w.cannot_see)}</p>` : ''}
   <div class="meta">
@@ -577,8 +583,67 @@ ${work.map((w) => `<a href="#${w.slug}">${escape(w.name)}</a>`).join('\n')}
     repoWordCap: numberWord(work.length).replace(/^./, (c) => c.toUpperCase()),
     snapshot: displayDate(ossLive.snapshot),
   };
+  /* A claim block: the claim, the thing that settles it, and what it leaves out.
+     The receipt is the point of the page, so it is a line of its own rather than a
+     link buried at the end. `proof_kind` decides whether the receipt is a command
+     to run or a file to read: inventing a `$` in front of a path would be a small
+     lie about what settles the claim. */
+  const claimBlock = (w, open = false) => {
+    const proof = w.proof
+      ? `<p class="cmd mono">${
+          w.proof_kind === 'file' ? '' : '<span class="prompt">$</span> '
+        }${escape(String(w.proof))}</p>${w.proof_note ? `<p class="cmd-note">${inline(w.proof_note)}</p>` : ''}`
+      : '';
+    return `<article class="claim${open ? ' claim-open' : ''}">
+  <div class="claim-head">
+    <h3><a href="/work/#${w.slug}">${escape(w.name)}</a></h3>
+    <p class="claim-tag mono">${[w.lang, w.year].filter(Boolean).map((x) => escape(String(x))).join(' · ')}</p>
+  </div>
+  <p class="claim-line">${inline(w.claim)}</p>
+  ${proof ? `<div class="receipt">${proof}</div>` : ''}
+  ${w.cannot_see ? `<p class="limit"><span>cannot see</span> ${inline(w.cannot_see)}</p>` : ''}
+</article>`;
+  };
+
+  const family = work.filter((w) => w.selected && w.slug !== 'docclaims').map((w) => claimBlock(w, true)).join('\n');
+  const othersList = `<ul class="others">
+${work
+  .filter((w) => w.slug !== 'docclaims' && !w.selected)
+  .map(
+    (w) => `<li>
+  <h3><a href="/work/#${w.slug}">${escape(w.name)}</a></h3>
+  <p class="claim-line">${inline(w.claim)}</p>
+  ${w.cannot_see ? `<p class="limit"><span>cannot see</span> ${inline(w.cannot_see)}</p>` : ''}
+</li>`
+  )
+  .join('\n')}
+</ul>`;
+
+  const istWhen = (iso) =>
+    new Intl.DateTimeFormat('en-GB', {
+      day: 'numeric', month: 'long', year: 'numeric',
+      hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Kolkata',
+    }).format(new Date(iso)) + ' IST';
+  const readWhen = ossLive.fetched_at ? istWhen(ossLive.fetched_at) : displayDate(ossLive.snapshot);
+  const byRepo = (group) =>
+    Object.entries(group)
+      .sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]))
+      .map(([r, rows]) => `${repoName(r)} ${rows.length}`)
+      .join(' · ');
+
+  const record = `<div class="record">
+  <p class="record-big"><span class="n mono">${ossLive.merged_count}</span> merged <span class="sep">/</span> <span class="n mono">${ossLive.open_count}</span> open</p>
+  <p class="record-what">Changes of mine in other people’s projects, read from GitHub while this page was built, on ${readWhen}.</p>
+  <dl class="record-repos">
+    <div><dt class="mono">merged</dt><dd>${byRepo(ossLive.merged)}</dd></div>
+    <div><dt class="mono">open</dt><dd>${byRepo(ossLive.open)}</dd></div>
+  </dl>
+  <div class="receipt"><p class="cmd mono"><span class="prompt">GET</span> /search/issues?q=author:phanindrasai27+type:pr+is:merged+-user:phanindrasai27</p><p class="cmd-note">and the same query with <code>is:open</code>. If a search returns more than one page the build stops instead of printing a count it could not read in full.</p></div>
+  <p class="src mono"><a href="/open-source/">Every pull request, by repository →</a></p>
+</div>`;
+
   const extra = {
-    '/': { selected, ...counts },
+    '/': { selected, ...counts, family, othersList, record },
     '/work/': { all: workSections, jump, ...counts },
     '/open-source/': { merged: prList(ossLive.merged), ...counts },
     '/about/': {

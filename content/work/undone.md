@@ -1,6 +1,9 @@
 ---
 name: undone
 slug: undone
+proof: python3 corpus/verify.py
+proof_kind: command
+proof_note: from the repository root: checks the corpus against its own manifest
 order: 4
 selected: true
 selected_order: 3
