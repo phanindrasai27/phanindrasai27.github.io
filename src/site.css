@@ -379,6 +379,15 @@ code {
   color: var(--code-ink);
 }
 
+/* the box a code block sits in, so the fade can be painted over the text */
+.code {
+  position: relative;
+  margin: 0 0 1.4rem;
+}
+.code pre {
+  margin: 0;
+}
+
 pre {
   background: var(--paper-lift);
   border: 1px solid var(--rule);
@@ -740,9 +749,20 @@ main > p {
   pre {
     font-size: 0.74rem;
     padding: 0.8rem 0.85rem;
-    background-image: linear-gradient(to right, rgba(20, 17, 13, 0) 62%, rgba(20, 17, 13, 0.92) 94%, var(--paper-lift) 100%);
-    background-attachment: scroll;
-    background-repeat: no-repeat;
+  }
+  /* the text is real output and wrapping it would destroy the column alignment,
+     which is the evidence. So the right edge fades instead: an overlay above the
+     code, not a background behind it, because a background cannot fade text. The
+     1px inset leaves the card's own border visible. */
+  .code::after {
+    content: "";
+    position: absolute;
+    top: 1px;
+    right: 1px;
+    bottom: 1px;
+    width: 2.6rem;
+    background: linear-gradient(to right, rgba(20, 17, 13, 0), var(--paper-lift) 88%);
+    pointer-events: none;
   }
   /* the one line saying what he does has to stay on one line on a phone, and at
      14px this sentence is a few pixels too wide for 390; the metadata size is
