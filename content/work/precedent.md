@@ -3,11 +3,12 @@ name: precedent
 slug: precedent
 order: 2
 selected: true
+selected_order: 2
 lang: Python
 status: keyless, standard library
 year: 2026
-claim: One wrong turn, frozen into a case that replays on every change.
-cannot_see: a correct answer from a wrong one on data it has not seen. It is a regression harness, not an oracle.
+claim: Turns an agent’s past mistake into a check that runs again on every change.
+cannot_see: whether a new answer is correct. It needs the source documents to stay frozen.
 ---
 Your agent got something wrong once. You fixed it. Nothing stops it coming back.
 
