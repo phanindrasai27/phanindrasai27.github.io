@@ -15,6 +15,12 @@ on:
     - cron: '17 3 * * *'
   workflow_dispatch:
 
+# two runs pushing the same branch race: the loser's push is rejected and the run
+# goes red for a reason that is not a defect. Serialise them instead.
+concurrency:
+  group: build
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
