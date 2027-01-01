@@ -747,8 +747,8 @@ main > p {
      thing that tells a thumb there is more. background-attachment: scroll keeps
      the fade still while the code moves under it. */
   pre {
-    font-size: 0.74rem;
-    padding: 0.8rem 0.85rem;
+    font-size: 0.7rem;
+    padding: 0.75rem 0.6rem;
   }
   /* the text is real output and wrapping it would destroy the column alignment,
      which is the evidence. So the right edge fades instead: an overlay above the
