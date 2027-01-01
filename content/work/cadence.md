@@ -2,12 +2,12 @@
 name: cadence
 slug: cadence
 order: 10
-selected: true
+selected: false
 lang: Kotlin
 status: v1.1.1
 year: 2026
-claim: The day, and the training session in it, planned on the phone with no network.
-cannot_see: whether you moved. It does not watch you, and the evidence tiers are a reading of the literature, not a clinician’s.
+claim: Offline Android planner for your day and workout, with evidence strength for each habit.
+cannot_see: whether you did it. It does not track you and is not medical advice.
 extra: the v1.1.1 release
 extra_url: https://github.com/phanindrasai27/cadence/releases/latest
 ---
