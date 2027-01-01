@@ -740,7 +740,7 @@ main > p {
   pre {
     font-size: 0.74rem;
     padding: 0.8rem 0.85rem;
-    background-image: linear-gradient(to right, rgba(20, 17, 13, 0) 84%, var(--paper-lift) 99%);
+    background-image: linear-gradient(to right, rgba(20, 17, 13, 0) 62%, rgba(20, 17, 13, 0.92) 94%, var(--paper-lift) 100%);
     background-attachment: scroll;
     background-repeat: no-repeat;
   }
