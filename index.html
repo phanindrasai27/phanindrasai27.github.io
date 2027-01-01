@@ -25,7 +25,7 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/newsreader-roman.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","mainEntity":{"@type":"Person","name":"Phanindra Sai Bollarapu","url":"https://phanindrasai27.github.io/","address":{"@type":"PostalAddress","addressLocality":"Chennai","addressRegion":"Tamil Nadu","addressCountry":"IN"},"knowsAbout":["Analytics","Product","Applied AI","Retrieval evaluation","AI agents"],"sameAs":["https://github.com/phanindrasai27"]}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","mainEntity":{"@type":"Person","name":"Phanindra Sai Bollarapu","url":"https://phanindrasai27.github.io/","address":{"@type":"PostalAddress","addressLocality":"Chennai","addressRegion":"Tamil Nadu","addressCountry":"IN"},"knowsAbout":["Analytics","Product","Applied AI","Retrieval evaluation","AI agents"],"sameAs":["https://github.com/phanindrasai27","https://www.linkedin.com/in/phanindra-sai"]}}</script>
 </head>
 <body class="is-home">
 <a class="skip" href="#main">Skip to text</a>
@@ -37,57 +37,69 @@
 <header class="hero">
   <h1 class="site-name">Phanindra Sai Bollarapu</h1>
   <div class="hero-side">
-    <p class="kicker">Analytics, product and applied AI · Chennai</p>
-    <ul class="links"><li><a class="ext" href="https://github.com/phanindrasai27">GitHub</a></li></ul>
+    <p class="kicker">Analytics, product and applied AI · Chennai</p>
+    <ul class="links"><li><a class="ext" href="https://github.com/phanindrasai27">GitHub</a></li><li><a class="ext" href="https://www.linkedin.com/in/phanindra-sai">LinkedIn</a></li><li><a href="mailto:bollarapuphanindra1375645@gmail.com">Email</a></li></ul>
   </div>
 </header>
-<p>I work on data products and AI agents. Outside work, I build tools that catch AI and search systems getting worse before a user does.</p>
+<p>I am an Associate Consultant (Analyst) at Royal Enfield in Chennai, where I build the analytics and the agents the sales side runs on: a multi-agent AI Field Visit System in Copilot Studio for Area Sales Managers, a Copilot Studio Dealer Intelligence Agent on Power BI semantic models for 1000+ dealers pan-India, and 25+ Power BI dashboards over 25+ KPIs, in daily use by 1000+ dealers.</p>
+<p>Outside work, I build tools that catch AI and search systems getting worse before a user does.</p>
 <p>Search stops finding a note after an import. A checker rejects a correct answer because someone else worded it. A test suite goes green over a change that gets reverted a week later. None of it throws an error.</p>
-<p>Every number below is either read from GitHub while this page is built, or quoted from a file in the repository it describes. Each one says which, and where to look.</p>
-<h2 class="label">The argument</h2>
-<h2 id="docclaims">docclaims</h2>
-<p>How much of what a project says about itself is backed by something that runs?</p>
-<p>Two of seventy-one of the most-starred active Python and TypeScript projects on GitHub run any of their own documentation. The median project has a check behind 31% of what it claims. Twenty-one of the seventy-one have nothing behind anything.</p>
-<p>That is a study, so it is frozen where a live number is not: the tables are in <a href="https://github.com/phanindrasai27/docclaims/blob/main/RESULTS.md" class="ext" rel="noopener">RESULTS.md</a>, the design was frozen before any repository was read in <a href="https://github.com/phanindrasai27/docclaims/blob/main/PREREGISTRATION.md" class="ext" rel="noopener">PREREGISTRATION.md</a>, and every change after that is in <a href="https://github.com/phanindrasai27/docclaims/blob/main/DEVIATIONS.md" class="ext" rel="noopener">DEVIATIONS.md</a>.</p>
-<div class="code"><pre data-lang="console" tabindex="0"><code>$ python3 docclaims.py path/to/repo
-  yourproject: 63 claim units
-  code-block claims  33 met  51.5% of checkable  [RELIABLE: 88/90 correct in three blind audits]
-  prose claims       30 met  69.2% of checkable  [NOT RELIABLE: about 1 in 3 survives a blind read]
-  executed as written (E1): 0 code-block units, 0 prose units</code></pre></div>
-<p>Static analysis only: it never executes the target's code and never writes to the repository. Every claim comes out with its grade, its file, its line, and the evidence string that justifies the grade. The block above is the shape of that output, with the audit figures from the study in the brackets; your own repository gives you your own numbers.</p>
-<p><strong>What it cannot see.</strong> The prose half did not survive its audits. About one in three prose claims survives a blind read, and three successive rule sets failed to fix it (kappa 0.757, 0.536, 0.418). The uncheckable share is an upper bound, not a measurement, and it is labelled that way on the page and in the paper rather than quoted as a finding. <a href="https://phanindrasai27.github.io/docclaims/" class="ext" rel="noopener">The paper</a> says so in its own words.</p>
+<p>Every number here comes from one of two places. A few are read from GitHub while the page is built, and say when. The rest are read out of the repository they describe, and each one names the file to open. Nothing is remembered, estimated, or rounded up.</p>
 <h2 class="label">Three of them</h2>
+<article class="claim claim-open">
+  <div class="claim-head">
+    <h3><a href="/work/#trueline">trueline</a></h3>
+    <p class="claim-tag mono">Python · 2026 · v1.3.2</p>
+  </div>
+  <p class="claim-line">Fails your CI build when a change makes search or RAG retrieval worse, and says why.</p>
+  <div class="receipt"><p class="cmd mono"><span class="prompt">$</span> make demo-gate</p><p class="cmd-note">from a clone: the first gate passes, the second must fail and name the cause</p><p class="cmd-run"><span class="when mono">run 1 January 2027</span>the first gate passed, the second failed: 6 of 46 dev questions regressed, 2 causes named, exit 1</p></div>
+  <div class="limit">
+    <p class="limit-what"><span>cannot see</span> whether your retrieval was good to begin with. It scores retrieval, not answers.</p>
+    <p class="limit-quote">“It scores retrieval, not answers. A passing gate says the right notes still surface, not that a generated answer would be good.”</p>
+    <p class="limit-from mono">quoted from <a class="limit-where mono" href="https://github.com/phanindrasai27/trueline/blob/main/README.md">README.md</a></p>
+  </div>
+</article>
 <article class="claim claim-open">
   <div class="claim-head">
     <h3><a href="/work/#precedent">precedent</a></h3>
     <p class="claim-tag mono">Python · 2026</p>
   </div>
   <p class="claim-line">Turns an agent’s past mistake into a check that runs again on every change.</p>
-  <div class="receipt"><p class="cmd mono">docs/research.md</p><p class="cmd-note">no single command settles it: the five experiments, the bar each was measured against, and what each check would have to do to be worth keeping</p></div>
-  <p class="limit"><span>cannot see</span> whether a new answer is correct. It needs the source documents to stay frozen.</p>
-</article>
-<article class="claim claim-open">
-  <div class="claim-head">
-    <h3><a href="/work/#trueline">trueline</a></h3>
-    <p class="claim-tag mono">Python · 2026</p>
+  <div class="receipt"><p class="cmd mono">docs/research.md</p><p class="cmd-note">no single command settles it: eight experiments, each with its bar fixed before it ran, and what each check would have to do to be worth keeping</p></div>
+  <div class="limit">
+    <p class="limit-what"><span>cannot see</span> whether a new answer is correct. It needs the source documents to stay frozen.</p>
+    <p class="limit-quote">“It does not measure the agent. A case set is a memory of failures, not a sample of behaviour.”</p>
+    <p class="limit-from mono">quoted from <a class="limit-where mono" href="https://github.com/phanindrasai27/precedent/blob/main/README.md">README.md</a></p>
   </div>
-  <p class="claim-line">Fails your CI build when a change makes search or RAG retrieval worse, and says why.</p>
-  <div class="receipt"><p class="cmd mono"><span class="prompt">$</span> make demo-gate</p><p class="cmd-note">from a clone: the first gate passes, the second must fail and name the cause</p></div>
-  <p class="limit"><span>cannot see</span> whether your retrieval was good to begin with. It scores retrieval, not answers.</p>
 </article>
 <article class="claim claim-open">
   <div class="claim-head">
     <h3><a href="/work/#undone">undone</a></h3>
-    <p class="claim-tag mono">Python · 2026</p>
+    <p class="claim-tag mono">Python · 2026 · v0.2.0</p>
   </div>
   <p class="claim-line">68 code changes that were merged then reverted, plus 54 controls, to test review tools.</p>
-  <div class="receipt"><p class="cmd mono"><span class="prompt">$</span> python3 corpus/verify.py</p><p class="cmd-note">from the repository root: checks the corpus against its own manifest</p></div>
-  <p class="limit"><span>cannot see</span> reverts that don’t name the commit they undo. Python only.</p>
+  <div class="receipt"><p class="cmd mono"><span class="prompt">$</span> python3 corpus/verify.py</p><p class="cmd-note">from the repository root, with nothing installed: it needs the eleven upstream repositories cloned first, and without them it lints every fixture and says what it cannot check</p><p class="cmd-run"><span class="when mono">run 1 January 2027 · exit 2</span>no clones for 11 of 11 repositories, so nothing can be verified. Clone them first: python3 corpus/build.py --from-manifest. The rules that need no clone still run: 122 fixtures linted, 0 problems.</p></div>
+  <div class="limit">
+    <p class="limit-what"><span>cannot see</span> reverts that don’t name the commit they undo. Python only.</p>
+    
+    <p class="limit-from mono">read from <a class="limit-where mono" href="https://github.com/phanindrasai27/undone/blob/main/README.md">README.md</a></p>
+  </div>
 </article>
+<h2 class="label">The study</h2>
+<h2 id="docclaims">docclaims</h2>
+<p>How much of what a project says about itself is backed by something that runs?</p>
+<p>Seventy-one Python and TypeScript projects with 8,000 to 20,000 stars, a band fixed before any repository was read so the population fits inside one enumerable result set. Two of the seventy-one run their own documentation as written. The median project has a check behind 31.2% of the claims that can be checked at all. Twenty-one have nothing behind anything.</p>
+<div class="code code-console"><pre data-lang="console" tabindex="0"><code>$ python3 docclaims.py path/to/repo
+  yourproject: 63 claim units
+  code-block claims  33 met  51.5% of checkable  [RELIABLE: 88/90 correct in three blind audits]
+  prose claims       30 met  69.2% of checkable  [NOT RELIABLE: about 1 in 3 survives a blind read]
+  executed as written (E1): 0 code-block units, 0 prose units</code></pre></div>
+<p>Static analysis only: it never executes the target's code and never writes to the repository. Every claim comes out with its grade, its file, its line, and the evidence string behind the grade. The block above is the shape of that output, with the study's audit figures in the brackets; your own repository gives you your own numbers. The study is frozen where a live number is not: <a href="https://github.com/phanindrasai27/docclaims/blob/main/RESULTS.md" class="ext" rel="noopener">RESULTS.md</a> has the tables, <a href="https://github.com/phanindrasai27/docclaims/blob/main/PREREGISTRATION.md" class="ext" rel="noopener">PREREGISTRATION.md</a> was written before any repository was read, and every change after that is in <a href="https://github.com/phanindrasai27/docclaims/blob/main/DEVIATIONS.md" class="ext" rel="noopener">DEVIATIONS.md</a>.</p>
+<p><strong>What it cannot see.</strong> The prose half did not survive its audits: about one in three prose claims survives a blind read, and three rule sets failed to fix it (kappa 0.757, 0.536, 0.418). The uncheckable share is an upper bound, not a measurement. <a href="https://phanindrasai27.github.io/docclaims/" class="ext" rel="noopener">The paper</a> says so in its own words.</p>
 <h2 class="label">The record</h2>
 <div class="record">
   <p class="record-big"><span class="n mono">17</span> merged <span class="sep">/</span> <span class="n mono">9</span> open</p>
-  <p class="record-what">Changes of mine in other people’s projects, read from GitHub while this page was built, on 1 January 2027 at 23:46 IST.</p>
+  <p class="record-what">Changes of mine in other people’s projects, read from GitHub while this page was built, on 2 January 2027 at 00:04 IST.</p>
   <dl class="record-repos">
     <div><dt class="mono">merged</dt><dd>FinancePy 13 · pypdf 3 · inspect_ai 1</dd></div>
     <div><dt class="mono">open</dt><dd>playbook-08-multimodal-mlops 3 · docling-core 1 · lm-evaluation-harness 1 · promptfoo 1 · awesome-mcp-servers 1 · humanize 1 · filelock 1</dd></div>
@@ -96,55 +108,24 @@
   <p class="src mono"><a href="/open-source/">Every pull request, by repository →</a></p>
 </div>
 <h2 class="label">The other eight</h2>
+<p>Each states its own limit at the top of its note, and names the file it was read from.</p>
 <ul class="others">
-<li>
-  <h3><a href="/work/#basis">basis</a></h3>
-  <p class="claim-line">One JSON file per claim: what was checked, what was missed, what would prove it wrong.</p>
-  <p class="limit"><span>cannot see</span> whether the check was any good. It records a claim and measures nothing.</p>
-</li>
-<li>
-  <h3><a href="/work/#swarmtest">swarmtest</a></h3>
-  <p class="claim-line">Checks whether a generated test catches planted bugs before you accept it.</p>
-  <p class="limit"><span>cannot see</span> whether the method improves real test suites. The demo only tests the harness.</p>
-</li>
-<li>
-  <h3><a href="/work/#forward-deployed-engineer">forward-deployed-engineer</a></h3>
-  <p class="claim-line">Six offline drills for the ways customer deployments break, with a scorer.</p>
-  <p class="limit"><span>cannot see</span> the person. Six drills build a habit and certify nobody.</p>
-</li>
-<li>
-  <h3><a href="/work/#two-answers">two-answers</a></h3>
-  <p class="claim-line">Tests whether an answer checker accepts correct answers and rejects bad ones.</p>
-  <p class="limit"><span>cannot see</span> truth. “Wrong” means downvoted, and a second pass found 65% of those correct.</p>
-</li>
-<li>
-  <h3><a href="/work/#github-talker">github-talker</a></h3>
-  <p class="claim-line">Checks a citation against the checkout: the file, the line range, and the quoted code in those lines.</p>
-  <p class="limit"><span>cannot see</span> whether the app answers well. Nine answers prove the checker goes red, not that the retriever works, and the repository holds no recorded run.</p>
-</li>
-<li>
-  <h3><a href="/work/#twice">twice</a></h3>
-  <p class="claim-line">Re-runs an evaluation and fails CI if the published pass count does not hold.</p>
-  <p class="limit"><span>cannot see</span> whether the task set is any good. It checks a count.</p>
-</li>
-<li>
-  <h3><a href="/work/#cadence">cadence</a></h3>
-  <p class="claim-line">Offline Android planner for your day and workout, with evidence strength for each habit.</p>
-  <p class="limit"><span>cannot see</span> whether you did it. It does not track you and is not medical advice.</p>
-</li>
-<li>
-  <h3><a href="/work/#vault-bookmarks">vault-bookmarks</a></h3>
-  <p class="claim-line">Save what you share into a library you own.</p>
-  <p class="limit"><span>cannot see</span> how it behaves on other phones. No instrumented tests yet.</p>
-</li>
+<li><a href="/work/#basis"><span class="o-name">basis</span><span class="o-claim">One JSON file per claim: what was checked, what was missed, what would prove it wrong.</span></a></li>
+<li><a href="/work/#swarmtest"><span class="o-name">swarmtest</span><span class="o-claim">Checks whether a generated test catches planted bugs before you accept it.</span></a></li>
+<li><a href="/work/#forward-deployed-engineer"><span class="o-name">forward-deployed-engineer</span><span class="o-claim">Six offline drills for the ways customer deployments break, with a scorer.</span></a></li>
+<li><a href="/work/#two-answers"><span class="o-name">two-answers</span><span class="o-claim">Tests whether an answer checker accepts correct answers and rejects bad ones.</span></a></li>
+<li><a href="/work/#github-talker"><span class="o-name">github-talker</span><span class="o-claim">Checks a citation against the checkout: the file, the line range, and the quoted code in those lines.</span></a></li>
+<li><a href="/work/#twice"><span class="o-name">twice</span><span class="o-claim">Re-runs an evaluation and fails CI if the published pass count does not hold.</span></a></li>
+<li><a href="/work/#cadence"><span class="o-name">cadence</span><span class="o-claim">Offline Android planner for your day and workout, with evidence strength for each habit.</span></a></li>
+<li><a href="/work/#vault-bookmarks"><span class="o-name">vault-bookmarks</span><span class="o-claim">Save what you share into a library you own.</span></a></li>
 </ul>
 <h2 class="label">What this page cannot show</h2>
-<p>The record above counts pull requests, not impact: a merged change can be one line, and the search API has no opinion about whether it was any good. The study numbers are a sample of seventy-one repositories, and the bucket the headline leans on is labelled NOT MEASURED.</p>
-<p>Each project above states its own limit, in its own repository, and the line under its claim is quoted from there rather than written here. Where a claim has no command behind it, this page says that instead of grading it: one of the three has a file to read rather than a command to run, and the receipt says which.</p>
+<p>The record counts pull requests, not impact: a merged change can be one line, and the search API has no opinion about whether it was any good. It counts merges, not reviews: thirteen of the seventeen were merged with no review written on the pull request, which means none was recorded there, not that nobody looked. The study is a sample of seventy-one repositories, and the bucket the headline leans on is labelled NOT MEASURED.</p>
+<p>Every project above states its own limit. Where the repository says it in its own words, that sentence is quoted and the file is named; where it does not, the line is mine, read from the file named under it. Where a claim has no command behind it, this page says that instead of grading it: one of the four has a file to read rather than a command to run, and the receipt says which.</p>
 </main>
 <footer class="foot wrap">
   <p class="mono">Chennai, India</p>
-  <ul class="links foot-links"><li><a class="ext" href="https://github.com/phanindrasai27">GitHub</a></li></ul>
+  <ul class="links foot-links"><li><a class="ext" href="https://github.com/phanindrasai27">GitHub</a></li><li><a class="ext" href="https://www.linkedin.com/in/phanindra-sai">LinkedIn</a></li><li><a href="mailto:bollarapuphanindra1375645@gmail.com">Email</a></li></ul>
   <p class="dim">Set in Newsreader and Fragment Mono. Markdown in, HTML out. No analytics, no cookies. <a href="/colophon/">Colophon</a></p>
 </footer>
 </body>

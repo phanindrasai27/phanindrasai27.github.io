@@ -24,9 +24,9 @@ const BUILT = new Date().toISOString().slice(0, 10);
    in here and it appears in the footer, in the links under the home page name, and
    in the About contact line. Leave it empty and no link is shown, rather than a
    dead one. The resume link appears by itself when assets/resume.pdf exists. */
-const EMAIL = '';
-const LINKEDIN = '';
-const RESUME = 'assets/resume.pdf';
+const EMAIL = 'bollarapuphanindra1375645@gmail.com';
+const LINKEDIN = 'https://www.linkedin.com/in/phanindra-sai';
+const RESUME = '';
 
 const GITHUB = 'https://github.com/phanindrasai27';
 const OG_IMAGE = '/assets/og-image.png';
@@ -231,7 +231,7 @@ function blocks(src, vars = {}) {
         // The wrapper exists for one reason: a fade drawn as the pre's own
         // background sits behind the text and fades nothing. An overlay in the
         // wrapper is painted above it.
-        `<div class="code"><pre${lang ? ` data-lang="${lang}"` : ''} tabindex="0"><code>${escape(code.join('\n'))}</code></pre></div>`
+        `<div class="code${lang === 'console' ? ' code-console' : ''}"><pre${lang ? ` data-lang="${lang}"` : ''} tabindex="0"><code>${escape(code.join('\n'))}</code></pre></div>`
       );
       continue;
     }
@@ -313,7 +313,9 @@ function contactLinks(extraClass = '') {
   const items = [`<a class="ext" href="${GITHUB}">GitHub</a>`];
   if (LINKEDIN) items.push(`<a class="ext" href="${LINKEDIN}">LinkedIn</a>`);
   if (EMAIL) items.push(`<a href="mailto:${EMAIL}">Email</a>`);
-  if (existsSync(path.join(ROOT, RESUME))) items.push(`<a href="/${RESUME}">Resume</a>`);
+  // the guard is on RESUME itself: existsSync(path.join(ROOT, '')) is the repository root,
+  // which is true, so an empty RESUME rendered a link to the site root labelled Resume
+  if (RESUME && existsSync(path.join(ROOT, RESUME))) items.push(`<a href="/${RESUME}">Resume</a>`);
   return `<ul class="links${extraClass ? ' ' + extraClass : ''}">${items
     .map((a) => `<li>${a}</li>`)
     .join('')}</ul>`;
@@ -499,6 +501,95 @@ async function main() {
     console.warn(`  pull requests not refreshed (${e.message}); using the snapshot dated ${oss.snapshot}`);
   }
 
+  /* Releases are the second thing here that changes without anyone editing a file.
+     A hand-typed status field said v1.1.1 for cadence on the morning v1.1.3 was
+     published, and v0.6.2 for trueline when its latest release was v1.3.2, on a page
+     whose first paragraph promises that numbers are read rather than remembered.
+     So the tags are read, the package index is read, and both are written back to a
+     snapshot that the next failed build falls back on. A repository with no release
+     keeps its typed status, which is a description rather than a version. */
+  const PYPI = { trueline: 'trueline-gate' };
+  const REL_SNAPSHOT = path.join(ROOT, 'data', 'releases.json');
+  let releases = { snapshot: BUILT, fetched_at: null, repos: {}, pypi: {} };
+  try {
+    releases = JSON.parse(await readFile(REL_SNAPSHOT, 'utf8'));
+  } catch {}
+  try {
+    const get = async (url, headers = {}) => {
+      const res = await fetch(url, {
+        headers: {
+          'user-agent': 'phanindrasai27.github.io build',
+          accept: 'application/vnd.github+json',
+          ...(token ? { authorization: `Bearer ${token}` } : {}),
+          ...headers,
+        },
+        signal: AbortSignal.timeout(15000),
+      });
+      if (res.status === 404) return null;
+      if (!res.ok) throw new Error(`${url} returned ${res.status}`);
+      return res.json();
+    };
+    const rows = await Promise.all(
+      work.map(async (w) => {
+        const rel = await get(`https://api.github.com/repos/phanindrasai27/${w.slug}/releases/latest`);
+        return [w.slug, rel ? { tag: rel.tag_name, published_at: rel.published_at, url: rel.html_url } : null];
+      })
+    );
+    const pypiRows = await Promise.all(
+      Object.entries(PYPI).map(async ([slug, pkg]) => {
+        const j = await get(`https://pypi.org/pypi/${pkg}/json`, { accept: 'application/json' });
+        return [slug, j ? j.info.version : null];
+      })
+    );
+    releases = {
+      snapshot: BUILT,
+      fetched_at: new Date().toISOString(),
+      repos: Object.fromEntries(rows.filter(([, v]) => v)),
+      pypi: Object.fromEntries(pypiRows.filter(([, v]) => v)),
+    };
+    const next = JSON.stringify(releases, null, 2) + '\n';
+    const previous = await readFile(REL_SNAPSHOT, 'utf8').catch(() => '');
+    if (previous !== next) await writeFile(REL_SNAPSHOT, next);
+  } catch (e) {
+    console.warn(`  releases not refreshed (${e.message}); using the snapshot dated ${releases.snapshot}`);
+  }
+
+  const fmtDate = (iso) =>
+    new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(
+      new Date(`${String(iso).slice(0, 10)}T00:00:00Z`)
+    );
+
+  /* The version line: read from the release feed, not typed. Where a package is also
+     on PyPI, the index version is printed beside the repository tag, because the two
+     disagreeing is a fact about the project rather than a mistake to hide. */
+  const relLine = (w) => {
+    const rel = releases.repos?.[w.slug];
+    const pypi = releases.pypi?.[w.slug];
+    if (!rel && !pypi) return w.status ? escape(String(w.status)) : '';
+    const bits = [];
+    if (rel) bits.push(`${escape(rel.tag)} · released ${fmtDate(rel.published_at)}`);
+    if (pypi) bits.push(`${escape(pypi)} on PyPI`);
+    return bits.join(' · ');
+  };
+
+  /* The limit, with its provenance. A limit that a repository states in its own words
+     is quoted, and the file is named; a limit that is mine is not dressed up as a
+     quotation, and the file it was read from is named instead. The earlier page said
+     every limit was "quoted from there rather than written here", which was false for
+     nine of twelve: the longest run of words any of those nine shared with its
+     repository was four, and four words is a phrase, not a sentence. */
+  const limitBlock = (w, cls = '') => {
+    if (!w.cannot_see) return '';
+    const where = w.limit_src
+      ? `<a class="limit-where mono" href="https://github.com/phanindrasai27/${w.slug}/blob/main/${w.limit_src}">${escape(w.limit_src)}</a>`
+      : '';
+    return `<div class="limit${cls ? ' ' + cls : ''}">
+    <p class="limit-what"><span>cannot see</span> ${inline(w.cannot_see)}</p>
+    ${w.cannot_see_quote ? `<p class="limit-quote">“${inline(w.cannot_see_quote)}”</p>` : ''}
+    ${where ? `<p class="limit-from mono">${w.cannot_see_quote ? 'quoted from' : 'read from'} ${where}</p>` : ''}
+  </div>`;
+  };
+
   const entries = (list, showLimit) =>
     `<ol class="entries">\n` +
     list
@@ -508,7 +599,7 @@ async function main() {
     <h3>${escape(w.name)}</h3>
     <p class="claim">${inline(w.claim)}</p>
   </a>
-  ${showLimit && w.cannot_see ? `<p class="limit"><span>cannot see</span> ${inline(w.cannot_see)}</p>` : ''}
+  ${showLimit ? limitBlock(w) : ''}
 </li>`
       )
       .join('\n') +
@@ -525,10 +616,10 @@ async function main() {
       : ''
   }
   ${render(w.body)}
-  ${w.cannot_see ? `<p class="limit"><span>cannot see</span> ${inline(w.cannot_see)}</p>` : ''}
+  ${limitBlock(w)}
   <div class="meta">
     <p>${[w.lang, w.year].filter(Boolean).map((x) => escape(String(x))).join(' · ')}</p>
-    ${w.status ? `<p>${escape(String(w.status))}</p>` : ''}
+    ${relLine(w) ? `<p>${relLine(w)}</p>` : ''}
     <p><a class="ext" href="https://github.com/phanindrasai27/${w.slug}">phanindrasai27/${w.slug}</a>${w.extra ? ` · <a class="ext" href="${w.extra_url}">${escape(w.extra)}</a>` : ''}</p>
   </div>
 </section>`
@@ -571,10 +662,7 @@ ${work.map((w) => `<a href="#${w.slug}">${escape(w.name)}</a>`).join('\n')}
   const repoName = (full) => full.split('/').pop();
   const listWords = (xs) =>
     xs.length === 1 ? xs[0] : xs.length === 2 ? `${xs[0]} and ${xs[1]}` : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`;
-  const displayDate = (iso) =>
-    new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(
-      new Date(`${iso}T00:00:00Z`)
-    );
+  const displayDate = (iso) => fmtDate(iso);
   const counts = {
     mergedCount: numberWord(ossLive.merged_count).replace(/^./, (c) => c.toUpperCase()),
     mergedNoun: ossLive.merged_count === 1 ? 'change' : 'changes',
@@ -592,29 +680,42 @@ ${work.map((w) => `<a href="#${w.slug}">${escape(w.name)}</a>`).join('\n')}
     const proof = w.proof
       ? `<p class="cmd mono">${
           w.proof_kind === 'file' ? '' : '<span class="prompt">$</span> '
-        }${escape(String(w.proof))}</p>${w.proof_note ? `<p class="cmd-note">${inline(w.proof_note)}</p>` : ''}`
+        }${escape(String(w.proof))}</p>${w.proof_note ? `<p class="cmd-note">${inline(w.proof_note)}</p>` : ''}${
+          w.recorded
+            ? `<p class="cmd-run"><span class="when mono">run ${w.recorded_on ? displayDate(String(w.recorded_on)) : ''}${
+                w.recorded_exit !== undefined ? ` · exit ${escape(String(w.recorded_exit))}` : ''
+              }</span>${inline(w.recorded)}</p>`
+            : ''
+        }`
       : '';
     return `<article class="claim${open ? ' claim-open' : ''}">
   <div class="claim-head">
     <h3><a href="/work/#${w.slug}">${escape(w.name)}</a></h3>
-    <p class="claim-tag mono">${[w.lang, w.year].filter(Boolean).map((x) => escape(String(x))).join(' · ')}</p>
+    <p class="claim-tag mono">${[w.lang, w.year, releases.repos?.[w.slug]?.tag]
+      .filter(Boolean)
+      .map((x) => escape(String(x)))
+      .join(' · ')}</p>
   </div>
   <p class="claim-line">${inline(w.claim)}</p>
   ${proof ? `<div class="receipt">${proof}</div>` : ''}
-  ${w.cannot_see ? `<p class="limit"><span>cannot see</span> ${inline(w.cannot_see)}</p>` : ''}
+  ${limitBlock(w)}
 </article>`;
   };
 
-  const family = work.filter((w) => w.selected && w.slug !== 'docclaims').map((w) => claimBlock(w, true)).join('\n');
+  const family = work
+    .filter((w) => w.selected && w.slug !== 'docclaims')
+    .sort((a, b) => (a.selected_order ?? a.order) - (b.selected_order ?? b.order))
+    .map((w) => claimBlock(w, true))
+    .join('\n');
+  /* The eight that are not on the front. This was nine identical blocks of claim,
+     receipt and limit, and the eye slid off it by the third: a wall is not a list.
+     It is now a two-column list of name and claim, and each note states its own limit
+     at the top, where a reader who follows the link lands on it. */
   const othersList = `<ul class="others">
 ${work
   .filter((w) => w.slug !== 'docclaims' && !w.selected)
   .map(
-    (w) => `<li>
-  <h3><a href="/work/#${w.slug}">${escape(w.name)}</a></h3>
-  <p class="claim-line">${inline(w.claim)}</p>
-  ${w.cannot_see ? `<p class="limit"><span>cannot see</span> ${inline(w.cannot_see)}</p>` : ''}
-</li>`
+    (w) => `<li><a href="/work/#${w.slug}"><span class="o-name">${escape(w.name)}</span><span class="o-claim">${inline(w.claim)}</span></a></li>`
   )
   .join('\n')}
 </ul>`;

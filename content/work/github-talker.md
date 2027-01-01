@@ -11,6 +11,8 @@ year: 2026
 # in to the repository, or a live URL in its README. When one of those exists, edit
 # this note because the evidence changed, not because the sentence reads better.
 claim: Checks a citation against the checkout: the file, the line range, and the quoted code in those lines.
+cannot_see_quote: The numbers above are a floor on grounding, not a measure of answer quality.
+limit_src: eval/RESULTS.md
 cannot_see: whether the app answers well. Nine answers prove the checker goes red, not that the retriever works, and the repository holds no recorded run.
 ---
 The app itself needs a model key: Next.js and TypeScript, hybrid semantic and lexical retrieval, streamed answers with clickable citations, all server-side. What runs without one is the citation check, and that is the part which can be tested here.

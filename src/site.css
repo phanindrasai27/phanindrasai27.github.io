@@ -50,7 +50,10 @@
      81 characters (the face is narrow, so a 544px column holds more than 75).
      30rem is the widest column where no page exceeds 75 on any line. */
   --measure: 30rem;
-  --wrap: 62rem;
+  /* 52rem, not 62: the column is 30rem and the rest of the box was empty on a
+     1280 screen. What sits in the right of the box now is the limit beside each
+     claim, which is the one thing on this page a reader should not miss. */
+  --wrap: 52rem;
 
   /* Two micro steps, and they are two different jobs, so the step is one the
      eye can see: 12px for markers (labels, nav, meta rows, numbers) and 14px
@@ -259,7 +262,7 @@ main {
   float: right;
   clear: right;
   width: 13.5rem;
-  margin: 0.3rem -16.5rem 1.2rem 1.6rem;
+  margin: 0.3rem 0 1.2rem 1.8rem;
   padding-left: 0.75rem;
   border-left: 1px solid var(--accent-dim);
 }
@@ -443,7 +446,7 @@ li::marker {
   float: right;
   clear: right;
   width: 13.5rem;
-  margin: 0.2rem -16.5rem 0.9rem 1.6rem;
+  margin: 0.2rem 0 0.9rem 1.8rem;
   padding-left: 0.75rem;
   border-left: 1px solid var(--accent-dim);
   font-family: var(--mono);
@@ -563,27 +566,71 @@ main > p {
 }
 
 .limit {
-  /* serif italic, not mono: at 12 to 14px mono the limit ran to three and four
-     lines on a phone and read louder than the claim it qualifies. The label keeps
-     the accent colour, the sentence keeps the reading face, and the text is short
-     enough now to sit in two lines. */
+  /* This was 14px italic in the footnote grey at the end of every block, which is
+     exactly where a reader stops reading, on a page whose whole argument is that a
+     claim is only as good as what it admits. It is a marked element now: a rule
+     down the left, the label in the accent, the sentence at reading size, and the
+     file it came from underneath. */
+  margin: 1.2rem 0 0;
+  padding: 0.1rem 0 0.1rem 0.9rem;
+  border-left: 2px solid var(--accent-dim);
+  max-width: 32rem;
+}
+.limit-what {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.02rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.limit-what span {
+  font-family: var(--mono);
+  font-size: var(--text-meta);
+  color: var(--accent-text);
+  margin-right: 0.4em;
+}
+.limit-what span::after {
+  content: ":";
+}
+.limit-quote {
+  /* the repository's own sentence outranks the paraphrase above it, so it is ink
+     and italic while the paraphrase stays ink-2 */
+  margin: 0.5rem 0 0;
   font-family: var(--serif);
   font-style: italic;
-  font-size: var(--text-note);
+  font-size: 1rem;
   line-height: 1.5;
-  color: var(--ink-3);
+  color: var(--ink);
+}
+.limit-from {
   margin: 0.5rem 0 0;
-  max-width: 34rem;
+  font-size: var(--text-meta);
+  color: var(--ink-3);
 }
-.limit span {
-  font-style: normal;
-  color: var(--accent-text);
-  margin-right: 0.15em;
+.limit-where {
+  color: var(--ink-2);
+  text-decoration: none;
+  border-bottom: 1px solid var(--accent-dim);
 }
-.limit span::after {
-  /* a middle dot in the rule colour was 1.27:1 against the paper, which is
-     invisible; the label and the sentence it introduces want a colon anyway */
-  content: ":";
+.limit-where:hover {
+  color: var(--ink-hover);
+  border-bottom-color: var(--accent);
+}
+
+/* On a wide screen the limit moves into the right of the frame, beside the claim it
+   qualifies, so the thing the page is actually about is visible without reading to
+   the bottom of the block. The article contains its own float. */
+.claim {
+  display: flow-root;
+}
+@media (min-width: 1080px) {
+  .claim .limit {
+    float: right;
+    clear: right;
+    width: 16rem;
+    max-width: none;
+    margin: 0.1rem 0 1.2rem 1.8rem;
+  }
 }
 
 /* ------------------------------------------------------------------ work */
@@ -770,8 +817,26 @@ main > p {
   .hero-side .kicker {
     font-size: var(--text-meta);
   }
+}
+@media (max-width: 400px) {
+  /* at 320 the one line saying what he does broke before "Chennai" and left a
+     dangling separator; a size down fits it on one line on the narrowest phone */
+  .hero-side .kicker {
+    font-size: 0.7rem;
+  }
   pre code {
     font-size: 0.82rem;
+  }
+  /* The console block on the home page is a shape rather than a transcript, so on a
+     phone it wraps instead of being cut off. It is the one block carrying the
+     study's real numbers, and it was clipped mid-word with nothing to say so. */
+  pre[data-lang="console"] {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    overflow-x: hidden;
+  }
+  .code-console::after {
+    display: none;
   }
   .entries li {
     grid-template-columns: 1.6rem 1fr;
@@ -994,40 +1059,48 @@ main > p {
   color: var(--ink-2);
 }
 
-/* the eight that are not on the front: the claim and its limit, nothing else */
+/* The eight that are not on the front. This was nine identical blocks of claim,
+   receipt and limit, and the eye slid off it by the third: repetition at that length
+   reads as a wall rather than a list. It is a two-column list now, name and claim,
+   and the limits live at the top of the notes it links to. */
 .others {
   list-style: none;
-  margin: 1.4rem 0 0;
+  margin: 1.2rem 0 0;
   padding: 0;
-}
-.others li {
-  padding-block: 1.15rem;
+  max-width: 46rem;
   border-top: 1px solid var(--rule);
 }
-.others li:last-child {
+.others li {
+  margin: 0;
   border-bottom: 1px solid var(--rule);
 }
-.others h3 {
-  margin: 0;
-  font-family: var(--mono);
-  font-size: var(--text-note);
-  font-weight: 400;
-}
-.others h3 a {
-  color: var(--ink);
+.others a {
+  display: grid;
+  grid-template-columns: 11.5rem minmax(0, 1fr);
+  gap: 0 1.4rem;
+  align-items: baseline;
+  padding: 0.72rem 0;
   text-decoration: none;
 }
-.others h3 a:hover {
-  color: var(--ink-hover);
-  text-decoration: underline;
-  text-underline-offset: 0.16em;
+.others .o-name {
+  font-family: var(--mono);
+  font-size: var(--text-meta);
+  color: var(--ink);
 }
-.others .claim-line {
-  margin-top: 0.3rem;
+.others a:hover .o-name {
+  color: var(--accent);
+}
+.others .o-claim {
+  color: var(--ink-2);
   font-size: 0.98rem;
+  line-height: 1.45;
 }
-.others .limit {
-  margin-top: 0.45rem;
+@media (max-width: 620px) {
+  .others a {
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+    padding: 0.9rem 0;
+  }
 }
 
 @media (max-width: 620px) {
@@ -1038,4 +1111,22 @@ main > p {
     grid-template-columns: 4rem minmax(0, 1fr);
     gap: 0.6rem;
   }
+}
+
+/* the line that says the receipt was actually run, and what came back. It sits
+   inside the receipt because it is part of the same evidence, and it is the only
+   line in there that could not have been written without running the command. */
+.receipt .cmd-run {
+  margin: 0.55rem 0 0;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--rule);
+  font-size: var(--text-note);
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+.receipt .cmd-run .when {
+  display: block;
+  font-size: var(--text-meta);
+  color: var(--accent-text);
+  margin-bottom: 0.15rem;
 }
