@@ -741,7 +741,7 @@ ${work
 
   const record = `<div class="record">
   <p class="record-big"><span class="n mono">${ossLive.merged_count}</span> merged <span class="sep">/</span> <span class="n mono">${ossLive.open_count}</span> open</p>
-  <p class="record-what">Changes of mine in other people’s projects, read from GitHub while this page was built, on ${readWhen}.</p>
+  <p class="record-what">Fixes I have sent to other people’s projects. Read from GitHub while this page was built, on ${readWhen}.</p>
   <dl class="record-repos">
     <div><dt class="mono">merged</dt><dd>${byRepo(ossLive.merged)}</dd></div>
     <div><dt class="mono">open</dt><dd>${byRepo(ossLive.open)}</dd></div>
@@ -750,8 +750,15 @@ ${work
   <p class="src mono"><a href="/open-source/">Every pull request, by repository →</a></p>
 </div>`;
 
+  /* the day job in three numbers, typed from the resume and nothing else */
+  const stats = `<dl class="stats">
+    <div><dt>1000+</dt><dd>dealers pan-India on the Dealer Intelligence Agent</dd></div>
+    <div><dt>25+</dt><dd>Power BI dashboards over 25+ KPIs, in daily use by 1000+ dealers</dd></div>
+    <div><dt>8</dt><dd>VINs across every DVLA registration flow</dd></div>
+  </dl>`;
+
   const extra = {
-    '/': { selected, ...counts, family, othersList, record, reach: contactLinks('reach-links') },
+    '/': { selected, ...counts, family, othersList, record, reach: contactLinks('reach-links'), stats },
     '/work/': { full: workSections, rest: othersList, jump, ...counts },
     '/open-source/': { merged: prList(ossLive.merged), ...counts },
     '/about/': {

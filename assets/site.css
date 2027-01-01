@@ -339,7 +339,10 @@ h2.label {
   color: var(--ink-2);
   font-weight: 400;
   margin: 3.4rem 0 0.9rem;
-  text-wrap: nowrap;
+  /* these were nowrap, which was fine for "The day job" and cut the dates off the
+     role line on the experience page at 390: a label can be a sentence */
+  text-wrap: normal;
+  overflow-wrap: break-word;
 }
 
 a {
@@ -455,6 +458,14 @@ li::marker {
   color: var(--ink-2);
   text-align: left;
   font-style: normal;
+}
+
+@media (min-width: 1080px) {
+  /* the note belongs in the empty right of the frame, not inside the 30rem column
+     where a right float squeezes the paragraph it annotates to half its width */
+  .snote {
+    margin-right: -20rem;
+  }
 }
 
 @media (max-width: 1080px) {
@@ -785,6 +796,12 @@ main > p {
 @media (max-width: 620px) {
   body {
     font-size: 1.03125rem;
+  }
+  /* four nav items at the metadata size wrapped, leaving About alone on a second
+     line; a size down fits the row on the narrowest phone */
+  .nav {
+    gap: 0.85rem;
+    font-size: 0.72rem;
   }
   /* the trueline block is real output, so the lines are the program's and not
      shortened to fit. A smaller size on a phone fits most of them, and the block
@@ -1129,4 +1146,32 @@ main > p {
   font-size: var(--text-meta);
   color: var(--accent-text);
   margin-bottom: 0.15rem;
+}
+
+/* The three numbers of the day job, on the first screen: the page was text from
+   top to bottom until the receipts started, and this is the one place a figure
+   carries the argument better than a sentence. */
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 2.2rem;
+  margin: 1.4rem 0 0.4rem;
+  padding: 1.1rem 0 0;
+  border-top: 1px solid var(--rule);
+}
+.stats div {
+  margin: 0 0 0.6rem;
+}
+.stats dt {
+  font-family: var(--mono);
+  font-size: 1.5rem;
+  color: var(--accent-text);
+  letter-spacing: -0.01em;
+}
+.stats dd {
+  margin: 0.1rem 0 0;
+  font-size: var(--text-note);
+  color: var(--ink-2);
+  max-width: 12rem;
+  line-height: 1.4;
 }

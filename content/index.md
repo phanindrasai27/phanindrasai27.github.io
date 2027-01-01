@@ -11,7 +11,11 @@ Search stops finding a note after an import. A checker rejects a correct answer 
 
 :: The day job
 
-At Royal Enfield, a multi-agent AI Field Visit System in Microsoft Copilot Studio, with an orchestrator coordinating Field Sales and Field Service Fabric data agents over MCP, used by Area Sales Managers. A Copilot Studio Dealer Intelligence Agent on Power BI semantic models for 1000+ dealers pan-India. 25+ Power BI dashboards over 25+ KPIs, in daily use by 1000+ dealers. [The rest of it, end to end →](/experience/)
+At Royal Enfield, a multi-agent AI Field Visit System in Microsoft Copilot Studio, with an orchestrator coordinating Field Sales and Field Service Fabric data agents over MCP, used by Area Sales Managers. A Copilot Studio Dealer Intelligence Agent on Power BI semantic models for 1000+ dealers pan-India. 25+ Power BI dashboards over 25+ KPIs, in daily use by 1000+ dealers.
+
+{{stats}}
+
+[The rest of it, end to end →](/experience/)
 
 :: What I have built
 
