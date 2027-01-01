@@ -12,6 +12,9 @@ cannot_see_quote: The uncheckable share is an upper bound, not a measurement.
 limit_src: README.md
 cannot_see: the prose half. About one in three prose claims survives a blind read, three rule sets failed to fix it, and the uncheckable share is an upper bound rather than a measurement.
 proof: python3 docclaims.py path/to/repo
+recorded: on trueline: 26 claim units, code-block claims 24 met 58.3% of checkable, prose claims 2 met 50.0%, executed as written 0
+recorded_on: 2027-01-02
+proof_kind: command
 proof_note: static analysis only. It never executes the target's code, never installs anything and never writes to the repository.
 ---
 

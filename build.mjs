@@ -606,13 +606,20 @@ async function main() {
     `\n</ol>`;
 
   const workSections = work
+    .filter((w) => w.selected)
     .map(
       (w) => `<section class="work-item" id="${w.slug}">
   <h2>${escape(w.name)}</h2>
   <p class="claim">${inline(w.claim)}</p>
   ${
     w.proof
-      ? `<div class="receipt"><p class="cmd mono">${w.proof_kind === 'file' ? '' : '<span class="prompt">$</span> '}${escape(String(w.proof))}</p>${w.proof_note ? `<p class="cmd-note">${inline(w.proof_note)}</p>` : ''}</div>`
+      ? `<div class="receipt"><p class="cmd mono">${w.proof_kind === 'file' ? '' : '<span class="prompt">$</span> '}${escape(String(w.proof))}</p>${w.proof_note ? `<p class="cmd-note">${inline(w.proof_note)}</p>` : ''}${
+          w.recorded
+            ? `<p class="cmd-run"><span class="when mono">run ${w.recorded_on ? fmtDate(String(w.recorded_on)) : ''}${
+                w.recorded_exit !== undefined ? ` · exit ${escape(String(w.recorded_exit))}` : ''
+              }</span>${inline(w.recorded)}</p>`
+            : ''
+        }</div>`
       : ''
   }
   ${render(w.body)}
@@ -629,7 +636,7 @@ async function main() {
   // the row of links at the top of /work/, generated from the same list, so it cannot
   // fall out of step with the sections under it
   const jump = `<nav class="jump" aria-label="Projects">
-${work.map((w) => `<a href="#${w.slug}">${escape(w.name)}</a>`).join('\n')}
+${work.filter((w) => w.selected).map((w) => `<a href="#${w.slug}">${escape(w.name)}</a>`).join('\n')}
 </nav>`;
 
   const prList = (group) =>
@@ -744,8 +751,8 @@ ${work
 </div>`;
 
   const extra = {
-    '/': { selected, ...counts, family, othersList, record },
-    '/work/': { all: workSections, jump, ...counts },
+    '/': { selected, ...counts, family, othersList, record, reach: contactLinks('reach-links') },
+    '/work/': { full: workSections, rest: othersList, jump, ...counts },
     '/open-source/': { merged: prList(ossLive.merged), ...counts },
     '/about/': {
       contact: `<div class="page-aside">\n  <p class="aside-label">Contact</p>\n  ${contactLinks()}\n</div>`,

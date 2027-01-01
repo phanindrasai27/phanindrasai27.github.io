@@ -1,6 +1,6 @@
 ---
 title: Colophon
-order: 5
+order: 6
 description: How this site is made.
 ---
 

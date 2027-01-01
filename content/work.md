@@ -1,6 +1,6 @@
 ---
-title: Work
-nav: Work
+title: Projects
+nav: Projects
 order: 2
 description: Twelve repositories: evaluation, retrieval, the evidence behind a result, and two phone apps.
 ---
@@ -9,8 +9,14 @@ description: Twelve repositories: evaluation, retrieval, the evidence behind a r
 
 They are not a monorepo, a framework or a shared release. Each has its own tests, its own licence and its own history, and each one states its limits in its own README. If you are deciding where to start, [Where to start](https://github.com/phanindrasai27/evidence) is the index that says what each one answers.
 
-:: The {{repoWord}} repositories
+:: The four, in full
 
 {{jump}}
 
-{{all}}
+{{full}}
+
+:: The other eight
+
+Each of these carries the same two things on its own note: the command or the file that settles its claim, and the limit it states. They are a list here because a catalogue of twelve identical pages is not a body of work.
+
+{{rest}}

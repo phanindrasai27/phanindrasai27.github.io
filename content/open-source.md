@@ -1,7 +1,7 @@
 ---
 title: Open source
 nav: Open source
-order: 3
+order: 4
 description: Changes merged into other people’s projects, reviewed by their maintainers.
 ---
 

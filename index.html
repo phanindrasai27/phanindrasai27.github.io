@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Phanindra Sai Bollarapu · Analytics, product and applied AI</title>
-<meta name="description" content="Analytics, product and applied AI in Chennai. Tools that catch AI and search systems getting worse before a user does, and the evidence behind each claim.">
+<meta name="description" content="Associate Consultant at Royal Enfield in Chennai. Multi-agent systems, analytics at dealer scale, and twelve tools that check whether a result still holds.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0e0c0a">
 <link rel="canonical" href="https://phanindrasai27.github.io/">
 <meta property="og:title" content="Phanindra Sai Bollarapu · Analytics, product and applied AI">
-<meta property="og:description" content="Analytics, product and applied AI in Chennai. Tools that catch AI and search systems getting worse before a user does, and the evidence behind each claim.">
+<meta property="og:description" content="Associate Consultant at Royal Enfield in Chennai. Multi-agent systems, analytics at dealer scale, and twelve tools that check whether a result still holds.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://phanindrasai27.github.io/">
 <meta property="og:site_name" content="Phanindra Sai Bollarapu">
@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="Phanindra Sai Bollarapu · Analytics, product and applied AI · Chennai">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Phanindra Sai Bollarapu · Analytics, product and applied AI">
-<meta name="twitter:description" content="Analytics, product and applied AI in Chennai. Tools that catch AI and search systems getting worse before a user does, and the evidence behind each claim.">
+<meta name="twitter:description" content="Associate Consultant at Royal Enfield in Chennai. Multi-agent systems, analytics at dealer scale, and twelve tools that check whether a result still holds.">
 <meta name="twitter:image" content="https://phanindrasai27.github.io/assets/og-image.png">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -31,21 +31,22 @@
 <a class="skip" href="#main">Skip to text</a>
 <header class="head wrap">
   <a class="brand" href="/">Phanindra Sai Bollarapu</a>
-  <nav class="nav"><a href="/work/">Work</a><a href="/open-source/">Open source</a><a href="/about/">About</a></nav>
+  <nav class="nav"><a href="/work/">Projects</a><a href="/experience/">Experience</a><a href="/open-source/">Open source</a><a href="/about/">About</a></nav>
 </header>
 <main id="main" class="wrap">
 <header class="hero">
   <h1 class="site-name">Phanindra Sai Bollarapu</h1>
   <div class="hero-side">
-    <p class="kicker">Analytics, product and applied AI · Chennai</p>
+    <p class="kicker">Analytics, product and applied AI · Chennai</p>
     <ul class="links"><li><a class="ext" href="https://github.com/phanindrasai27">GitHub</a></li><li><a class="ext" href="https://www.linkedin.com/in/phanindra-sai">LinkedIn</a></li><li><a href="mailto:bollarapuphanindra1375645@gmail.com">Email</a></li></ul>
   </div>
 </header>
-<p>I am an Associate Consultant (Analyst) at Royal Enfield in Chennai, where I build the analytics and the agents the sales side runs on: a multi-agent AI Field Visit System in Copilot Studio for Area Sales Managers, a Copilot Studio Dealer Intelligence Agent on Power BI semantic models for 1000+ dealers pan-India, and 25+ Power BI dashboards over 25+ KPIs, in daily use by 1000+ dealers.</p>
-<p>Outside work, I build tools that catch AI and search systems getting worse before a user does.</p>
-<p>Search stops finding a note after an import. A checker rejects a correct answer because someone else worded it. A test suite goes green over a change that gets reverted a week later. None of it throws an error.</p>
-<p>Every number here comes from one of two places. A few are read from GitHub while the page is built, and say when. The rest are read out of the repository they describe, and each one names the file to open. Nothing is remembered, estimated, or rounded up.</p>
-<h2 class="label">Three of them</h2>
+<p>I am an Associate Consultant (Analyst) at Royal Enfield in Chennai. I build the analytics and the agents the sales side runs on, and most of my time goes to the question that comes after the demo: whether a system still does what it was said to do.</p>
+<p>Search stops finding a note after an import. A checker rejects a correct answer because someone else worded it. A test suite goes green over a change that gets reverted a week later. None of it throws an error. That gap is what I build against, at work and after it.</p>
+<h2 class="label">The day job</h2>
+<p>At Royal Enfield, a multi-agent AI Field Visit System in Microsoft Copilot Studio, with an orchestrator coordinating Field Sales and Field Service Fabric data agents over MCP, used by Area Sales Managers. A Copilot Studio Dealer Intelligence Agent on Power BI semantic models for 1000+ dealers pan-India. 25+ Power BI dashboards over 25+ KPIs, in daily use by 1000+ dealers. <a href="/experience/">The rest of it, end to end →</a></p>
+<h2 class="label">What I have built</h2>
+<p>Twelve repositories, one question from different sides: when a system that answers questions changes, how do you know it did not get worse, and what evidence do you have for that? Four of them are below; the other eight follow, and every one states the thing that settles it and the limit it cannot see.</p>
 <article class="claim claim-open">
   <div class="claim-head">
     <h3><a href="/work/#trueline">trueline</a></h3>
@@ -85,21 +86,15 @@
     <p class="limit-from mono">read from <a class="limit-where mono" href="https://github.com/phanindrasai27/undone/blob/main/README.md">README.md</a></p>
   </div>
 </article>
-<h2 class="label">The study</h2>
+<h2 class="label">The paper</h2>
 <h2 id="docclaims">docclaims</h2>
 <p>How much of what a project says about itself is backed by something that runs?</p>
-<p>Seventy-one Python and TypeScript projects with 8,000 to 20,000 stars, a band fixed before any repository was read so the population fits inside one enumerable result set. Two of the seventy-one run their own documentation as written. The median project has a check behind 31.2% of the claims that can be checked at all. Twenty-one have nothing behind anything.</p>
-<div class="code code-console"><pre data-lang="console" tabindex="0"><code>$ python3 docclaims.py path/to/repo
-  yourproject: 63 claim units
-  code-block claims  33 met  51.5% of checkable  [RELIABLE: 88/90 correct in three blind audits]
-  prose claims       30 met  69.2% of checkable  [NOT RELIABLE: about 1 in 3 survives a blind read]
-  executed as written (E1): 0 code-block units, 0 prose units</code></pre></div>
-<p>Static analysis only: it never executes the target's code and never writes to the repository. Every claim comes out with its grade, its file, its line, and the evidence string behind the grade. The block above is the shape of that output, with the study's audit figures in the brackets; your own repository gives you your own numbers. The study is frozen where a live number is not: <a href="https://github.com/phanindrasai27/docclaims/blob/main/RESULTS.md" class="ext" rel="noopener">RESULTS.md</a> has the tables, <a href="https://github.com/phanindrasai27/docclaims/blob/main/PREREGISTRATION.md" class="ext" rel="noopener">PREREGISTRATION.md</a> was written before any repository was read, and every change after that is in <a href="https://github.com/phanindrasai27/docclaims/blob/main/DEVIATIONS.md" class="ext" rel="noopener">DEVIATIONS.md</a>.</p>
-<p><strong>What it cannot see.</strong> The prose half did not survive its audits: about one in three prose claims survives a blind read, and three rule sets failed to fix it (kappa 0.757, 0.536, 0.418). The uncheckable share is an upper bound, not a measurement. <a href="https://phanindrasai27.github.io/docclaims/" class="ext" rel="noopener">The paper</a> says so in its own words.</p>
+<p><a href="https://phanindrasai27.github.io/docclaims/" class="ext" rel="noopener">The paper</a> is the finding: seventy-one Python and TypeScript projects with 8,000 to 20,000 stars, a band fixed before any repository was read. Two of the seventy-one run their own documentation as written. The median project has a check behind 31.2% of the claims that can be checked at all. Twenty-one have nothing behind anything. The prose half did not survive its own audits, and the paper says so rather than quoting the number it would have produced.</p>
+<p>The design was frozen in <a href="https://github.com/phanindrasai27/docclaims/blob/main/PREREGISTRATION.md" class="ext" rel="noopener">PREREGISTRATION.md</a> before any repository was read, the tables are in <a href="https://github.com/phanindrasai27/docclaims/blob/main/RESULTS.md" class="ext" rel="noopener">RESULTS.md</a>, and every change after that is in <a href="https://github.com/phanindrasai27/docclaims/blob/main/DEVIATIONS.md" class="ext" rel="noopener">DEVIATIONS.md</a>.</p>
 <h2 class="label">The record</h2>
 <div class="record">
   <p class="record-big"><span class="n mono">17</span> merged <span class="sep">/</span> <span class="n mono">9</span> open</p>
-  <p class="record-what">Changes of mine in other people’s projects, read from GitHub while this page was built, on 2 January 2027 at 00:04 IST.</p>
+  <p class="record-what">Changes of mine in other people’s projects, read from GitHub while this page was built, on 2 January 2027 at 00:07 IST.</p>
   <dl class="record-repos">
     <div><dt class="mono">merged</dt><dd>FinancePy 13 · pypdf 3 · inspect_ai 1</dd></div>
     <div><dt class="mono">open</dt><dd>playbook-08-multimodal-mlops 3 · docling-core 1 · lm-evaluation-harness 1 · promptfoo 1 · awesome-mcp-servers 1 · humanize 1 · filelock 1</dd></div>
@@ -108,7 +103,6 @@
   <p class="src mono"><a href="/open-source/">Every pull request, by repository →</a></p>
 </div>
 <h2 class="label">The other eight</h2>
-<p>Each states its own limit at the top of its note, and names the file it was read from.</p>
 <ul class="others">
 <li><a href="/work/#basis"><span class="o-name">basis</span><span class="o-claim">One JSON file per claim: what was checked, what was missed, what would prove it wrong.</span></a></li>
 <li><a href="/work/#swarmtest"><span class="o-name">swarmtest</span><span class="o-claim">Checks whether a generated test catches planted bugs before you accept it.</span></a></li>
@@ -119,9 +113,9 @@
 <li><a href="/work/#cadence"><span class="o-name">cadence</span><span class="o-claim">Offline Android planner for your day and workout, with evidence strength for each habit.</span></a></li>
 <li><a href="/work/#vault-bookmarks"><span class="o-name">vault-bookmarks</span><span class="o-claim">Save what you share into a library you own.</span></a></li>
 </ul>
-<h2 class="label">What this page cannot show</h2>
-<p>The record counts pull requests, not impact: a merged change can be one line, and the search API has no opinion about whether it was any good. It counts merges, not reviews: thirteen of the seventeen were merged with no review written on the pull request, which means none was recorded there, not that nobody looked. The study is a sample of seventy-one repositories, and the bucket the headline leans on is labelled NOT MEASURED.</p>
-<p>Every project above states its own limit. Where the repository says it in its own words, that sentence is quoted and the file is named; where it does not, the line is mine, read from the file named under it. Where a claim has no command behind it, this page says that instead of grading it: one of the four has a file to read rather than a command to run, and the receipt says which.</p>
+<h2 class="label">Where to find me</h2>
+<p>The fastest way is email. I answer it.</p>
+<ul class="links reach-links"><li><a class="ext" href="https://github.com/phanindrasai27">GitHub</a></li><li><a class="ext" href="https://www.linkedin.com/in/phanindra-sai">LinkedIn</a></li><li><a href="mailto:bollarapuphanindra1375645@gmail.com">Email</a></li></ul>
 </main>
 <footer class="foot wrap">
   <p class="mono">Chennai, India</p>
