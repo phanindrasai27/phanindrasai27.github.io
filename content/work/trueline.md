@@ -3,11 +3,12 @@ name: trueline
 slug: trueline
 order: 3
 selected: true
+selected_order: 1
 lang: Python
-status: v0.4.2 on PyPI
+status: v0.6.2 in the repository, 0.4.2 on PyPI
 year: 2026
-claim: A gate that fails a build when retrieval got worse.
-cannot_see: whether your retrieval is good. It catches a change that made it worse.
+claim: Fails your CI build when a change makes search or RAG retrieval worse, and says why.
+cannot_see: whether your retrieval was good to begin with. It scores retrieval, not answers.
 extra: trueline-gate on PyPI
 extra_url: https://pypi.org/project/trueline-gate/
 ---
