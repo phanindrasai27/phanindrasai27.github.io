@@ -501,79 +501,13 @@ async function main() {
     console.warn(`  pull requests not refreshed (${e.message}); using the snapshot dated ${oss.snapshot}`);
   }
 
-  /* Releases are the second thing here that changes without anyone editing a file.
-     A hand-typed status field said v1.1.1 for cadence on the morning v1.1.3 was
-     published, and v0.6.2 for trueline when its latest release was v1.3.2, on a page
-     whose first paragraph promises that numbers are read rather than remembered.
-     So the tags are read, the package index is read, and both are written back to a
-     snapshot that the next failed build falls back on. A repository with no release
-     keeps its typed status, which is a description rather than a version. */
-  const PYPI = { trueline: 'trueline-gate' };
-  const REL_SNAPSHOT = path.join(ROOT, 'data', 'releases.json');
-  let releases = { snapshot: BUILT, fetched_at: null, repos: {}, pypi: {} };
-  try {
-    releases = JSON.parse(await readFile(REL_SNAPSHOT, 'utf8'));
-  } catch {}
-  try {
-    const get = async (url, headers = {}) => {
-      const res = await fetch(url, {
-        headers: {
-          'user-agent': 'phanindrasai27.github.io build',
-          accept: 'application/vnd.github+json',
-          ...(token ? { authorization: `Bearer ${token}` } : {}),
-          ...headers,
-        },
-        signal: AbortSignal.timeout(15000),
-      });
-      if (res.status === 404) return null;
-      if (!res.ok) throw new Error(`${url} returned ${res.status}`);
-      return res.json();
-    };
-    const rows = await Promise.all(
-      work.map(async (w) => {
-        const rel = await get(`https://api.github.com/repos/phanindrasai27/${w.slug}/releases/latest`);
-        return [w.slug, rel ? { tag: rel.tag_name, published_at: rel.published_at, url: rel.html_url } : null];
-      })
-    );
-    const pypiRows = await Promise.all(
-      Object.entries(PYPI).map(async ([slug, pkg]) => {
-        const j = await get(`https://pypi.org/pypi/${pkg}/json`, { accept: 'application/json' });
-        return [slug, j ? j.info.version : null];
-      })
-    );
-    releases = {
-      snapshot: BUILT,
-      fetched_at: new Date().toISOString(),
-      repos: Object.fromEntries(rows.filter(([, v]) => v)),
-      pypi: Object.fromEntries(pypiRows.filter(([, v]) => v)),
-    };
-    const next = JSON.stringify(releases, null, 2) + '\n';
-    const previous = await readFile(REL_SNAPSHOT, 'utf8').catch(() => '');
-    if (previous !== next) await writeFile(REL_SNAPSHOT, next);
-  } catch (e) {
-    console.warn(`  releases not refreshed (${e.message}); using the snapshot dated ${releases.snapshot}`);
-  }
-
   const fmtDate = (iso) =>
     new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(
       new Date(`${String(iso).slice(0, 10)}T00:00:00Z`)
     );
 
-  /* The version line: read from the release feed, not typed. Where a package is also
-     on PyPI, the index version is printed beside the repository tag, because the two
-     disagreeing is a fact about the project rather than a mistake to hide. */
-  const relLine = (w) => {
-    const rel = releases.repos?.[w.slug];
-    const pypi = releases.pypi?.[w.slug];
-    if (!rel && !pypi) return w.status ? escape(String(w.status)) : '';
-    const bits = [];
-    if (rel) bits.push(`${escape(rel.tag)} · released ${fmtDate(rel.published_at)}`);
-    if (pypi) bits.push(`${escape(pypi)} on PyPI`);
-    return bits.join(' · ');
-  };
-
-  /* The limit, with its provenance. A limit that a repository states in its own words
-     is quoted, and the file is named; a limit that is mine is not dressed up as a
+  /* The limit, with its provenance. A limit a repository states in its own words is
+     quoted and the file is named; a limit that is mine is not dressed up as a
      quotation, and the file it was read from is named instead. The earlier page said
      every limit was "quoted from there rather than written here", which was false for
      nine of twelve: the longest run of words any of those nine shared with its
@@ -626,7 +560,7 @@ async function main() {
   ${limitBlock(w)}
   <div class="meta">
     <p>${[w.lang, w.year].filter(Boolean).map((x) => escape(String(x))).join(' · ')}</p>
-    ${relLine(w) ? `<p>${relLine(w)}</p>` : ''}
+    ${w.status ? `<p>${escape(String(w.status))}</p>` : ''}
     <p><a class="ext" href="https://github.com/phanindrasai27/${w.slug}">phanindrasai27/${w.slug}</a>${w.extra ? ` · <a class="ext" href="${w.extra_url}">${escape(w.extra)}</a>` : ''}</p>
   </div>
 </section>`
@@ -698,10 +632,7 @@ ${work.filter((w) => w.selected).map((w) => `<a href="#${w.slug}">${escape(w.nam
     return `<article class="claim${open ? ' claim-open' : ''}">
   <div class="claim-head">
     <h3><a href="/work/#${w.slug}">${escape(w.name)}</a></h3>
-    <p class="claim-tag mono">${[w.lang, w.year, releases.repos?.[w.slug]?.tag]
-      .filter(Boolean)
-      .map((x) => escape(String(x)))
-      .join(' · ')}</p>
+    <p class="claim-tag mono">${[w.lang, w.year].filter(Boolean).map((x) => escape(String(x))).join(' · ')}</p>
   </div>
   <p class="claim-line">${inline(w.claim)}</p>
   ${proof ? `<div class="receipt">${proof}</div>` : ''}
@@ -722,7 +653,7 @@ ${work.filter((w) => w.selected).map((w) => `<a href="#${w.slug}">${escape(w.nam
 ${work
   .filter((w) => w.slug !== 'docclaims' && !w.selected)
   .map(
-    (w) => `<li><a href="/work/#${w.slug}"><span class="o-name">${escape(w.name)}</span><span class="o-claim">${inline(w.claim)}</span></a></li>`
+    (w) => `<li><a href="/work/#${w.slug}"><span class="o-name">${escape(w.name)}</span><span class="o-claim">${inline(w.claim)}</span></a>${limitBlock(w, 'limit-min')}</li>`
   )
   .join('\n')}
 </ul>`;
@@ -754,7 +685,7 @@ ${work
   const stats = `<dl class="stats">
     <div><dt>1000+</dt><dd>dealers pan-India on the Dealer Intelligence Agent</dd></div>
     <div><dt>25+</dt><dd>Power BI dashboards over 25+ KPIs, in daily use by 1000+ dealers</dd></div>
-    <div><dt>8</dt><dd>VINs across every DVLA registration flow</dd></div>
+    <div><dt>8</dt><dd>VINs across the General and Private registration flows</dd></div>
   </dl>`;
 
   const extra = {

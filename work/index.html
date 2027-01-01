@@ -34,8 +34,8 @@
 </header>
 <main id="main" class="wrap">
 <h1 class="page-title">Projects</h1>
-<p>Twelve repositories, one habit.<span class="snote">Twelve repositories, written between 2025 and 2027. Seven answer one question from different sides, one asks it a level up, two are about the work that comes before a system is worth measuring, and two are phone apps. No monorepo, no shared release: each has its own tests, its own licence and its own history.</span> Seven of them answer one question from different sides: when a system that answers questions changes, how do you know it did not get worse, and what evidence do you have for that. One asks the same question a level up: how much of what a project says about itself is backed by something that runs. Two are about the work that comes before a system is worth measuring. Two are phone apps built to the same habit on a different subject.</p>
-<p>They are not a monorepo, a framework or a shared release. Each has its own tests, its own licence and its own history, and each one states its limits in its own README. If you are deciding where to start, <a href="https://github.com/phanindrasai27/evidence" class="ext" rel="noopener">Where to start</a> is the index that says what each one answers.</p>
+<p>Twelve repositories, one habit. Seven answer one question from different sides: when a system that answers questions changes, how do you know it did not get worse, and what evidence do you have for that? One asks it a level up: how much of what a project says about itself is backed by something that runs. Two are about the work that comes before a system is worth measuring. Two are phone apps built to the same habit on a different subject.</p>
+<p>Eleven were created between 18 December 2026 and 1 January 2027; github-talker is from April 2025. They are not a monorepo or a shared release: each has its own tests, its own licence and its own history. If you are deciding where to start, <a href="https://github.com/phanindrasai27/evidence" class="ext" rel="noopener">Where to start</a> is the index that says what each one answers.</p>
 <h2 class="label">The four, in full</h2>
 <nav class="jump" aria-label="Projects">
 <a href="#docclaims">docclaims</a>
@@ -140,7 +140,7 @@ the gate failed the corpus that moved, as it must</code></pre></div>
   </div>
   <div class="meta">
     <p>Python · 2026</p>
-    <p>v1.3.2 · released 21 December 2026 · 0.4.2 on PyPI</p>
+    
     <p><a class="ext" href="https://github.com/phanindrasai27/trueline">phanindrasai27/trueline</a> · <a class="ext" href="https://pypi.org/project/trueline-gate/">trueline-gate on PyPI</a></p>
   </div>
 </section>
@@ -173,21 +173,53 @@ needs the repositories to re-derive them. The rules that need no clone still run
   </div>
   <div class="meta">
     <p>Python · 2026</p>
-    <p>v0.2.0 · released 20 December 2026</p>
+    <p>11 Python repositories</p>
     <p><a class="ext" href="https://github.com/phanindrasai27/undone">phanindrasai27/undone</a></p>
   </div>
 </section>
 <h2 class="label">The other eight</h2>
-<p>Each of these carries the same two things on its own note: the command or the file that settles its claim, and the limit it states. They are a list here because a catalogue of twelve identical pages is not a body of work.</p>
+<p>Each states the limit it cannot see. The command or the file that settles its claim is on its note, which is a click away, because twelve identical pages is a catalogue rather than a body of work.</p>
 <ul class="others">
-<li><a href="/work/#basis"><span class="o-name">basis</span><span class="o-claim">One JSON file per claim: what was checked, what was missed, what would prove it wrong.</span></a></li>
-<li><a href="/work/#swarmtest"><span class="o-name">swarmtest</span><span class="o-claim">Checks whether a generated test catches planted bugs before you accept it.</span></a></li>
-<li><a href="/work/#forward-deployed-engineer"><span class="o-name">forward-deployed-engineer</span><span class="o-claim">Six offline drills for the ways customer deployments break, with a scorer.</span></a></li>
-<li><a href="/work/#two-answers"><span class="o-name">two-answers</span><span class="o-claim">Tests whether an answer checker accepts correct answers and rejects bad ones.</span></a></li>
-<li><a href="/work/#github-talker"><span class="o-name">github-talker</span><span class="o-claim">Checks a citation against the checkout: the file, the line range, and the quoted code in those lines.</span></a></li>
-<li><a href="/work/#twice"><span class="o-name">twice</span><span class="o-claim">Re-runs an evaluation and fails CI if the published pass count does not hold.</span></a></li>
-<li><a href="/work/#cadence"><span class="o-name">cadence</span><span class="o-claim">Offline Android planner for your day and workout, with evidence strength for each habit.</span></a></li>
-<li><a href="/work/#vault-bookmarks"><span class="o-name">vault-bookmarks</span><span class="o-claim">Save what you share into a library you own.</span></a></li>
+<li><a href="/work/#basis"><span class="o-name">basis</span><span class="o-claim">One JSON file per claim: what was checked, what was missed, what would prove it wrong.</span></a><div class="limit limit-min">
+    <p class="limit-what"><span>cannot see</span> whether the check was any good. The claim file records what was checked and measures nothing by itself; the Control checker in the same repository does measure, and on 100 held-out real agent traces it raised three flags on two traces, two of them real violations and one a false alarm.</p>
+    
+    <p class="limit-from mono">read from <a class="limit-where mono" href="https://github.com/phanindrasai27/basis/blob/main/docs/control.md">docs/control.md</a></p>
+  </div></li>
+<li><a href="/work/#swarmtest"><span class="o-name">swarmtest</span><span class="o-claim">Checks whether a generated test catches planted bugs before you accept it.</span></a><div class="limit limit-min">
+    <p class="limit-what"><span>cannot see</span> whether the method improves real test suites. The demo only tests the harness.</p>
+    
+    <p class="limit-from mono">read from <a class="limit-where mono" href="https://github.com/phanindrasai27/swarmtest/blob/main/README.md">README.md</a></p>
+  </div></li>
+<li><a href="/work/#forward-deployed-engineer"><span class="o-name">forward-deployed-engineer</span><span class="o-claim">Six offline drills for the ways customer deployments break, with a scorer.</span></a><div class="limit limit-min">
+    <p class="limit-what"><span>cannot see</span> the person. Six drills build a habit and certify nobody.</p>
+    
+    <p class="limit-from mono">read from <a class="limit-where mono" href="https://github.com/phanindrasai27/forward-deployed-engineer/blob/main/README.md">README.md</a></p>
+  </div></li>
+<li><a href="/work/#two-answers"><span class="o-name">two-answers</span><span class="o-claim">Tests whether an answer checker accepts correct answers and rejects bad ones.</span></a><div class="limit limit-min">
+    <p class="limit-what"><span>cannot see</span> truth. “Wrong” means downvoted, and a second pass found 65% of those correct.</p>
+    <p class="limit-quote">“The wrong side is a candidate pool, not a wrong side.”</p>
+    <p class="limit-from mono">quoted from <a class="limit-where mono" href="https://github.com/phanindrasai27/two-answers/blob/main/README.md">README.md</a></p>
+  </div></li>
+<li><a href="/work/#github-talker"><span class="o-name">github-talker</span><span class="o-claim">Checks a citation against the checkout: the file, the line range, and the quoted code in those lines.</span></a><div class="limit limit-min">
+    <p class="limit-what"><span>cannot see</span> whether the app answers well. Nine answers prove the checker goes red, not that the retriever works, and the repository holds no recorded run.</p>
+    <p class="limit-quote">“The numbers above are a floor on grounding, not a measure of answer quality.”</p>
+    <p class="limit-from mono">quoted from <a class="limit-where mono" href="https://github.com/phanindrasai27/github-talker/blob/main/eval/RESULTS.md">eval/RESULTS.md</a></p>
+  </div></li>
+<li><a href="/work/#twice"><span class="o-name">twice</span><span class="o-claim">Re-runs an evaluation and fails CI if the published pass count does not hold.</span></a><div class="limit limit-min">
+    <p class="limit-what"><span>cannot see</span> whether the task set is any good. It checks a count.</p>
+    
+    <p class="limit-from mono">read from <a class="limit-where mono" href="https://github.com/phanindrasai27/twice/blob/main/SPEC.md">SPEC.md</a></p>
+  </div></li>
+<li><a href="/work/#cadence"><span class="o-name">cadence</span><span class="o-claim">Offline Android planner for your day and workout, with evidence strength for each habit.</span></a><div class="limit limit-min">
+    <p class="limit-what"><span>cannot see</span> whether you did it. It does not track you and is not medical advice.</p>
+    
+    <p class="limit-from mono">read from <a class="limit-where mono" href="https://github.com/phanindrasai27/cadence/blob/main/README.md">README.md</a></p>
+  </div></li>
+<li><a href="/work/#vault-bookmarks"><span class="o-name">vault-bookmarks</span><span class="o-claim">Save what you share into a library you own.</span></a><div class="limit limit-min">
+    <p class="limit-what"><span>cannot see</span> how it behaves on other phones. No instrumented tests yet.</p>
+    
+    <p class="limit-from mono">read from <a class="limit-where mono" href="https://github.com/phanindrasai27/vault-bookmarks/blob/main/README.md">README.md</a></p>
+  </div></li>
 </ul>
 </main>
 <footer class="foot wrap">

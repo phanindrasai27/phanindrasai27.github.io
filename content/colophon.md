@@ -10,6 +10,6 @@ Markdown files in a public repository, one note per project, turned into static 
 
 The prose was drafted with an assistant from the repositories’ own documentation, then edited. Every claim about a project links to the repository that holds it, and where a line here disagrees with the repository, the repository is right.
 
-Two kinds of number are on these pages. A few are read from GitHub when the page is built, and carry the minute they were read: the pull request counts, and each project’s latest release. The rest are read out of the repository they describe, and the file is named beside them. Where a project states its own limit in its own words, that sentence is quoted; where it does not, the limit is the site’s reading of the repository, and it says so.
+Two kinds of number are on these pages. A few are read from GitHub when the page is built, and carry the minute they were read: the pull request counts on the record. The rest are read out of the repository they describe, and the file is named beside them. Where a project states its own limit in its own words, that sentence is quoted; where it does not, the limit is the site’s reading of the repository, and it says so.
 
 The site’s own repository is [phanindrasai27.github.io](https://github.com/phanindrasai27/phanindrasai27.github.io). Open an issue there if something is wrong.

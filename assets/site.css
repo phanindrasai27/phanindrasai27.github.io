@@ -1175,3 +1175,28 @@ main > p {
   max-width: 12rem;
   line-height: 1.4;
 }
+
+/* the limit, in the compact list of the eight: the sentence and its quotation stay,
+   the file line goes, because the note one click away has it in full */
+.limit-min {
+  margin: 0.55rem 0 0.2rem;
+  padding-left: 0.75rem;
+  border-left-width: 1px;
+  max-width: 34rem;
+}
+.limit-min .limit-what {
+  font-size: 0.94rem;
+  color: var(--ink-3);
+}
+.limit-min .limit-quote {
+  font-size: 0.94rem;
+  color: var(--ink-2);
+}
+.limit-min .limit-from {
+  display: none;
+}
+
+/* the kicker is one sentence, and it broke with the city alone on the last line */
+.kicker {
+  text-wrap: balance;
+}

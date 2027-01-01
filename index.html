@@ -48,7 +48,7 @@
 <dl class="stats">
     <div><dt>1000+</dt><dd>dealers pan-India on the Dealer Intelligence Agent</dd></div>
     <div><dt>25+</dt><dd>Power BI dashboards over 25+ KPIs, in daily use by 1000+ dealers</dd></div>
-    <div><dt>8</dt><dd>VINs across every DVLA registration flow</dd></div>
+    <div><dt>8</dt><dd>VINs across the General and Private registration flows</dd></div>
   </dl>
 <p><a href="/experience/">The rest of it, end to end →</a></p>
 <h2 class="label">What I have built</h2>
@@ -56,7 +56,7 @@
 <article class="claim claim-open">
   <div class="claim-head">
     <h3><a href="/work/#trueline">trueline</a></h3>
-    <p class="claim-tag mono">Python · 2026 · v1.3.2</p>
+    <p class="claim-tag mono">Python · 2026</p>
   </div>
   <p class="claim-line">Fails your CI build when a change makes search or RAG retrieval worse, and says why.</p>
   <div class="receipt"><p class="cmd mono"><span class="prompt">$</span> make demo-gate</p><p class="cmd-note">from a clone: the first gate passes, the second must fail and name the cause</p><p class="cmd-run"><span class="when mono">run 1 January 2027</span>the first gate passed, the second failed: 6 of 46 dev questions regressed, 2 causes named, exit 1</p></div>
@@ -82,7 +82,7 @@
 <article class="claim claim-open">
   <div class="claim-head">
     <h3><a href="/work/#undone">undone</a></h3>
-    <p class="claim-tag mono">Python · 2026 · v0.2.0</p>
+    <p class="claim-tag mono">Python · 2026</p>
   </div>
   <p class="claim-line">68 code changes that were merged then reverted, plus 54 controls, to test review tools.</p>
   <div class="receipt"><p class="cmd mono"><span class="prompt">$</span> python3 corpus/verify.py</p><p class="cmd-note">from the repository root, with nothing installed: it needs the eleven upstream repositories cloned first, and without them it lints every fixture and says what it cannot check</p><p class="cmd-run"><span class="when mono">run 1 January 2027 · exit 2</span>no clones for 11 of 11 repositories, so nothing can be verified. Clone them first: python3 corpus/build.py --from-manifest. The rules that need no clone still run: 122 fixtures linted, 0 problems.</p></div>
@@ -100,7 +100,7 @@
 <h2 class="label">The record</h2>
 <div class="record">
   <p class="record-big"><span class="n mono">17</span> merged <span class="sep">/</span> <span class="n mono">9</span> open</p>
-  <p class="record-what">Fixes I have sent to other people’s projects. Read from GitHub while this page was built, on 2 January 2027 at 00:13 IST.</p>
+  <p class="record-what">Fixes I have sent to other people’s projects. Read from GitHub while this page was built, on 2 January 2027 at 00:18 IST.</p>
   <dl class="record-repos">
     <div><dt class="mono">merged</dt><dd>FinancePy 13 · pypdf 3 · inspect_ai 1</dd></div>
     <div><dt class="mono">open</dt><dd>playbook-08-multimodal-mlops 3 · docling-core 1 · lm-evaluation-harness 1 · promptfoo 1 · awesome-mcp-servers 1 · humanize 1 · filelock 1</dd></div>
@@ -110,14 +110,46 @@
 </div>
 <h2 class="label">The other eight</h2>
 <ul class="others">
-<li><a href="/work/#basis"><span class="o-name">basis</span><span class="o-claim">One JSON file per claim: what was checked, what was missed, what would prove it wrong.</span></a></li>
-<li><a href="/work/#swarmtest"><span class="o-name">swarmtest</span><span class="o-claim">Checks whether a generated test catches planted bugs before you accept it.</span></a></li>
-<li><a href="/work/#forward-deployed-engineer"><span class="o-name">forward-deployed-engineer</span><span class="o-claim">Six offline drills for the ways customer deployments break, with a scorer.</span></a></li>
-<li><a href="/work/#two-answers"><span class="o-name">two-answers</span><span class="o-claim">Tests whether an answer checker accepts correct answers and rejects bad ones.</span></a></li>
-<li><a href="/work/#github-talker"><span class="o-name">github-talker</span><span class="o-claim">Checks a citation against the checkout: the file, the line range, and the quoted code in those lines.</span></a></li>
-<li><a href="/work/#twice"><span class="o-name">twice</span><span class="o-claim">Re-runs an evaluation and fails CI if the published pass count does not hold.</span></a></li>
-<li><a href="/work/#cadence"><span class="o-name">cadence</span><span class="o-claim">Offline Android planner for your day and workout, with evidence strength for each habit.</span></a></li>
-<li><a href="/work/#vault-bookmarks"><span class="o-name">vault-bookmarks</span><span class="o-claim">Save what you share into a library you own.</span></a></li>
+<li><a href="/work/#basis"><span class="o-name">basis</span><span class="o-claim">One JSON file per claim: what was checked, what was missed, what would prove it wrong.</span></a><div class="limit limit-min">
+    <p class="limit-what"><span>cannot see</span> whether the check was any good. The claim file records what was checked and measures nothing by itself; the Control checker in the same repository does measure, and on 100 held-out real agent traces it raised three flags on two traces, two of them real violations and one a false alarm.</p>
+    
+    <p class="limit-from mono">read from <a class="limit-where mono" href="https://github.com/phanindrasai27/basis/blob/main/docs/control.md">docs/control.md</a></p>
+  </div></li>
+<li><a href="/work/#swarmtest"><span class="o-name">swarmtest</span><span class="o-claim">Checks whether a generated test catches planted bugs before you accept it.</span></a><div class="limit limit-min">
+    <p class="limit-what"><span>cannot see</span> whether the method improves real test suites. The demo only tests the harness.</p>
+    
+    <p class="limit-from mono">read from <a class="limit-where mono" href="https://github.com/phanindrasai27/swarmtest/blob/main/README.md">README.md</a></p>
+  </div></li>
+<li><a href="/work/#forward-deployed-engineer"><span class="o-name">forward-deployed-engineer</span><span class="o-claim">Six offline drills for the ways customer deployments break, with a scorer.</span></a><div class="limit limit-min">
+    <p class="limit-what"><span>cannot see</span> the person. Six drills build a habit and certify nobody.</p>
+    
+    <p class="limit-from mono">read from <a class="limit-where mono" href="https://github.com/phanindrasai27/forward-deployed-engineer/blob/main/README.md">README.md</a></p>
+  </div></li>
+<li><a href="/work/#two-answers"><span class="o-name">two-answers</span><span class="o-claim">Tests whether an answer checker accepts correct answers and rejects bad ones.</span></a><div class="limit limit-min">
+    <p class="limit-what"><span>cannot see</span> truth. “Wrong” means downvoted, and a second pass found 65% of those correct.</p>
+    <p class="limit-quote">“The wrong side is a candidate pool, not a wrong side.”</p>
+    <p class="limit-from mono">quoted from <a class="limit-where mono" href="https://github.com/phanindrasai27/two-answers/blob/main/README.md">README.md</a></p>
+  </div></li>
+<li><a href="/work/#github-talker"><span class="o-name">github-talker</span><span class="o-claim">Checks a citation against the checkout: the file, the line range, and the quoted code in those lines.</span></a><div class="limit limit-min">
+    <p class="limit-what"><span>cannot see</span> whether the app answers well. Nine answers prove the checker goes red, not that the retriever works, and the repository holds no recorded run.</p>
+    <p class="limit-quote">“The numbers above are a floor on grounding, not a measure of answer quality.”</p>
+    <p class="limit-from mono">quoted from <a class="limit-where mono" href="https://github.com/phanindrasai27/github-talker/blob/main/eval/RESULTS.md">eval/RESULTS.md</a></p>
+  </div></li>
+<li><a href="/work/#twice"><span class="o-name">twice</span><span class="o-claim">Re-runs an evaluation and fails CI if the published pass count does not hold.</span></a><div class="limit limit-min">
+    <p class="limit-what"><span>cannot see</span> whether the task set is any good. It checks a count.</p>
+    
+    <p class="limit-from mono">read from <a class="limit-where mono" href="https://github.com/phanindrasai27/twice/blob/main/SPEC.md">SPEC.md</a></p>
+  </div></li>
+<li><a href="/work/#cadence"><span class="o-name">cadence</span><span class="o-claim">Offline Android planner for your day and workout, with evidence strength for each habit.</span></a><div class="limit limit-min">
+    <p class="limit-what"><span>cannot see</span> whether you did it. It does not track you and is not medical advice.</p>
+    
+    <p class="limit-from mono">read from <a class="limit-where mono" href="https://github.com/phanindrasai27/cadence/blob/main/README.md">README.md</a></p>
+  </div></li>
+<li><a href="/work/#vault-bookmarks"><span class="o-name">vault-bookmarks</span><span class="o-claim">Save what you share into a library you own.</span></a><div class="limit limit-min">
+    <p class="limit-what"><span>cannot see</span> how it behaves on other phones. No instrumented tests yet.</p>
+    
+    <p class="limit-from mono">read from <a class="limit-where mono" href="https://github.com/phanindrasai27/vault-bookmarks/blob/main/README.md">README.md</a></p>
+  </div></li>
 </ul>
 <h2 class="label">Where to find me</h2>
 <p>The fastest way is email. I answer it.</p>
