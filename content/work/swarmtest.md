@@ -2,12 +2,12 @@
 name: swarmtest
 slug: swarmtest
 order: 5
-selected: true
+selected: false
 lang: Python
 status: harness
 year: 2026
-claim: Evidence before a maintainer accepts a generated test.
-cannot_see: whether mutation gates improve real test suites. The demo tests the harness, not the method.
+claim: Checks whether a generated test catches planted bugs before you accept it.
+cannot_see: whether the method improves real test suites. The demo only tests the harness.
 ---
 `swarmtest` plans the work, runs each candidate test in its own git worktree, checks it with the combined suite, and then measures whether it fails against deliberate small code changes.
 
