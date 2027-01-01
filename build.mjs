@@ -384,7 +384,7 @@ ${body}
 </main>
 <footer class="foot wrap">
   <p class="mono">Chennai, India</p>
-  ${contactLinks('foot-links')}
+  ${home ? '' : contactLinks('foot-links')}
   <p class="dim">Set in Newsreader and Fragment Mono. Markdown in, HTML out. No analytics, no cookies. <a href="/colophon/">Colophon</a></p>
 </footer>
 </body>
