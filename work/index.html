@@ -3,15 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Work — Phanindra Sai Bollarapu</title>
+<title>Work · Phanindra Sai Bollarapu</title>
 <meta name="description" content="Eleven repositories: evaluation, retrieval, the evidence behind a result, and two phone apps.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0e0c0a">
-<meta property="og:title" content="Work — Phanindra Sai Bollarapu">
+<link rel="canonical" href="https://phanindrasai27.github.io/work/">
+<meta property="og:title" content="Work · Phanindra Sai Bollarapu">
 <meta property="og:description" content="Eleven repositories: evaluation, retrieval, the evidence behind a result, and two phone apps.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://phanindrasai27.github.io/work/">
+<meta property="og:site_name" content="Phanindra Sai Bollarapu">
+<meta property="og:image" content="https://phanindrasai27.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Phanindra Sai Bollarapu · Analytics, product and applied AI · Chennai">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Work · Phanindra Sai Bollarapu">
+<meta name="twitter:description" content="Eleven repositories: evaluation, retrieval, the evidence behind a result, and two phone apps.">
+<meta name="twitter:image" content="https://phanindrasai27.github.io/assets/og-image.png">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/newsreader-roman.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 </head>
@@ -23,10 +34,22 @@
 </header>
 <main id="main" class="wrap">
 <h1 class="page-title">Work</h1>
-<p>{{repoWordCap}} repositories, one habit. Seven of them answer one question from different sides: when a system that answers questions changes, how do you know it did not get worse, and what evidence do you have for that. Two are about the work that comes before a system is worth measuring. Two are phone apps built to the same habit on a different subject.</p>
+<p>Eleven repositories, one habit. Seven of them answer one question from different sides: when a system that answers questions changes, how do you know it did not get worse, and what evidence do you have for that. Two are about the work that comes before a system is worth measuring. Two are phone apps built to the same habit on a different subject.</p>
 <p>They are not a monorepo, a framework or a shared release. Each has its own tests, its own licence and its own history, and each one states its limits in its own README. If you are deciding where to start, <a href="https://github.com/phanindrasai27/evidence" class="ext" rel="noopener">Where to start</a> is the index that says what each one answers.</p>
-<h2 class="label">The {{repoWord}} repositories</h2>
-
+<h2 class="label">The eleven repositories</h2>
+<nav class="jump" aria-label="Projects">
+<a href="#basis">basis</a>
+<a href="#precedent">precedent</a>
+<a href="#trueline">trueline</a>
+<a href="#undone">undone</a>
+<a href="#swarmtest">swarmtest</a>
+<a href="#forward-deployed-engineer">forward-deployed-engineer</a>
+<a href="#two-answers">two-answers</a>
+<a href="#github-talker">github-talker</a>
+<a href="#twice">twice</a>
+<a href="#cadence">cadence</a>
+<a href="#vault-bookmarks">vault-bookmarks</a>
+</nav>
 <section class="work-item" id="basis">
   <h2>basis</h2>
   <p class="claim">One record for one claim: what it rests on, what it covered, and what it cannot see.</p>
@@ -57,7 +80,7 @@
   <p class="claim">A gate that fails a build when retrieval got worse.</p>
   <p>You change a chunker, re-import a folder, or add a week of meeting notes, and search gets quietly worse. No error, no failing test, nothing in the logs. The first you hear about it is someone who could not find a note they know exists.</p>
 <p><code>trueline</code> records a baseline of the questions your corpus can answer, re-runs them on every change, and exits 1 with the cause and the fix when one stops working. No key, no model, no network. It ships as a package:</p>
-<pre data-lang="console"><code>pip install trueline-gate</code></pre>
+<pre data-lang="console" tabindex="0"><code>pip install trueline-gate</code></pre>
   <p class="limit"><span>cannot see</span> whether your retrieval is good. It catches a change that made it worse.</p>
   <div class="meta">
     <p>Python · 2026</p>
@@ -94,7 +117,7 @@
   <p class="claim">A practice range for the six ways a deployment actually fails.</p>
   <p>The customer’s data, the eval, the silent upstream change, the handover, the MCP server that writes to their records, and the demo. Each exercise ships messy data with ground truth, a referee that scores your implementation offline in seconds, a reference solution that passes, and a naive solution that fails a declared set of checks.</p>
 <p>42 checks, of which the naive solutions fail 30. One command re-proves all of it with no model, no key and no network.</p>
-<pre data-lang="console"><code>python3 -m range verify</code></pre>
+<pre data-lang="console" tabindex="0"><code>python3 -m range verify</code></pre>
   <p class="limit"><span>cannot see</span> a person. Six exercises are six exercises; the range drills a habit, it does not certify one.</p>
   <div class="meta">
     <p>Python · 2026</p>
@@ -163,7 +186,8 @@
 </section>
 </main>
 <footer class="foot wrap">
-  <p class="mono">Chennai, India · <a class="ext" href="https://github.com/phanindrasai27">github.com/phanindrasai27</a></p>
+  <p class="mono">Chennai, India</p>
+  <ul class="links foot-links"><li><a class="ext" href="https://github.com/phanindrasai27">GitHub</a></li></ul>
   <p class="dim">Set in Newsreader and Fragment Mono. Markdown in, HTML out. No analytics, no cookies. <a href="/colophon/">Colophon</a></p>
 </footer>
 </body>

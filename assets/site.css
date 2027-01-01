@@ -143,6 +143,10 @@ body {
   letter-spacing: 0.015em;
   color: var(--ink-2);
   text-decoration: none;
+  /* a link you can hit with a thumb: 19px of text was the smallest target on the
+     site, and the nav beside it was the same */
+  display: inline-block;
+  padding-block: 0.65rem;
 }
 .brand:hover {
   color: var(--ink);
@@ -156,6 +160,8 @@ body {
   font-size: var(--text-meta);
 }
 .nav a {
+  display: inline-block;
+  padding-block: 0.65rem;
   color: var(--ink-2);
   text-decoration: none;
 }
@@ -179,6 +185,15 @@ main {
   font-size: var(--text-meta);
   color: var(--ink-2);
 }
+.foot p.dim a {
+  display: inline-block;
+  padding-block: 0.6rem;
+  margin-block: -0.6rem;
+  /* the link inside that sentence is inline in running text, so the padding that
+     gives it a 40px target is taken back out of the layout with a negative
+     margin: the line box does not move, the thumb target does */
+}
+
 .foot p.dim {
   color: var(--ink-3);
   /* the footer sentence is prose, so it is set in the reading face at the note
@@ -190,6 +205,33 @@ main {
   color: inherit;
 }
 
+.foot .links {
+  margin: 0 0 0.5rem;
+}
+
+.links {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.1rem;
+  margin: 0.85rem 0 0;
+  padding: 0;
+  font-family: var(--mono);
+  font-size: var(--text-meta);
+}
+.links li {
+  margin: 0;
+}
+.links a {
+  display: inline-block;
+  padding-block: 0.65rem;
+  color: var(--ink-2);
+  text-decoration: none;
+}
+.links a:hover {
+  color: var(--ink);
+}
+
 /* ------------------------------------------------------------------ prose */
 
 .prose {
@@ -197,7 +239,69 @@ main {
 }
 
 .hero {
+  display: grid;
+  gap: 1.5rem;
   max-width: 44rem;
+}
+
+.hero-side .kicker {
+  margin-top: 0;
+  /* this is the one line that says what he does, so it is a size up from the
+     footnote grey the same class gets under a page title */
+  color: var(--ink-2);
+  font-size: var(--text-note);
+}
+
+/* a page's own aside: it sits in the right margin beside the opening paragraph on
+   a wide screen, and folds into the column above it on a phone. Same mechanics as
+   a margin note, because the site already has one of those. */
+.page-aside {
+  float: right;
+  clear: right;
+  width: 13.5rem;
+  margin: 0.3rem -16.5rem 1.2rem 1.6rem;
+  padding-left: 0.75rem;
+  border-left: 1px solid var(--accent-dim);
+}
+.page-aside .aside-label {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: var(--text-meta);
+  color: var(--ink-3);
+}
+.page-aside .links {
+  flex-direction: column;
+  gap: 0;
+  margin-top: 0.2rem;
+}
+
+@media (max-width: 1080px) {
+  .page-aside {
+    float: none;
+    width: auto;
+    margin: 1.1rem 0 1.6rem;
+    max-width: 28rem;
+  }
+}
+
+/* a 1440px screen left the right half of every page empty. On a wide screen the
+   one line saying what he does, and the links, sit in that margin; on a phone they
+   fold under the name, which is where a reader on a phone looks for them. */
+@media (min-width: 1080px) {
+  .hero {
+    grid-template-columns: minmax(0, 30rem) minmax(12rem, 1fr);
+    column-gap: 3rem;
+    align-items: start;
+    max-width: none;
+  }
+  .hero-side {
+    justify-self: end;
+    text-align: right;
+    padding-top: 0.6rem;
+  }
+  .hero-side .links {
+    justify-content: flex-end;
+  }
 }
 
 p {
@@ -281,6 +385,7 @@ pre {
   border-left: 2px solid var(--accent-dim);
   padding: 0.9rem 1rem;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   margin: 0 0 1.4rem;
   font-size: 0.82rem;
   line-height: 1.55;
@@ -449,23 +554,27 @@ main > p {
 }
 
 .limit {
-  /* mono here is a decision, not a leftover: a limit line is data about the
-     claim above it (68 changes, 113 tests, 706 answers), not prose, so it keeps
-     the metadata face. The footer sentence is prose and does not. */
-  font-family: var(--mono);
-  font-size: var(--text-note);  line-height: 1.6;
+  /* serif italic, not mono: at 12 to 14px mono the limit ran to three and four
+     lines on a phone and read louder than the claim it qualifies. The label keeps
+     the accent colour, the sentence keeps the reading face, and the text is short
+     enough now to sit in two lines. */
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: var(--text-note);
+  line-height: 1.5;
   color: var(--ink-3);
-  margin: 0.65rem 0 0;
-  max-width: 38rem;
+  margin: 0.5rem 0 0;
+  max-width: 34rem;
 }
 .limit span {
+  font-style: normal;
   color: var(--accent-text);
-  margin-right: 0.35em;
+  margin-right: 0.15em;
 }
 .limit span::after {
-  content: "·";
-  margin-left: 0.35em;
-  color: var(--rule);
+  /* a middle dot in the rule colour was 1.27:1 against the paper, which is
+     invisible; the label and the sentence it introduces want a colon anyway */
+  content: ":";
 }
 
 /* ------------------------------------------------------------------ work */
@@ -513,6 +622,28 @@ main > p {
     width: 15rem;
     margin: 0;
   }
+}
+
+/* the row of links at the top of /work/: the page is long on a phone, and this is
+   the way to jump into it without scrolling */
+
+.jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.1rem;
+  margin: 1.6rem 0 0.4rem;
+  padding-bottom: 0.4rem;
+  font-family: var(--mono);
+  font-size: var(--text-meta);
+}
+.jump a {
+  display: inline-block;
+  padding-block: 0.65rem;
+  color: var(--ink-2);
+  text-decoration: none;
+}
+.jump a:hover {
+  color: var(--accent);
 }
 
 /* ------------------------------------------------------------------ record */
@@ -599,6 +730,23 @@ main > p {
   body {
     font-size: 1.03125rem;
   }
+  /* the trueline block is real output, so the lines are the program's and not
+     shortened to fit. A smaller size on a phone fits most of them, and the block
+     scrolls inside its own border for the two long ones rather than running off
+     the page. */
+  pre {
+    font-size: 0.74rem;
+    padding: 0.8rem 0.85rem;
+  }
+  /* the one line saying what he does has to stay on one line on a phone, and at
+     14px this sentence is a few pixels too wide for 390; the metadata size is
+     what the nav and the labels beside it already use */
+  .hero-side .kicker {
+    font-size: var(--text-meta);
+  }
+  pre code {
+    font-size: 0.82rem;
+  }
   .entries li {
     grid-template-columns: 1.6rem 1fr;
     column-gap: 0.7rem;
@@ -608,6 +756,80 @@ main > p {
   }
   .head {
     padding-block: 1.2rem 0.9rem;
+  }
+}
+
+/* ------------------------------------------------------------------ print
+   Printed on white paper, the warm near-black palette printed as pale grey text on
+   nothing. This is the page as a document: black on white, the address of every
+   link written out, and no navigation or link rows. */
+
+@media print {
+  :root {
+    --paper: #ffffff;
+    --paper-lift: #f6f4f0;
+    --ink: #111111;
+    --ink-2: #333333;
+    --ink-3: #555555;
+    --ink-hover: #000000;
+    --rule: #c8c4bd;
+    --accent: #6b4e29;
+    --accent-text: #6b4e29;
+    --accent-dim: #b0a494;
+    --code-bg: #f2efe9;
+    --code-ink: #111111;
+    --select-bg: #e6e0d4;
+    --select-ink: #111111;
+  }
+  html {
+    color-scheme: light;
+  }
+  body {
+    background: #ffffff;
+    color: #111111;
+    font-size: 11pt;
+  }
+  .skip,
+  .nav,
+  .links,
+  .jump {
+    display: none;
+  }
+  a {
+    color: #111111;
+    text-decoration-color: var(--rule);
+  }
+  a.ext::after {
+    content: none;
+  }
+  a[href^="http"]::after,
+  a.ext[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-family: var(--mono);
+    font-size: 0.72em;
+    color: #555555;
+    text-decoration: none;
+  }
+  pre {
+    background: #f6f4f0;
+    border: 1px solid var(--rule);
+    page-break-inside: avoid;
+  }
+  .snote {
+    float: none;
+    width: auto;
+    margin: 0.7rem 0;
+    border-left: 1px solid var(--rule);
+  }
+  .work-item,
+  .repo {
+    page-break-inside: avoid;
+  }
+  h1,
+  h2,
+  h3,
+  h2.label {
+    page-break-after: avoid;
   }
 }
 

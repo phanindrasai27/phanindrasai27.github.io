@@ -3,17 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Phanindra Sai Bollarapu</title>
-<meta name="description" content="Small tools for systems that answer questions: evaluation, retrieval, and the evidence behind a result.">
+<title>Phanindra Sai Bollarapu · Analytics, product and applied AI</title>
+<meta name="description" content="Phanindra Sai Bollarapu, Chennai. Analytics, product and applied AI, and tools that catch AI and search systems getting worse before a user does.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0e0c0a">
-<meta property="og:title" content="Phanindra Sai Bollarapu">
-<meta property="og:description" content="Small tools for systems that answer questions: evaluation, retrieval, and the evidence behind a result.">
+<link rel="canonical" href="https://phanindrasai27.github.io/">
+<meta property="og:title" content="Phanindra Sai Bollarapu · Analytics, product and applied AI">
+<meta property="og:description" content="Phanindra Sai Bollarapu, Chennai. Analytics, product and applied AI, and tools that catch AI and search systems getting worse before a user does.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://phanindrasai27.github.io/">
+<meta property="og:site_name" content="Phanindra Sai Bollarapu">
+<meta property="og:image" content="https://phanindrasai27.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Phanindra Sai Bollarapu · Analytics, product and applied AI · Chennai">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Phanindra Sai Bollarapu · Analytics, product and applied AI">
+<meta name="twitter:description" content="Phanindra Sai Bollarapu, Chennai. Analytics, product and applied AI, and tools that catch AI and search systems getting worse before a user does.">
+<meta name="twitter:image" content="https://phanindrasai27.github.io/assets/og-image.png">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/newsreader-roman.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","mainEntity":{"@type":"Person","name":"Phanindra Sai Bollarapu","url":"https://phanindrasai27.github.io/","address":{"@type":"PostalAddress","addressLocality":"Chennai","addressRegion":"Tamil Nadu","addressCountry":"IN"},"knowsAbout":["Analytics","Product","Applied AI","Retrieval evaluation","AI agents"],"sameAs":["https://github.com/phanindrasai27"]}}</script>
 </head>
 <body class="is-home">
 <a class="skip" href="#main">Skip to text</a>
@@ -24,10 +36,15 @@
 <main id="main" class="wrap">
 <header class="hero">
   <h1 class="site-name">Phanindra Sai Bollarapu</h1>
-  <p class="kicker">Chennai, India · AI and data</p>
+  <div class="hero-side">
+    <p class="kicker">Analytics, product and applied AI · Chennai</p>
+    <ul class="links"><li><a class="ext" href="https://github.com/phanindrasai27">GitHub</a></li></ul>
+  </div>
 </header>
-<p>I build small tools for one failure: a system that answers questions gets worse, and nothing says so.</p>
-<p>Search stops finding a note after an import. A checker passes an answer it did not write. A test suite goes green over a change that gets reverted a week later. None of it throws an error, and all of it is invisible until someone is embarrassed by it.</p>
+<p>I work on data products and AI agents. Outside work, I build tools that catch AI and search systems getting worse before a user does.</p>
+<p>Search stops finding a note after an import. A checker rejects a correct answer because someone else worded it. A test suite goes green over a change that gets reverted a week later. None of it throws an error.</p>
+<h2 class="label">Record</h2>
+<p>Seventeen changes of mine are merged into other people’s projects: inspect_ai, pypdf and FinancePy. inspect_ai is the UK AI Security Institute’s evaluation framework. <a href="/open-source/">The record</a></p>
 <h2 class="label">Selected work</h2>
 <ol class="entries">
 <li>
@@ -87,13 +104,22 @@
   <p class="limit"><span>cannot see</span> whether you moved. It does not watch you, and the evidence tiers are a reading of the literature, not a clinician’s.</p>
 </li>
 </ol>
-<h2 class="label">The rest</h2>
-<p>Eleven repositories, one habit: a result says what it measured, over what, and what it cannot see. Each one has a page, and a stated limit. <a href="/work/">What each one answers</a></p>
-<h2 class="label">Record</h2>
-<p>Seventeen changes merged into other people’s projects so far, in FinancePy, pypdf and inspect_ai, and twelve more open for review. <a href="/open-source/">The record</a></p>
+<h2 class="label">A change that breaks search</h2>
+<pre data-lang="console" tabindex="0"><code>$ trueline gate --folder demo/corpus-v2
+  now      110 docs  digest c21d92dc7c2e  (+50, -1)
+  arm C  bm25           recall@5 0.93 -&gt; 0.70   -0.22   FAIL
+  paired  arm C  6 broke, 0 recovered of 6 questions that changed state  p=0.016 (alpha 0.05)
+
+  6 of 46 dev questions regressed, 2 causes:
+     2  near-duplicate dilution
+     4  term flood</code></pre>
+<p>From <code>make demo-gate</code> in trueline, shortened. Fifty documents were added to a corpus of sixty-one and nothing errored: recall@5 fell from 0.93 to 0.70, six questions stopped finding their note, and the build exited 1 with the cause named.</p>
+<h2 class="label">Everything else</h2>
+<p>eleven repositories in all: evaluation tools, a code Q&amp;A app, a practice range and two Android apps. <a href="/work/">See all of them</a></p>
 </main>
 <footer class="foot wrap">
-  <p class="mono">Chennai, India · <a class="ext" href="https://github.com/phanindrasai27">github.com/phanindrasai27</a></p>
+  <p class="mono">Chennai, India</p>
+  <ul class="links foot-links"><li><a class="ext" href="https://github.com/phanindrasai27">GitHub</a></li></ul>
   <p class="dim">Set in Newsreader and Fragment Mono. Markdown in, HTML out. No analytics, no cookies. <a href="/colophon/">Colophon</a></p>
 </footer>
 </body>

@@ -1,92 +1,14 @@
 {
-  "snapshot": "2026-12-31",
-  "merged_count": 16,
-  "open_count": 10,
+  "snapshot": "2027-01-01",
+  "merged_count": 17,
+  "open_count": 12,
   "merged": {
-    "FinancePy-Org/FinancePy": [
+    "UKGovernmentBEIS/inspect_ai": [
       {
-        "repo": "FinancePy-Org/FinancePy",
-        "number": 673,
-        "title": "fix(bond-frn): measure convexity against the discount margin",
-        "url": "https://github.com/FinancePy-Org/FinancePy/pull/673",
-        "date": "2026-12-30"
-      },
-      {
-        "repo": "FinancePy-Org/FinancePy",
-        "number": 601,
-        "title": "Run the tests on three operating systems and four Python versions",
-        "url": "https://github.com/FinancePy-Org/FinancePy/pull/601",
-        "date": "2026-12-21"
-      },
-      {
-        "repo": "FinancePy-Org/FinancePy",
-        "number": 600,
-        "title": "Default the forward rate between times to simple interest",
-        "url": "https://github.com/FinancePy-Org/FinancePy/pull/600",
-        "date": "2026-12-21"
-      },
-      {
-        "repo": "FinancePy-Org/FinancePy",
-        "number": 598,
-        "title": "Accept the contract coupon of a bond future as a percentage",
-        "url": "https://github.com/FinancePy-Org/FinancePy/pull/598",
-        "date": "2026-12-23"
-      },
-      {
-        "repo": "FinancePy-Org/FinancePy",
-        "number": 596,
-        "title": "fix(bond-annuity): prorate an ICMA short first period against the regular coupon period",
-        "url": "https://github.com/FinancePy-Org/FinancePy/pull/596",
-        "date": "2026-12-23"
-      },
-      {
-        "repo": "FinancePy-Org/FinancePy",
-        "number": 595,
-        "title": "fix(bond-perpetual): measure an ICMA short first period against the regular coupon period",
-        "url": "https://github.com/FinancePy-Org/FinancePy/pull/595",
-        "date": "2026-12-23"
-      },
-      {
-        "repo": "FinancePy-Org/FinancePy",
-        "number": 593,
-        "title": "Name last_fixing when a cap is valued inside an accrual period",
-        "url": "https://github.com/FinancePy-Org/FinancePy/pull/593",
-        "date": "2026-12-19"
-      },
-      {
-        "repo": "FinancePy-Org/FinancePy",
-        "number": 591,
-        "title": "fix(day-count): count a leap day in a middle year for ACT/365L",
-        "url": "https://github.com/FinancePy-Org/FinancePy/pull/591",
-        "date": "2026-12-19"
-      },
-      {
-        "repo": "FinancePy-Org/FinancePy",
-        "number": 590,
-        "title": "Use the Sobol sequence in the Longstaff-Schwartz pricer when asked",
-        "url": "https://github.com/FinancePy-Org/FinancePy/pull/590",
-        "date": "2026-12-19"
-      },
-      {
-        "repo": "FinancePy-Org/FinancePy",
-        "number": 589,
-        "title": "Raise when a curve fit does not converge",
-        "url": "https://github.com/FinancePy-Org/FinancePy/pull/589",
-        "date": "2026-12-19"
-      },
-      {
-        "repo": "FinancePy-Org/FinancePy",
-        "number": 584,
-        "title": "Use the first and penultimate coupon dates in the schedule",
-        "url": "https://github.com/FinancePy-Org/FinancePy/pull/584",
-        "date": "2026-12-19"
-      },
-      {
-        "repo": "FinancePy-Org/FinancePy",
-        "number": 573,
-        "title": "Keep every call, put and dividend that shares a convertible bond tree date",
-        "url": "https://github.com/FinancePy-Org/FinancePy/pull/573",
-        "date": "2026-12-19"
+        "repo": "UKGovernmentBEIS/inspect_ai",
+        "number": 7403,
+        "title": "fix(read_file): read a relative name that looks like an awk assignment",
+        "url": "https://github.com/UKGovernmentBEIS/inspect_ai/pull/7403"
       }
     ],
     "py-pdf/pypdf": [
@@ -94,72 +16,19 @@
         "repo": "py-pdf/pypdf",
         "number": 4653,
         "title": "ROB: Fall back to the endstream scan when /Length is not a number",
-        "url": "https://github.com/py-pdf/pypdf/pull/4653",
-        "date": "2026-12-31"
+        "url": "https://github.com/py-pdf/pypdf/pull/4653"
       },
       {
         "repo": "py-pdf/pypdf",
         "number": 4651,
         "title": "ROB: Tolerate a trailer without /Size when cloning a reader",
-        "url": "https://github.com/py-pdf/pypdf/pull/4651",
-        "date": "2026-12-22"
+        "url": "https://github.com/py-pdf/pypdf/pull/4651"
       },
       {
         "repo": "py-pdf/pypdf",
         "number": 4649,
         "title": "ROB: Raise PdfReadError when a content stream operand is an indirect reference",
-        "url": "https://github.com/py-pdf/pypdf/pull/4649",
-        "date": "2026-12-24"
-      }
-    ],
-    "UKGovernmentBEIS/inspect_ai": [
-      {
-        "repo": "UKGovernmentBEIS/inspect_ai",
-        "number": 7403,
-        "title": "fix(read_file): read a relative name that looks like an awk assignment",
-        "url": "https://github.com/UKGovernmentBEIS/inspect_ai/pull/7403",
-        "date": "2026-12-29"
-      }
-    ]
-  },
-  "open": {
-    "Data-Engineering-for-Multimodal-AI/playbook-08-multimodal-mlops": [
-      {
-        "repo": "Data-Engineering-for-Multimodal-AI/playbook-08-multimodal-mlops",
-        "number": 15,
-        "title": "Alert when a labeled batch scores far below the validation F1",
-        "url": "https://github.com/Data-Engineering-for-Multimodal-AI/playbook-08-multimodal-mlops/pull/15",
-        "date": "2026-12-18"
-      },
-      {
-        "repo": "Data-Engineering-for-Multimodal-AI/playbook-08-multimodal-mlops",
-        "number": 14,
-        "title": "Exclude retraining windows from held-out test scores",
-        "url": "https://github.com/Data-Engineering-for-Multimodal-AI/playbook-08-multimodal-mlops/pull/14",
-        "date": "2026-12-18"
-      },
-      {
-        "repo": "Data-Engineering-for-Multimodal-AI/playbook-08-multimodal-mlops",
-        "number": 13,
-        "title": "Reject invalid INS inputs at ingestion",
-        "url": "https://github.com/Data-Engineering-for-Multimodal-AI/playbook-08-multimodal-mlops/pull/13",
-        "date": "2026-12-18"
-      }
-    ],
-    "EleutherAI/lm-evaluation-harness": [
-      {
-        "repo": "EleutherAI/lm-evaluation-harness",
-        "number": 4877,
-        "title": "fix(metrics): give rolling perplexity and brier score a bootstrapped stderr",
-        "url": "https://github.com/EleutherAI/lm-evaluation-harness/pull/4877",
-        "date": "2026-12-16"
-      },
-      {
-        "repo": "EleutherAI/lm-evaluation-harness",
-        "number": 4876,
-        "title": "fix(caching): include few-shot sampling state in the request cache key",
-        "url": "https://github.com/EleutherAI/lm-evaluation-harness/pull/4876",
-        "date": "2026-12-16"
+        "url": "https://github.com/py-pdf/pypdf/pull/4649"
       }
     ],
     "FinancePy-Org/FinancePy": [
@@ -167,35 +36,135 @@
         "repo": "FinancePy-Org/FinancePy",
         "number": 687,
         "title": "test(date): stop the unit tests leaking the global date format",
-        "url": "https://github.com/FinancePy-Org/FinancePy/pull/687",
-        "date": "2026-12-30"
+        "url": "https://github.com/FinancePy-Org/FinancePy/pull/687"
+      },
+      {
+        "repo": "FinancePy-Org/FinancePy",
+        "number": 673,
+        "title": "fix(bond-frn): measure convexity against the discount margin",
+        "url": "https://github.com/FinancePy-Org/FinancePy/pull/673"
+      },
+      {
+        "repo": "FinancePy-Org/FinancePy",
+        "number": 601,
+        "title": "Run the tests on three operating systems and four Python versions",
+        "url": "https://github.com/FinancePy-Org/FinancePy/pull/601"
+      },
+      {
+        "repo": "FinancePy-Org/FinancePy",
+        "number": 600,
+        "title": "Default the forward rate between times to simple interest",
+        "url": "https://github.com/FinancePy-Org/FinancePy/pull/600"
+      },
+      {
+        "repo": "FinancePy-Org/FinancePy",
+        "number": 598,
+        "title": "Accept the contract coupon of a bond future as a percentage",
+        "url": "https://github.com/FinancePy-Org/FinancePy/pull/598"
+      },
+      {
+        "repo": "FinancePy-Org/FinancePy",
+        "number": 596,
+        "title": "fix(bond-annuity): prorate an ICMA short first period against the regular coupon period",
+        "url": "https://github.com/FinancePy-Org/FinancePy/pull/596"
+      },
+      {
+        "repo": "FinancePy-Org/FinancePy",
+        "number": 595,
+        "title": "fix(bond-perpetual): measure an ICMA short first period against the regular coupon period",
+        "url": "https://github.com/FinancePy-Org/FinancePy/pull/595"
+      },
+      {
+        "repo": "FinancePy-Org/FinancePy",
+        "number": 593,
+        "title": "Name last_fixing when a cap is valued inside an accrual period",
+        "url": "https://github.com/FinancePy-Org/FinancePy/pull/593"
+      },
+      {
+        "repo": "FinancePy-Org/FinancePy",
+        "number": 591,
+        "title": "fix(day-count): count a leap day in a middle year for ACT/365L",
+        "url": "https://github.com/FinancePy-Org/FinancePy/pull/591"
+      },
+      {
+        "repo": "FinancePy-Org/FinancePy",
+        "number": 590,
+        "title": "Use the Sobol sequence in the Longstaff-Schwartz pricer when asked",
+        "url": "https://github.com/FinancePy-Org/FinancePy/pull/590"
+      },
+      {
+        "repo": "FinancePy-Org/FinancePy",
+        "number": 589,
+        "title": "Raise when a curve fit does not converge",
+        "url": "https://github.com/FinancePy-Org/FinancePy/pull/589"
+      },
+      {
+        "repo": "FinancePy-Org/FinancePy",
+        "number": 584,
+        "title": "Use the first and penultimate coupon dates in the schedule",
+        "url": "https://github.com/FinancePy-Org/FinancePy/pull/584"
+      },
+      {
+        "repo": "FinancePy-Org/FinancePy",
+        "number": 573,
+        "title": "Keep every call, put and dividend that shares a convertible bond tree date",
+        "url": "https://github.com/FinancePy-Org/FinancePy/pull/573"
+      }
+    ]
+  },
+  "open": {
+    "confident-ai/deepeval": [
+      {
+        "repo": "confident-ai/deepeval",
+        "number": 4519,
+        "title": "fix(summarization): read coverage answers like other QAG verdicts",
+        "url": "https://github.com/confident-ai/deepeval/pull/4519"
+      },
+      {
+        "repo": "confident-ai/deepeval",
+        "number": 4514,
+        "title": "fix(goal_accuracy): stop repeating earlier assistant turns in steps_taken",
+        "url": "https://github.com/confident-ai/deepeval/pull/4514"
+      },
+      {
+        "repo": "confident-ai/deepeval",
+        "number": 4513,
+        "title": "fix(dataset): keep the caller's goldens intact when uploading",
+        "url": "https://github.com/confident-ai/deepeval/pull/4513"
       }
     ],
-    "python-humanize/humanize": [
+    "Data-Engineering-for-Multimodal-AI/playbook-08-multimodal-mlops": [
       {
-        "repo": "python-humanize/humanize",
-        "number": 585,
-        "title": "Space the unit in metric()'s scientific-notation fallback",
-        "url": "https://github.com/python-humanize/humanize/pull/585",
-        "date": "2026-12-22"
+        "repo": "Data-Engineering-for-Multimodal-AI/playbook-08-multimodal-mlops",
+        "number": 15,
+        "title": "Alert when a labeled batch scores far below the validation F1",
+        "url": "https://github.com/Data-Engineering-for-Multimodal-AI/playbook-08-multimodal-mlops/pull/15"
+      },
+      {
+        "repo": "Data-Engineering-for-Multimodal-AI/playbook-08-multimodal-mlops",
+        "number": 14,
+        "title": "Exclude retraining windows from held-out test scores",
+        "url": "https://github.com/Data-Engineering-for-Multimodal-AI/playbook-08-multimodal-mlops/pull/14"
+      },
+      {
+        "repo": "Data-Engineering-for-Multimodal-AI/playbook-08-multimodal-mlops",
+        "number": 13,
+        "title": "Reject invalid INS inputs at ingestion",
+        "url": "https://github.com/Data-Engineering-for-Multimodal-AI/playbook-08-multimodal-mlops/pull/13"
       }
     ],
-    "tox-dev/filelock": [
+    "EleutherAI/lm-evaluation-harness": [
       {
-        "repo": "tox-dev/filelock",
-        "number": 1241,
-        "title": "\ud83d\udc1b fix(strict-soft): honor explicit group permissions on new locks",
-        "url": "https://github.com/tox-dev/filelock/pull/1241",
-        "date": "2026-12-21"
-      }
-    ],
-    "punkpeye/awesome-mcp-servers": [
+        "repo": "EleutherAI/lm-evaluation-harness",
+        "number": 4877,
+        "title": "fix(metrics): give rolling perplexity and brier score a bootstrapped stderr",
+        "url": "https://github.com/EleutherAI/lm-evaluation-harness/pull/4877"
+      },
       {
-        "repo": "punkpeye/awesome-mcp-servers",
-        "number": 24080,
-        "title": "Add trueline: a retrieval regression gate for CI",
-        "url": "https://github.com/punkpeye/awesome-mcp-servers/pull/24080",
-        "date": "2026-12-21"
+        "repo": "EleutherAI/lm-evaluation-harness",
+        "number": 4876,
+        "title": "fix(caching): include few-shot sampling state in the request cache key",
+        "url": "https://github.com/EleutherAI/lm-evaluation-harness/pull/4876"
       }
     ],
     "docling-project/docling-core": [
@@ -203,8 +172,31 @@
         "repo": "docling-project/docling-core",
         "number": 1159,
         "title": "fix(validation): report a dangling reference instead of raising IndexError",
-        "url": "https://github.com/docling-project/docling-core/pull/1159",
-        "date": "2026-12-15"
+        "url": "https://github.com/docling-project/docling-core/pull/1159"
+      }
+    ],
+    "punkpeye/awesome-mcp-servers": [
+      {
+        "repo": "punkpeye/awesome-mcp-servers",
+        "number": 24080,
+        "title": "Add trueline: a retrieval regression gate for CI",
+        "url": "https://github.com/punkpeye/awesome-mcp-servers/pull/24080"
+      }
+    ],
+    "python-humanize/humanize": [
+      {
+        "repo": "python-humanize/humanize",
+        "number": 585,
+        "title": "Space the unit in metric()'s scientific-notation fallback",
+        "url": "https://github.com/python-humanize/humanize/pull/585"
+      }
+    ],
+    "tox-dev/filelock": [
+      {
+        "repo": "tox-dev/filelock",
+        "number": 1241,
+        "title": "🐛 fix(strict-soft): honor explicit group permissions on new locks",
+        "url": "https://github.com/tox-dev/filelock/pull/1241"
       }
     ]
   }
