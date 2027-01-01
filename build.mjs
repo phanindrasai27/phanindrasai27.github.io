@@ -227,8 +227,11 @@ function blocks(src, vars = {}) {
       i++;
       out.push(
         // tabindex, because a code block that scrolls has to be reachable by
-        // keyboard: axe flags a scrollable region nobody can focus
-        `<pre${lang ? ` data-lang="${lang}"` : ''} tabindex="0"><code>${escape(code.join('\n'))}</code></pre>`
+        // keyboard: axe flags a scrollable region nobody can focus.
+        // The wrapper exists for one reason: a fade drawn as the pre's own
+        // background sits behind the text and fades nothing. An overlay in the
+        // wrapper is painted above it.
+        `<div class="code"><pre${lang ? ` data-lang="${lang}"` : ''} tabindex="0"><code>${escape(code.join('\n'))}</code></pre></div>`
       );
       continue;
     }
