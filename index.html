@@ -70,14 +70,14 @@
 </li>
 </ol>
 <h2 class="label">A change that breaks search</h2>
-<pre data-lang="console" tabindex="0"><code>$ trueline gate --folder demo/corpus-v2
+<div class="code"><pre data-lang="console" tabindex="0"><code>$ trueline gate --folder demo/corpus-v2
   now      110 docs  digest c21d92dc7c2e  (+50, -1)
   arm C  bm25           recall@5 0.93 -&gt; 0.70   -0.22   FAIL
   paired  arm C  6 broke, 0 recovered of 6 questions that changed state  p=0.016 (alpha 0.05)
 
   6 of 46 dev questions regressed, 2 causes:
      2  near-duplicate dilution
-     4  term flood</code></pre>
+     4  term flood</code></pre></div>
 <p>From <code>make demo-gate</code> in trueline, shortened. Fifty documents were added to a corpus of sixty-one and nothing errored: recall@5 fell from 0.93 to 0.70, six questions stopped finding their note, and the build exited 1 with the cause named.</p>
 <h2 class="label">Everything else</h2>
 <p>eleven repositories in all: evaluation tools, a code Q&amp;A app, a practice range and two Android apps. <a href="/work/">See all of them</a></p>

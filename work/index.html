@@ -80,7 +80,7 @@
   <p class="claim">Fails your CI build when a change makes search or RAG retrieval worse, and says why.</p>
   <p>You change a chunker, re-import a folder, or add a week of meeting notes, and search gets quietly worse. No error, no failing test, nothing in the logs. The first you hear about it is someone who could not find a note they know exists.</p>
 <p><code>trueline</code> records a baseline of the questions your corpus can answer, re-runs them on every change, and exits 1 with the cause and the fix when one stops working. No key, no model, no network. It ships as a package:</p>
-<pre data-lang="console" tabindex="0"><code>pip install trueline-gate</code></pre>
+<div class="code"><pre data-lang="console" tabindex="0"><code>pip install trueline-gate</code></pre></div>
   <p class="limit"><span>cannot see</span> whether your retrieval was good to begin with. It scores retrieval, not answers.</p>
   <div class="meta">
     <p>Python · 2026</p>
@@ -117,7 +117,7 @@
   <p class="claim">Six offline drills for the ways customer deployments break, with a scorer.</p>
   <p>The customer’s data, the eval, the silent upstream change, the handover, the MCP server that writes to their records, and the demo. Each exercise ships messy data with ground truth, a referee that scores your implementation offline in seconds, a reference solution that passes, and a naive solution that fails a declared set of checks.</p>
 <p>42 checks, of which the naive solutions fail 30. One command re-proves all of it with no model, no key and no network.</p>
-<pre data-lang="console" tabindex="0"><code>python3 -m range verify</code></pre>
+<div class="code"><pre data-lang="console" tabindex="0"><code>python3 -m range verify</code></pre></div>
   <p class="limit"><span>cannot see</span> the person. Six drills build a habit and certify nobody.</p>
   <div class="meta">
     <p>Python · 2026</p>
