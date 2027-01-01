@@ -1,22 +1,37 @@
 ---
 layout: home
 name: Phanindra Sai Bollarapu
-kicker: Chennai, India · AI and data
-description: Small tools for systems that answer questions: evaluation, retrieval, and the evidence behind a result.
+kicker: Analytics, product and applied AI · Chennai
+description: Phanindra Sai Bollarapu, Chennai. Analytics, product and applied AI, and tools that catch AI and search systems getting worse before a user does.
 ---
 
-I build small tools for one failure: a system that answers questions gets worse, and nothing says so.
+I work on data products and AI agents. Outside work, I build tools that catch AI and search systems getting worse before a user does.
 
-Search stops finding a note after an import. A checker passes an answer it did not write. A test suite goes green over a change that gets reverted a week later. None of it throws an error, and all of it is invisible until someone is embarrassed by it.
+Search stops finding a note after an import. A checker rejects a correct answer because someone else worded it. A test suite goes green over a change that gets reverted a week later. None of it throws an error.
+
+:: Record
+
+{{mergedCount}} {{mergedNoun}} of mine are merged into other people’s projects: {{mergedRepos}}. inspect_ai is the UK AI Security Institute’s evaluation framework. [The record](/open-source/)
 
 :: Selected work
 
 {{selected}}
 
-:: The rest
+:: A change that breaks search
 
-Eleven repositories, one habit: a result says what it measured, over what, and what it cannot see. Each one has a page, and a stated limit. [What each one answers](/work/)
+```console
+$ trueline gate --folder demo/corpus-v2
+  now      110 docs  digest c21d92dc7c2e  (+50, -1)
+  arm C  bm25           recall@5 0.93 -> 0.70   -0.22   FAIL
+  paired  arm C  6 broke, 0 recovered of 6 questions that changed state  p=0.016 (alpha 0.05)
 
-:: Record
+  6 of 46 dev questions regressed, 2 causes:
+     2  near-duplicate dilution
+     4  term flood
+```
 
-{{mergedCount}} {{mergedNoun}} merged into other people’s projects so far, in {{mergedRepos}}, and {{openCount}} more open for review. [The record](/open-source/)
+From `make demo-gate` in trueline, shortened. Fifty documents were added to a corpus of sixty-one and nothing errored: recall@5 fell from 0.93 to 0.70, six questions stopped finding their note, and the build exited 1 with the cause named.
+
+:: Everything else
+
+{{repoWord}} repositories in all: evaluation tools, a code Q&A app, a practice range and two Android apps. [See all of them](/work/)
