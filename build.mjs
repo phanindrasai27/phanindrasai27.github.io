@@ -226,7 +226,7 @@ function page({ title, description, url, body, kind = '', extraHead = '' }) {
 <link rel="preload" href="/assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v=${version}">
 <script>(function(d){d.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')d.dataset.theme=t}catch(e){}})(document.documentElement)</script>
-${extraHead}</head>
+${extraHead}<noscript><style>.dial { display: none }</style></noscript></head>
 <body${kind ? ` class="${kind}"` : ''}>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
@@ -314,7 +314,7 @@ ${photo ? `<img class="portrait" src="${photo}" width="72" height="72" alt="${es
 </div>
 ${dial()}
 <p class="intro">${esc(site.intro)}</p>
-${site.open_to ? `<p class="status">${esc(site.open_to)}</p>\n` : ''}<ul class="links">${contacts.map((c) => `<li><a href="${esc(c.href)}">${esc(c.label)}</a></li>`).join('')}<li><a href="/experience/">Résumé</a></li></ul>
+${site.open_to ? `<p class="status">${esc(site.open_to)}</p>\n` : ''}<ul class="links">${contacts.map((c) => `<li><a href="${esc(c.href)}">${esc(c.label)}</a></li>`).join('')}</ul>
 <ul class="readouts">${readouts}</ul>
 <p class="sources">Every number here has a source: <a href="/colophon/#numbers">where these come from</a>.</p>
 </div>`;
