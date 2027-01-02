@@ -30,7 +30,7 @@ All of this can be done in GitHub's web editor, including from a phone.
 | Intro, Now, Work, skills, Off the clock, About | `data/site.json` |
 | Public email (shows up once filled) | `email` in `data/site.json` |
 | Photo | add `assets/portrait.jpg`, set `"photo": "assets/portrait.jpg"` |
-| Résumé PDF | add `assets/resume.pdf`, set `"resume": "assets/resume.pdf"` |
+| Résumé PDF | generated from `/experience/`: `npm i puppeteer-core && npm run resume` writes `resume.pdf` |
 | X profile | `links.x`. Leave it empty if that account is meant to stay apart from your job |
 | A line such as what you are open to | `open_to` (hidden while empty) |
 | Where a number comes from | `numbers` in `data/site.json` |
@@ -59,6 +59,17 @@ cd phanindrasai27.github.io
 node build.mjs
 python3 -m http.server 8000   # open http://localhost:8000
 ```
+
+## The résumé PDF
+
+`resume.pdf` is printed from the built `/experience/` page, so the PDF and the page carry the same data and the same print layout and cannot drift apart.
+
+```
+npm i puppeteer-core   # once
+npm run resume         # builds, then prints resume.pdf
+```
+
+Run it after any change to `data/site.json`. It needs Chrome; the site build itself does not.
 
 ## The rebuild workflow
 
