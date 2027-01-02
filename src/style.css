@@ -222,28 +222,29 @@ section > h3 { margin-top: 26px; }
 
 @media print {
   :root, :root[data-theme] { --bg: #fff; --panel: #fff; --text: #000; --muted: #222; --faint: #444; --line: #bbb; --tick: #999; --accent: #000; }
-  @page { margin: 12mm 14mm; }
+  @page { size: A4; margin: 0; }
+  body { padding: 12mm 14mm; }
   body, .label, h4, .dates, .inline-links { font-family: Arial, Helvetica, 'Liberation Sans', sans-serif; }
-  body { font-size: 10pt; line-height: 1.32; }
+  body { font-size: 9.5pt; line-height: 1.26; }
   header.top, footer, #cmdk, .print, .skip, .no-print { display: none !important; }
-  header.top, main, footer { width: 100%; }
+  header.top, main, footer { width: auto; max-width: none; }
   a { text-decoration: none; }
   .page-head { padding-top: 0; }
   .page-head p { margin-top: 2pt; }
-  h1 { font-size: 18pt; letter-spacing: 0; }
-  h2 { margin-bottom: 4pt; padding-bottom: 1pt; font-size: 11pt; border-bottom: 1px solid var(--line); }
-  h3 { font-size: 10.5pt; }
+  h1 { font-size: 17pt; letter-spacing: 0; }
+  h2 { margin-bottom: 3pt; padding-bottom: 1pt; font-size: 10.5pt; border-bottom: 1px solid var(--line); }
+  h3 { font-size: 10pt; }
   h4 { margin: 3pt 0 1pt; line-height: 1.4; }
   .label, h4, .dates, .inline-links { font-size: 8.5pt; letter-spacing: 0; }
-  .resume section { margin-top: 8pt; }
+  .resume section { margin-top: 7pt; }
   .resume section::before { display: none; }
   .resume .job { padding: 0 0 5pt; border: 0; }
   .job::before { display: none; }
   .role { margin: 0; font-size: 9.5pt; }
-  .points li { margin-bottom: 1pt; font-size: 10pt; }
-  .toolbox div { grid-template-columns: 78pt 1fr; gap: 8pt; padding: 0; border: 0; }
-  .toolbox dd { font-size: 10pt; }
-  .edu { padding-left: 0; font-size: 10pt; }
+  .points li { margin-bottom: 0.5pt; font-size: 9.5pt; }
+  .toolbox div { grid-template-columns: 74pt 1fr; gap: 8pt; padding: 0; border: 0; }
+  .toolbox dd { font-size: 9.5pt; }
+  .edu { padding-left: 0; font-size: 9.5pt; }
   h2, h3, h4 { break-after: avoid; }
   li { break-inside: avoid; }
 }
