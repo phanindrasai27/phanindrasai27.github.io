@@ -173,7 +173,7 @@
     ],
     [
       "{merged} pull requests merged",
-      "A GitHub search anyone can run: is:pull-request author:phanindrasai27 is:merged. The daily build refreshes it and never drops below the saved count in data/oss.json."
+      "A GitHub search anyone can run: is:pull-request author:phanindrasai27 -user:phanindrasai27 is:public is:merged, which returns 17. The daily build refreshes it and never drops below the saved count in data/oss.json."
     ],
     [
       "71 repositories graded",
