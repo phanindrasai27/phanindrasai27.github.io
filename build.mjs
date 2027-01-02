@@ -178,7 +178,7 @@ function commandMenu() {
     ['Work', '/#work'],
     ['Building', '/#building'],
     ['Open source', '/#open-source'],
-    ...(hasWriting ? [['Writing', '/#writing']] : []),
+    ...(hasWriting ? [['Writing', '/#writing'], ['Writing, all posts', '/writing/']] : []),
     ['Off the clock', '/#off-the-clock'],
     ['Contact', '/#contact'],
     ['All projects', '/work/'],
@@ -316,6 +316,7 @@ ${dial()}
 <p class="intro">${esc(site.intro)}</p>
 ${site.open_to ? `<p class="status">${esc(site.open_to)}</p>\n` : ''}<ul class="links">${contacts.map((c) => `<li><a href="${esc(c.href)}">${esc(c.label)}</a></li>`).join('')}<li><a href="/experience/">Résumé</a></li></ul>
 <ul class="readouts">${readouts}</ul>
+<p class="sources">Every number here has a source: <a href="/colophon/#numbers">where these come from</a>.</p>
 </div>`;
 
   const now = `<ul class="now">${site.now.map(([k, v]) => `<li><span class="label">${esc(k)}</span><p>${esc(v)}</p></li>`).join('')}</ul>`;
@@ -456,18 +457,84 @@ function aboutPage() {
   });
 }
 
-function colophonPage() {
+function colophonPage(oss) {
+  const facts = (rows) =>
+    `<dl class="facts">${rows.map(([k, v]) => `<div><dt>${inline(k)}</dt><dd>${inline(v)}</dd></div>`).join('')}</dl>`;
+
+  const numbers = facts((site.numbers || []).map(([value, source]) => [value.replace('{merged}', oss.merged_count), source]));
+
+  const colours = `<dl class="facts">${site.design.colours
+    .map(
+      ([token, dark, light, use]) =>
+        `<div><dt><span class="swatch" style="background:${esc(dark)}"></span><code>${esc(token)}</code></dt><dd><code>${esc(dark)}</code> dark, <code>${esc(light)}</code> light. ${esc(use)}.</dd></div>`,
+    )
+    .join('')}</dl>`;
+
+  const checked = facts(site.checked.items.map(([what, result]) => [what, result]));
+  const upkeep = facts(site.upkeep);
+
   return page({
     title: 'Colophon',
-    description: 'How this site is built.',
+    description: 'How this site is made, what it was checked against, and where the numbers come from.',
     url: '/colophon/',
-    body: `${pageHead('Colophon', '')}
+    body: `${pageHead('Colophon', 'How this site is made, what it was checked against, and where the numbers come from.')}
+<section><h2>How it is built</h2>
 <div class="prose about">
-<p>One data file, a folder of Markdown and a small Node script with no dependencies. GitHub Actions rebuilds the pages on every change and once a day to refresh the open-source counts.</p>
-<p>Type is <a href="https://github.com/Instrument/instrument-sans">Instrument Sans</a> and Fragment Mono, served from this site. The dial in the header of the home page reads the time in Chennai.</p>
-<p>A little JavaScript runs the dial, the theme switch and the ⌘K menu. The pages read fine without it. No analytics, no cookies and no third-party requests.</p>
-<p><a href="https://github.com/${GH_USER}/${GH_USER}.github.io">Source on GitHub</a></p>
-</div>`,
+<p>One data file, one folder of Markdown and a small Node script with no dependencies. GitHub Actions rebuilds every page on a push to main and once a day, which is what keeps the open source counts current.</p>
+<p>The text lives in <code>data/site.json</code>. Projects are files in <code>content/work/</code> and posts in <code>content/writing/</code>. The script writes plain HTML at the repository root and GitHub Pages serves it. No framework, no build service, no third party requests.</p>
+<p>Type is <a href="https://github.com/Instrument/instrument-sans">Instrument Sans</a> and Fragment Mono, served from this site. The dial beside my name reads the time in Chennai.</p>
+<p>A little JavaScript runs the dial, the theme switch and the command menu. Every page reads fine without it.</p>
+<p><a href="https://github.com/${GH_USER}/${GH_USER}.github.io">Source on GitHub</a>, with <a href="https://github.com/${GH_USER}/${GH_USER}.github.io/blob/main/README.md">notes on changing anything</a>.</p>
+</div></section>
+<section id="numbers"><h2>Where the numbers come from</h2>
+<p class="note">Each figure on the home page, and the record behind it.</p>
+${numbers}
+</section>
+<section><h2>What was checked</h2>
+<p class="note">Last full pass: ${esc(site.checked.date)}. Every page, in both themes.</p>
+${checked}
+</section>
+<section><h2>The design</h2>
+<h3>Colour</h3>
+${colours}
+<h3>Type and spacing</h3>
+${facts(site.design.type)}
+${facts(site.design.spacing)}
+<p class="note">One motif, instruments: a tick scale between sections and a 24 hour dial. Nothing else is decoration. Only the needle moves, and it stops for anyone who prefers reduced motion.</p>
+</section>
+<section><h2>Bios and profile lines</h2>
+<p class="note">The same story in the lengths other places ask for, so the site, LinkedIn and GitHub say one thing.</p>
+${['one_line', 'short', 'long', 'linkedin_headline', 'github_bio', 'signature']
+      .filter((k) => site.bios[k])
+      .map((k) => `<p class="label">${esc((site.bios_labels || {})[k] || k)}</p>\n<div class="bio">${esc(site.bios[k])}</div>`)
+      .join('\n')}
+</section>
+<section><h2>Privacy</h2>
+<div class="prose">
+<p>No phone number, home area, birthday, finances or health on this site. Nothing from my employer's systems, no dashboard screenshots and no dealer data. No analytics, no cookies and no third party requests.</p>
+<p>The only contact details are the ones listed on the home page.</p>
+</div></section>
+<section><h2>Upkeep</h2>
+${upkeep}
+</section>`,
+  });
+}
+
+function writingIndexPage() {
+  const items = [
+    ...posts.map((p) => ({ kind: p.date, title: p.title, summary: p.summary, url: `/writing/${p.slug}/` })),
+    ...(site.writing_links || []),
+  ];
+  return page({
+    title: 'Writing',
+    description: 'What I measure, and what it turned up.',
+    url: '/writing/',
+    body: `${pageHead('Writing', 'What I measure, and what it turned up.')}
+<ul class="list">${items
+      .map(
+        (w) => `<li><a href="${esc(w.url)}"><span class="kicker">${esc(w.kind)}</span><span class="title">${esc(w.title)}</span><span class="sum">${esc(w.summary || '')}</span></a></li>`,
+      )
+      .join('')}</ul>`,
   });
 }
 
@@ -494,7 +561,8 @@ write('work/index.html', projectsPage());
 write('open-source/index.html', openSourcePage(oss));
 write('experience/index.html', resumePage());
 write('about/index.html', aboutPage());
-write('colophon/index.html', colophonPage());
+write('colophon/index.html', colophonPage(oss));
+if (hasWriting) write('writing/index.html', writingIndexPage());
 writingPages();
 write(
   '404.html',
@@ -506,7 +574,16 @@ write(
   }),
 );
 
-const urls = ['/', '/experience/', '/work/', '/open-source/', '/about/', '/colophon/', ...posts.map((p) => `/writing/${p.slug}/`)];
+const urls = [
+  '/',
+  '/experience/',
+  '/work/',
+  '/open-source/',
+  '/about/',
+  '/colophon/',
+  ...(hasWriting ? ['/writing/'] : []),
+  ...posts.map((p) => `/writing/${p.slug}/`),
+];
 write(
   'sitemap.xml',
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${BASE}${u}</loc></url>`).join('\n')}\n</urlset>\n`,

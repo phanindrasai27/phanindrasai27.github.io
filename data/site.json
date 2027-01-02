@@ -15,20 +15,38 @@
     "notion": "https://phanindrasai.notion.site"
   },
   "updated": "January 2027",
-
   "now": [
-    ["At work", "A multi-agent Field Visit System for Area Sales Managers, built in Microsoft Copilot Studio."],
-    ["On the side", "AI evals: checking claims that nothing currently tests. The latest run is docclaims, across 71 open-source repositories."],
-    ["Off hours", "The motorcycle, the gym, and films in a theatre."]
+    [
+      "At work",
+      "A multi-agent Field Visit System for Area Sales Managers, built in Microsoft Copilot Studio."
+    ],
+    [
+      "On the side",
+      "AI evals: checking claims that nothing currently tests. The latest run is docclaims, across 71 open-source repositories."
+    ],
+    [
+      "Off hours",
+      "The motorcycle, the gym, and films in a theatre."
+    ]
   ],
-
   "readouts": [
-    ["1,000+", "dealers use the dashboards"],
-    ["25+", "Power BI dashboards"],
-    ["{merged}", "PRs merged upstream"],
-    ["71", "repos graded by docclaims"]
+    [
+      "1,000+",
+      "dealers use the dashboards"
+    ],
+    [
+      "25+",
+      "Power BI dashboards"
+    ],
+    [
+      "{merged}",
+      "PRs merged upstream"
+    ],
+    [
+      "71",
+      "repos graded by docclaims"
+    ]
   ],
-
   "work": [
     {
       "org": "Royal Enfield",
@@ -84,14 +102,12 @@
       ]
     }
   ],
-
   "education": {
     "school": "Vellore Institute of Technology, Chennai",
     "degree": "Integrated M.Tech, Computer Science Engineering (Business Analytics)",
     "year": "2024",
     "score": "CGPA 8.0"
   },
-
   "certifications": [
     "Generative AI Fundamentals",
     "Computer Vision with Embedded Machine Learning",
@@ -99,10 +115,8 @@
     "Product Strategy (micro-certification)",
     "Product Launches (micro-certification)"
   ],
-
   "building_intro": "The problem I care about is evals: knowing whether a model, or a piece of software, does what it claims. I work on it through small tools, fixes to other people's projects and writing up what I measure.",
   "earlier": "Crop price forecasting with an R Shiny dashboard, leaf disease detection, chest X-ray classification with ResNet and Grad-CAM, and product prototypes in healthcare, pet care, crypto and real estate.",
-
   "writing_links": [
     {
       "kind": "Paper",
@@ -111,23 +125,202 @@
       "url": "https://phanindrasai27.github.io/docclaims/"
     }
   ],
-
   "toolbox": [
-    ["Analytics", "Power BI (DAX, RLS), Databricks, SQL, Tableau, Excel"],
-    ["AI and agents", "Copilot Studio, Fabric data agents, MCP, LangGraph, RAG, prompt design"],
-    ["ML", "Python, Pandas, scikit-learn, PyTorch, TensorFlow, Grad-CAM"],
-    ["Product", "PRDs and BRDs, API integration, Azure APIM, Power Apps, Postman, JIRA"]
+    [
+      "Analytics",
+      "Power BI (DAX, RLS), Databricks, SQL, Tableau, Excel"
+    ],
+    [
+      "AI and agents",
+      "Copilot Studio, Fabric data agents, MCP, LangGraph, RAG, prompt design"
+    ],
+    [
+      "ML",
+      "Python, Pandas, scikit-learn, PyTorch, TensorFlow, Grad-CAM"
+    ],
+    [
+      "Product",
+      "PRDs and BRDs, API integration, Azure APIM, Power Apps, Postman, JIRA"
+    ]
   ],
-
   "off_clock": [
-    ["Ride", "The motorcycle."],
-    ["Train", "The gym."],
-    ["Watch", "Films, in a theatre."]
+    [
+      "Ride",
+      "The motorcycle."
+    ],
+    [
+      "Train",
+      "The gym."
+    ],
+    [
+      "Watch",
+      "Films, in a theatre."
+    ]
   ],
-
   "about": [
     "I studied computer science with business analytics at VIT Chennai, did a short data steward internship working on pharma records, and joined Royal Enfield as an analyst in August 2024.",
     "The work there covers dashboards, data pipelines, registration apps and, more recently, agents. I like the part where a messy operational question turns into something a dealer or a manager can act on.",
     "Outside work I build small tools that check claims, send fixes to other people's projects, ride a motorcycle, go to the gym and watch films in a theatre."
-  ]
+  ],
+  "numbers": [
+    [
+      "1,000+ dealers",
+      "The audience for the Royal Enfield dealer dashboards I built. My own work record: the dealer users the dashboards are published to, not a published figure."
+    ],
+    [
+      "25+ Power BI dashboards",
+      "Dashboards I built and still maintain at Royal Enfield. Counted from that work, not from a public list."
+    ],
+    [
+      "{merged} pull requests merged",
+      "A GitHub search anyone can run: is:pull-request author:phanindrasai27 is:merged. The daily build refreshes it and never drops below the saved count in data/oss.json."
+    ],
+    [
+      "71 repositories graded",
+      "The docclaims run across open-source repositories, recorded in that project."
+    ],
+    [
+      "100+ support tickets",
+      "Tickets I resolved across sales, service, spares and apparel at Royal Enfield. My own work record."
+    ],
+    [
+      "8 VINs",
+      "Vehicles used to test the DVLA registration flows end to end before launch. My own work record."
+    ]
+  ],
+  "design": {
+    "colours": [
+      [
+        "bg",
+        "#0f0f0e",
+        "#f7f6f1",
+        "the page"
+      ],
+      [
+        "panel",
+        "#161614",
+        "#fffefb",
+        "cards, readouts, the command menu"
+      ],
+      [
+        "text",
+        "#ecebe5",
+        "#1a1915",
+        "main text"
+      ],
+      [
+        "muted",
+        "#a8a69c",
+        "#535148",
+        "secondary text"
+      ],
+      [
+        "faint",
+        "#8f8d83",
+        "#67655b",
+        "labels and dates"
+      ],
+      [
+        "line",
+        "#282722",
+        "#e2dfd4",
+        "borders"
+      ],
+      [
+        "tick",
+        "#4a473d",
+        "#bfbbac",
+        "ruler and dial ticks"
+      ],
+      [
+        "accent",
+        "#f2a93b",
+        "#875000",
+        "the needle, numbers, links on hover"
+      ]
+    ],
+    "type": [
+      [
+        "Text",
+        "Instrument Sans, 1rem at 1.65 line height. The intro is 1.125rem."
+      ],
+      [
+        "Name",
+        "2.1 to 3rem, weight 600, letter spacing -0.03em."
+      ],
+      [
+        "Labels",
+        "Fragment Mono, 0.72rem, uppercase, 0.08em spacing."
+      ]
+    ],
+    "spacing": [
+      [
+        "Column",
+        "680px wide, 20px side gutters."
+      ],
+      [
+        "Sections",
+        "72px apart, 56px on a phone. One breakpoint at 620px."
+      ],
+      [
+        "Corners",
+        "10px on boxes, fully round on link pills. No shadows and no gradients as decoration."
+      ]
+    ]
+  },
+  "checked": {
+    "date": "2 January 2027",
+    "items": [
+      [
+        "Accessibility",
+        "axe-core on every page, both themes: 0 violations."
+      ],
+      [
+        "Performance",
+        "Lighthouse on every page, mobile and desktop: 100 in performance, accessibility, best practices and SEO."
+      ],
+      [
+        "Widths",
+        "Every page at 390px and 1200px: no sideways scroll."
+      ],
+      [
+        "Links",
+        "Every internal link and anchor resolves. Script errors: none."
+      ]
+    ]
+  },
+  "upkeep": [
+    [
+      "Daily",
+      "The build refreshes the open source counts on its own."
+    ],
+    [
+      "Monthly",
+      "Update Now and the date in data/site.json."
+    ],
+    [
+      "Every quarter",
+      "Open the site on a phone and click every link."
+    ],
+    [
+      "Before applying anywhere",
+      "Print /experience/ and read it aloud."
+    ]
+  ],
+  "bios": {
+    "one_line": "Analyst at Royal Enfield who builds dashboards, agents and tools that check what software claims.",
+    "short": "I am an analyst at Royal Enfield in Chennai. I build Power BI dashboards and Copilot Studio agents, and work on the product side of registration apps for the UK and Germany. Outside work I build small tools that check whether software does what it says it does.",
+    "long": "I am an Associate Consultant (Analyst) at Royal Enfield in Chennai. My work covers Power BI dashboards used by 1,000+ dealers, a multi-agent Field Visit System and a Dealer Intelligence Agent in Microsoft Copilot Studio, Databricks pipelines, and product management for bike registration and warranty apps in the UK and Germany. Before this I was a data steward intern at customerinsights.ai, a Novartis partner, and I studied computer science with business analytics at VIT Chennai. Outside work I build small tools for AI evals and send fixes to other people's open-source projects.",
+    "linkedin_headline": "Analyst at Royal Enfield | Power BI and product analytics | Copilot Studio agents | AI eval tools",
+    "github_bio": "Analyst at Royal Enfield. Building tools that check whether software does what it claims.",
+    "signature": "Phanindra Sai\nAnalytics, product and applied AI\nhttps://phanindrasai27.github.io"
+  },
+  "bios_labels": {
+    "one_line": "One line",
+    "short": "Short bio",
+    "long": "Long bio, also the LinkedIn About",
+    "linkedin_headline": "LinkedIn headline",
+    "github_bio": "GitHub bio",
+    "signature": "Email signature"
+  }
 }
