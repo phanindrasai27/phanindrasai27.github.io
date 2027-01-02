@@ -4,6 +4,10 @@
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
-    "serve": "node build.mjs && python3 -m http.server 8000"
+    "serve": "node build.mjs && python3 -m http.server 8000",
+    "resume": "node build.mjs && node scripts/resume.mjs"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^26.3.0"
   }
 }

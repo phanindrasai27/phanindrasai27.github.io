@@ -432,7 +432,7 @@ function resumePage() {
     body: `<div class="page-head">
 <h1>${esc(site.full_name)}</h1>
 <p>${esc(site.tagline)} · ${esc(site.location)}</p>
-<p class="inline-links">${contacts.map((c) => `<a href="${esc(c.href)}">${esc(c.text === 'PDF' ? c.label : c.text)}</a>`).join('')}<a href="${BASE}/">${bare(BASE)}</a></p>
+<p class="inline-links">${contacts.filter((c) => c.label !== 'Résumé').map((c) => `<a href="${esc(c.href)}">${esc(c.text === 'PDF' ? c.label : c.text)}</a>`).join('')}<a href="${BASE}/">${bare(BASE)}</a></p>
 <button type="button" class="print" data-print>Print or save as PDF</button>
 </div>
 <section><h2>Experience</h2>
@@ -484,6 +484,7 @@ function colophonPage(oss) {
 <p>The text lives in <code>data/site.json</code>. Projects are files in <code>content/work/</code> and posts in <code>content/writing/</code>. The script writes plain HTML at the repository root and GitHub Pages serves it. No framework, no build service, no third party requests.</p>
 <p>Type is <a href="https://github.com/Instrument/instrument-sans">Instrument Sans</a> and Fragment Mono, served from this site. The dial beside my name reads the time in Chennai.</p>
 <p>A little JavaScript runs the dial, the theme switch and the command menu. Every page reads fine without it.</p>
+<p>The résumé PDF behind the Résumé button is printed from <code>/experience/</code> with the same data and the same print layout, so the two cannot say different things.</p>
 <p><a href="https://github.com/${GH_USER}/${GH_USER}.github.io">Source on GitHub</a>, with <a href="https://github.com/${GH_USER}/${GH_USER}.github.io/blob/main/README.md">notes on changing anything</a>.</p>
 </div></section>
 <section id="numbers"><h2>Where the numbers come from</h2>
