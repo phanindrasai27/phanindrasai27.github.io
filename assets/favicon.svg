@@ -1,4 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="P">
-  <rect width="64" height="64" rx="14" fill="#0e0c0a"/>
-  <text x="33" y="46" text-anchor="middle" font-family="Georgia,'Iowan Old Style','Times New Roman',serif" font-size="42" fill="#d7a15c">P</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32"><rect width="32" height="32" rx="7" fill="#0f0f0e"/><path d="M9.6 22.4a9 9 0 1 1 12.8 0" fill="none" stroke="#ecebe5" stroke-width="2.4" stroke-linecap="round"/><path d="M16 16l4.8-4.8" stroke="#f2a93b" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="16" r="2.3" fill="#f2a93b"/></svg>
