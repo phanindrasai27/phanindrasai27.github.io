@@ -1,1210 +1,237 @@
-/* ------------------------------------------------------------------ fonts
-   Self-hosted, subset to the characters this site actually uses.
-   Both are OFL. No third-party requests, nothing blocking first paint. */
-
-@font-face {
-  font-family: "Newsreader";
-  src: url("/assets/fonts/newsreader-roman.woff2") format("woff2");
-  font-weight: 300 520;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Newsreader";
-  src: url("/assets/fonts/newsreader-italic.woff2") format("woff2");
-  font-weight: 300 520;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Fragment Mono";
-  src: url("/assets/fonts/fragment-mono-roman.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-/* ------------------------------------------------------------------ tokens */
+@font-face { font-family: 'Instrument Sans'; src: url('fonts/instrument-sans.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: 'Fragment Mono'; src: url('fonts/fragment-mono-roman.woff2') format('woff2'); font-display: swap; }
 
 :root {
-  --paper: #0e0c0a;
-  --paper-lift: #14110d;
-  --ink: #e9e2d6;
-  --ink-2: #b9ae9f;
-  --ink-3: #918678;
-  --rule: #2a241d;
-  --accent: #d7a15c;
-  --accent-text: #c08d4e;
-  --accent-dim: #6b4e29;
-  --ink-hover: #fff6e8;
-  --code-bg: #17130f;
-  --code-ink: #e3d3b9;
-  --select-bg: #3b2a15;
-  --select-ink: #f6efe2;
-  --scroll-thumb: #6b5c4a;
-
-  --serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-  --mono: "Fragment Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-
-  /* 30rem, not 34: measured with a Range, the widest running line at 34rem was
-     81 characters (the face is narrow, so a 544px column holds more than 75).
-     30rem is the widest column where no page exceeds 75 on any line. */
-  --measure: 30rem;
-  /* 52rem, not 62: the column is 30rem and the rest of the box was empty on a
-     1280 screen. What sits in the right of the box now is the limit beside each
-     claim, which is the one thing on this page a reader should not miss. */
-  --wrap: 52rem;
-
-  /* Two micro steps, and they are two different jobs, so the step is one the
-     eye can see: 12px for markers (labels, nav, meta rows, numbers) and 14px
-     for sentences (the "cannot see" captions, margin notes, footer prose).
-     12 and 14 are 2px apart, which clears the "nothing within a pixel" rule;
-     the earlier 12/12.48 pair did not, and read as one size doing three jobs.
-     Tracking stays at 0 on the labels: mono is this site's metadata face, used
-     for every piece of metadata on every page, so it is a system rather than a
-     costume on an ordinary label. The label is separated from the headings it
-     introduces by colour (ink-2), not by size or letter-spacing. */
-  --text-meta: 0.75rem;
-  --text-note: 0.875rem;
-}
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-html {
+  --bg: #0f0f0e;
+  --panel: #161614;
+  --text: #ecebe5;
+  --muted: #a8a69c;
+  --faint: #8f8d83;
+  --line: #282722;
+  --tick: #4a473d;
+  --accent: #f2a93b;
+  --accent-soft: rgba(242, 169, 59, 0.12);
+  --sans: 'Instrument Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'Fragment Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   color-scheme: dark;
-  -webkit-text-size-adjust: 100%;
-  scrollbar-color: var(--scroll-thumb) var(--paper);
+}
+:root[data-theme='light'] {
+  --bg: #f7f6f1;
+  --panel: #fffefb;
+  --text: #1a1915;
+  --muted: #535148;
+  --faint: #67655b;
+  --line: #e2dfd4;
+  --tick: #bfbbac;
+  --accent: #875000;
+  --accent-soft: rgba(135, 80, 0, 0.08);
+  color-scheme: light;
 }
 
-body {
-  margin: 0;
-  caret-color: var(--accent);
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--serif);
-  font-size: 1.0625rem;
-  line-height: 1.62;
-  font-optical-sizing: auto;
-  font-variant-numeric: oldstyle-nums proportional-nums;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { background: var(--bg); color: var(--text); font: 400 1rem/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+header.top, main, footer { width: min(100% - 40px, 680px); margin-inline: auto; }
+ul { list-style: none; }
+a { color: inherit; text-decoration-color: var(--tick); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { color: var(--accent); text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 12px; top: 12px; z-index: 10; background: var(--panel); padding: 8px 12px; }
 
-::selection {
-  background: var(--select-bg);
-  color: var(--select-ink);
-}
+/* header */
+header.top { display: flex; align-items: center; gap: 20px; padding: 20px 0; font-size: 0.9rem; }
+.mark { display: flex; align-items: center; gap: 10px; margin-right: auto; font-weight: 600; text-decoration: none; }
+.mark svg { width: 22px; height: 22px; }
+header nav { display: flex; gap: 18px; }
+header nav a { color: var(--muted); text-decoration: none; }
+header nav a:hover { color: var(--text); }
+.tools { display: none; gap: 8px; }
+.js .tools { display: flex; }
+.tools button { min-width: 32px; height: 30px; padding: 0 8px; font: 0.75rem var(--mono); color: var(--muted); background: none; border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+.tools button:hover { color: var(--text); border-color: var(--tick); }
 
-:focus-visible {
-  outline: 1px solid var(--accent);
-  outline-offset: 3px;
-}
+/* hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'head gauge' 'intro gauge' 'status gauge' 'links links' 'readouts readouts'; column-gap: 32px; padding-top: 44px; }
+.hero-head { grid-area: head; }
+.portrait { display: block; border-radius: 50%; object-fit: cover; margin-bottom: 18px; border: 1px solid var(--line); }
+h1 { font-size: clamp(2.1rem, 7vw, 3rem); line-height: 1.08; letter-spacing: -0.03em; font-weight: 600; }
+.tag { margin-top: 10px; font: 0.8rem var(--mono); color: var(--accent); }
+.intro { grid-area: intro; margin-top: 18px; font-size: 1.125rem; line-height: 1.6; max-width: 30em; }
+.status { grid-area: status; margin-top: 12px; font: 0.8rem var(--mono); color: var(--muted); }
+.dial { grid-area: gauge; width: 136px; text-align: center; font: 0.72rem/1.5 var(--mono); color: var(--muted); align-self: start; }
+.dial svg { display: block; width: 136px; height: 136px; }
+.dial line { stroke: var(--tick); stroke-width: 1; }
+.dial line.hour { stroke: var(--faint); }
+.dial line.major { stroke: var(--text); stroke-width: 1.6; }
+.dial text { fill: var(--faint); font: 8px var(--mono); text-anchor: middle; dominant-baseline: central; }
+.dial .needle { display: none; transform-origin: 60px 60px; }
+.js .dial .needle { display: inline; transition: transform 0.8s cubic-bezier(0.45, 0.05, 0.25, 1); }
+.dial .needle line { stroke: var(--accent); stroke-width: 2.2; stroke-linecap: round; }
+.dial .hub { fill: var(--accent); }
+.dial figcaption { margin-top: -14px; }
+.links { grid-area: links; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+.links a { display: inline-block; padding: 6px 15px; font-size: 0.875rem; text-decoration: none; border: 1px solid var(--line); border-radius: 999px; }
+.links a:hover { border-color: var(--accent); }
+.readouts { grid-area: readouts; display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 36px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+.readouts li { padding: 14px 14px 16px; border-left: 1px solid var(--line); }
+.readouts li:first-child { border-left: 0; }
+.readouts strong { display: block; font: 400 1.55rem/1.2 var(--mono); color: var(--accent); }
+.readouts span { display: block; margin-top: 6px; font-size: 0.76rem; line-height: 1.4; color: var(--muted); }
 
-/* ------------------------------------------------------------------ frame */
-
-.wrap {
-  width: 100%;
-  max-width: var(--wrap);
-  margin-inline: auto;
-  padding-inline: clamp(1.15rem, 4.5vw, 2.5rem);
-}
-
-.skip {
-  position: absolute;
-  left: -9999px;
-}
-.skip:focus {
-  left: 1rem;
-  top: 1rem;
-  z-index: 9;
-  padding: 0.5rem 0.75rem;
-  background: var(--paper-lift);
-  border: 1px solid var(--rule);
-  color: var(--ink);
-  font-family: var(--mono);
-  font-size: 0.78rem;
-}
-
-.head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.75rem 2rem;
-  padding-block: 1.6rem 1.1rem;
-  border-bottom: 1px solid var(--rule);
-}
-
-.brand {
-  font-family: var(--mono);
-  font-size: var(--text-meta);
-  letter-spacing: 0.015em;
-  color: var(--ink-2);
-  text-decoration: none;
-  /* a link you can hit with a thumb: 19px of text was the smallest target on the
-     site, and the nav beside it was the same */
-  display: inline-block;
-  padding-block: 0.65rem;
-}
-.brand:hover {
-  color: var(--ink);
-}
-
-.nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem 1.35rem;
-  font-family: var(--mono);
-  font-size: var(--text-meta);
-}
-.nav a {
-  display: inline-block;
-  padding-block: 0.65rem;
-  color: var(--ink-2);
-  text-decoration: none;
-}
-.nav a:hover {
-  color: var(--ink);
-}
-.nav a.here {
-  color: var(--accent);
-}
-
-main {
-  padding-block: clamp(2.4rem, 6vw, 4.2rem) clamp(3rem, 7vw, 5.5rem);
-}
-
-.foot {
-  padding-block: 1.6rem 3rem;
-  border-top: 1px solid var(--rule);
-}
-.foot p {
-  margin: 0 0 0.45rem;
-  font-size: var(--text-meta);
-  color: var(--ink-2);
-}
-.foot p.dim a {
-  display: inline-block;
-  padding-block: 0.6rem;
-  margin-block: -0.6rem;
-  /* the link inside that sentence is inline in running text, so the padding that
-     gives it a 40px target is taken back out of the layout with a negative
-     margin: the line box does not move, the thumb target does */
-}
-
-.foot p.dim {
-  color: var(--ink-3);
-  /* the footer sentence is prose, so it is set in the reading face at the note
-     size. Mono in the footer is kept for the address line, which is data. */
-  font-family: var(--serif);
-  font-size: var(--text-note);
-}
-.foot a {
-  color: inherit;
-}
-
-.foot .links {
-  margin: 0 0 0.5rem;
-}
-
-.links {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 1.1rem;
-  margin: 0.85rem 0 0;
-  padding: 0;
-  font-family: var(--mono);
-  font-size: var(--text-meta);
-}
-.links li {
-  margin: 0;
-}
-.links a {
-  display: inline-block;
-  padding-block: 0.65rem;
-  color: var(--ink-2);
-  text-decoration: none;
-}
-.links a:hover {
-  color: var(--ink);
-}
-
-/* ------------------------------------------------------------------ prose */
-
-.prose {
-  max-width: var(--measure);
-}
-
-.hero {
-  display: grid;
-  gap: 1.5rem;
-  max-width: 44rem;
-}
-
-.hero-side .kicker {
-  margin-top: 0;
-  /* this is the one line that says what he does, so it is a size up from the
-     footnote grey the same class gets under a page title */
-  color: var(--ink-2);
-  font-size: var(--text-note);
-}
-
-/* a page's own aside: it sits in the right margin beside the opening paragraph on
-   a wide screen, and folds into the column above it on a phone. Same mechanics as
-   a margin note, because the site already has one of those. */
-.page-aside {
-  float: right;
-  clear: right;
-  width: 13.5rem;
-  margin: 0.3rem 0 1.2rem 1.8rem;
-  padding-left: 0.75rem;
-  border-left: 1px solid var(--accent-dim);
-}
-.page-aside .aside-label {
-  margin: 0;
-  font-family: var(--mono);
-  font-size: var(--text-meta);
-  color: var(--ink-3);
-}
-.page-aside .links {
-  flex-direction: column;
-  gap: 0;
-  margin-top: 0.2rem;
-}
-
-@media (max-width: 1080px) {
-  .page-aside {
-    float: none;
-    width: auto;
-    margin: 1.1rem 0 1.6rem;
-    max-width: 28rem;
-  }
-}
-
-/* a 1440px screen left the right half of every page empty. On a wide screen the
-   one line saying what he does, and the links, sit in that margin; on a phone they
-   fold under the name, which is where a reader on a phone looks for them. */
-@media (min-width: 1080px) {
-  .hero {
-    grid-template-columns: minmax(0, 30rem) minmax(12rem, 1fr);
-    column-gap: 3rem;
-    align-items: start;
-    max-width: none;
-  }
-  .hero-side {
-    justify-self: end;
-    text-align: right;
-    padding-top: 0.6rem;
-  }
-  .hero-side .links {
-    justify-content: flex-end;
-  }
-}
-
-p {
-  margin: 0 0 1.1em;
-  text-wrap: pretty;
-}
-
-h1,
-h2,
-h3 {
-  font-weight: 400;
-  line-height: 1.15;
-  letter-spacing: -0.012em;
-  text-wrap: balance;
-}
-
-h2 {
-  font-size: 1.55rem;
-  margin: 3.2rem 0 0.6rem;
-}
-h3 {
-  font-size: 1.18rem;
-  margin: 2.2rem 0 0.5rem;
-}
-
-h2.label {
-  font-family: var(--mono);
-  font-size: var(--text-meta);
-  letter-spacing: 0;
-  /* ink-2, not ink-3: a label introduces the headings under it, so it has to
-     outrank them. At 12px it can no longer outrank them by size. */
-  color: var(--ink-2);
-  font-weight: 400;
-  margin: 3.4rem 0 0.9rem;
-  /* these were nowrap, which was fine for "The day job" and cut the dates off the
-     role line on the experience page at 390: a label can be a sentence */
-  text-wrap: normal;
-  overflow-wrap: break-word;
-}
-
-a {
-  color: inherit;
-  text-decoration-line: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.18em;
-  text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
-}
-a:hover {
-  text-decoration-color: var(--accent);
-  color: var(--ink-hover);
-}
-
-a.ext::after {
-  content: "\2197";
-  font-family: var(--mono);
-  font-size: 0.68em;
-  margin-left: 0.22em;
-  color: var(--ink-3);
-  text-decoration: none;
-}
-a.ext:hover::after {
-  color: var(--accent);
-}
-
-code,
-.mono {
-  font-family: var(--mono);
-  font-size: 0.82em;
-  font-variant-numeric: tabular-nums;
-}
-
-code {
-  background: var(--code-bg);
-  border: 0;
-  border-radius: 2px;
-  padding: 0.06em 0.3em;
-  font-size: 0.78em;
-  color: var(--code-ink);
-}
-
-/* the box a code block sits in, so the fade can be painted over the text */
-.code {
-  position: relative;
-  margin: 0 0 1.4rem;
-}
-.code pre {
-  margin: 0;
-}
-
-pre {
-  background: var(--paper-lift);
-  border: 1px solid var(--rule);
-  border-left: 2px solid var(--accent-dim);
-  padding: 0.9rem 1rem;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  margin: 0 0 1.4rem;
-  font-size: 0.82rem;
-  line-height: 1.55;
-}
-pre code {
-  background: none;
-  border: 0;
-  padding: 0;
-  font-size: 0.9rem;
-  color: var(--ink-2);
-}
-
-hr {
-  border: 0;
-  height: 1px;
-  background: var(--rule);
-  margin: 2.6rem 0;
-}
-
-blockquote {
-  margin: 1.8rem 0;
-  padding-left: 1.1rem;
-  border-left: 1px solid var(--accent-dim);
-  color: var(--ink-2);
-  font-style: italic;
-}
-
-ul,
-ol {
-  margin: 0 0 1.2rem;
-  padding-left: 1.15rem;
-}
-li {
-  margin: 0.32em 0;
-}
-li::marker {
-  color: var(--ink-3);
-  font-family: var(--mono);
-  font-size: 0.78em;
-}
-
-/* margin notes: a note sits beside the line it belongs to, and folds into the
-   text column on a narrow screen rather than disappearing */
-
-.snote {
-  float: right;
-  clear: right;
-  width: 13.5rem;
-  margin: 0.2rem 0 0.9rem 1.8rem;
-  padding-left: 0.75rem;
-  border-left: 1px solid var(--accent-dim);
-  font-family: var(--mono);
-  font-size: var(--text-note);
-  line-height: 1.55;
-  color: var(--ink-2);
-  text-align: left;
-  font-style: normal;
-}
-
-@media (min-width: 1080px) {
-  /* the note belongs in the empty right of the frame, not inside the 30rem column
-     where a right float squeezes the paragraph it annotates to half its width */
-  .snote {
-    margin-right: -20rem;
-  }
-}
-
-@media (max-width: 1080px) {
-  .snote {
-    float: none;
-    width: auto;
-    margin: 0.9rem 0 1.1rem;
-    max-width: 28rem;
-  }
-}
-
-/* ------------------------------------------------------------------ home */
-
-.site-name {
-  font-size: clamp(2.1rem, 7.6vw, 4rem);
-  line-height: 0.98;
-  letter-spacing: -0.028em;
-  font-weight: 360;
-  margin: 0;
-  max-width: 32ch;
-}
-
-.kicker {
-  font-family: var(--mono);
-  font-size: var(--text-meta);
-  color: var(--ink-3);
-  margin: 1.05rem 0 0;
-  letter-spacing: 0.015em;
-}
-
-main > p {
-  max-width: var(--measure);
-}
-
-.hero + p {
-  margin-top: 2.4rem;
-  font-size: 1.17rem;
-  line-height: 1.55;
-  max-width: 33rem;
-}
-.hero + p + p {
-  color: var(--ink-2);
-  max-width: 33rem;
-}
-
-.page-title {
-  font-size: clamp(1.9rem, 5vw, 2.6rem);
-  font-weight: 380;
-  letter-spacing: -0.02em;
-  margin: 0 0 1.8rem;
-}
-
-/* the list of work: a numbered index, not cards */
-
-.entries {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  counter-reset: entry;
-  max-width: 46rem;
-}
-
-.entries li {
-  counter-increment: entry;
-  display: grid;
-  grid-template-columns: 2.1rem 1fr;
-  column-gap: 1rem;
-  padding: 1.3rem 0 1.4rem;
-  border-top: 1px solid var(--rule);
-  margin: 0;
-}
-.entries li:last-child {
-  border-bottom: 1px solid var(--rule);
-}
-.entries li::before {
-  content: counter(entry, decimal-leading-zero);
-  font-family: var(--mono);
-  font-size: var(--text-meta);
-  color: var(--ink-3);
-  padding-top: 0.42rem;
-  font-variant-numeric: tabular-nums;
-}
-
-.entry {
-  grid-column: 2;
-  text-decoration: none;
+/* sections, divided by a speedometer scale */
+section { margin-top: 72px; scroll-margin-top: 16px; }
+section::before {
+  content: '';
   display: block;
+  height: 10px;
+  margin-bottom: 22px;
+  background:
+    repeating-linear-gradient(90deg, var(--tick) 0 1px, transparent 1px 8px) bottom left / 100% 5px no-repeat,
+    repeating-linear-gradient(90deg, var(--faint) 0 1px, transparent 1px 40px) bottom left / 100% 10px no-repeat;
 }
-.entry h3 {
-  font-size: 1.28rem;
-  margin: 0 0 0.15rem;
-  letter-spacing: -0.015em;
-}
-.entry:hover h3 {
-  color: var(--accent);
-}
-.entry .claim {
-  margin: 0;
-  color: var(--ink-2);
-  font-size: 1rem;
-  line-height: 1.5;
-  /* the same measure as the prose: a claim is a running line, and at 40rem it
-     ran to 88 characters on the home page. */
-  max-width: var(--measure);
-}
+h2 { display: flex; align-items: baseline; gap: 12px; margin-bottom: 22px; font-size: 1.3rem; font-weight: 600; letter-spacing: -0.01em; }
+h2 .num { font: 0.75rem var(--mono); color: var(--accent); }
+h2 .aside { margin-left: auto; font: 400 0.72rem var(--mono); letter-spacing: 0; color: var(--faint); }
+h3 { font-size: 1.02rem; font-weight: 600; }
+.label, h4 { font: 0.72rem/2.2 var(--mono); color: var(--faint); text-transform: uppercase; letter-spacing: 0.08em; }
 
-.entries .limit {
-  grid-column: 2;
-}
+.now li { display: grid; grid-template-columns: 112px 1fr; gap: 16px; padding: 14px 0; border-top: 1px solid var(--line); }
+.now li:first-child { padding-top: 0; border-top: 0; }
 
-.limit {
-  /* This was 14px italic in the footnote grey at the end of every block, which is
-     exactly where a reader stops reading, on a page whose whole argument is that a
-     claim is only as good as what it admits. It is a marked element now: a rule
-     down the left, the label in the accent, the sentence at reading size, and the
-     file it came from underneath. */
-  margin: 1.2rem 0 0;
-  padding: 0.1rem 0 0.1rem 0.9rem;
-  border-left: 2px solid var(--accent-dim);
-  max-width: 32rem;
-}
-.limit-what {
-  margin: 0;
-  font-family: var(--serif);
-  font-size: 1.02rem;
-  line-height: 1.5;
-  color: var(--ink-2);
-}
-.limit-what span {
-  font-family: var(--mono);
-  font-size: var(--text-meta);
-  color: var(--accent-text);
-  margin-right: 0.4em;
-}
-.limit-what span::after {
-  content: ":";
-}
-.limit-quote {
-  /* the repository's own sentence outranks the paraphrase above it, so it is ink
-     and italic while the paraphrase stays ink-2 */
-  margin: 0.5rem 0 0;
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: 1rem;
-  line-height: 1.5;
-  color: var(--ink);
-}
-.limit-from {
-  margin: 0.5rem 0 0;
-  font-size: var(--text-meta);
-  color: var(--ink-3);
-}
-.limit-where {
-  color: var(--ink-2);
-  text-decoration: none;
-  border-bottom: 1px solid var(--accent-dim);
-}
-.limit-where:hover {
-  color: var(--ink-hover);
-  border-bottom-color: var(--accent);
-}
+/* work timeline */
+.job { position: relative; padding: 0 0 30px 22px; border-left: 1px solid var(--line); }
+.job::before { content: ''; position: absolute; left: -4px; top: 9px; width: 7px; height: 7px; border-radius: 50%; background: var(--bg); border: 1px solid var(--accent); }
+.job:first-of-type::before { background: var(--accent); }
+.row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; }
+.dates { font: 0.72rem var(--mono); color: var(--faint); }
+.soft { font-weight: 400; color: var(--faint); }
+.role { margin: 2px 0 10px; font-size: 0.9rem; color: var(--muted); }
+summary { display: inline-block; margin-top: 12px; font: 0.76rem var(--mono); color: var(--accent); cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: '+ '; }
+details[open] > summary::before { content: '\2212  '; }
+h4 { margin: 16px 0 4px; font-weight: 400; }
+.points li { position: relative; margin-bottom: 8px; padding-left: 16px; font-size: 0.95rem; color: var(--muted); }
+.points li::before { content: ''; position: absolute; left: 0; top: 0.8em; width: 7px; height: 1px; background: var(--faint); }
+.edu { padding-left: 22px; font-size: 0.93rem; color: var(--muted); }
+.edu strong { color: var(--text); font-weight: 600; }
 
-/* On a wide screen the limit moves into the right of the frame, beside the claim it
-   qualifies, so the thing the page is actually about is visible without reading to
-   the bottom of the block. The article contains its own float. */
-.claim {
-  display: flow-root;
-}
-@media (min-width: 1080px) {
-  .claim .limit {
-    float: right;
-    clear: right;
-    width: 16rem;
-    max-width: none;
-    margin: 0.1rem 0 1.2rem 1.8rem;
-  }
-}
+/* projects */
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+.card { display: flex; flex-direction: column; gap: 8px; height: 100%; padding: 16px; font-size: 0.93rem; line-height: 1.5; text-decoration: none; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+.card:hover { color: inherit; border-color: var(--accent); }
+.card-name { font: 0.9rem var(--mono); color: var(--accent); }
+.card-meta { margin-top: auto; font: 0.7rem var(--mono); color: var(--faint); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.chips a { display: inline-block; padding: 5px 10px; font: 0.74rem var(--mono); color: var(--muted); text-decoration: none; border: 1px solid var(--line); border-radius: 6px; }
+.chips a:hover { color: var(--accent); border-color: var(--accent); }
+.note { margin-top: 20px; font-size: 0.93rem; color: var(--muted); }
+.note strong { color: var(--text); }
 
-/* ------------------------------------------------------------------ work */
+/* lists */
+.list { margin-top: 16px; }
+.list a { display: flex; flex-direction: column; padding: 12px 0; text-decoration: none; border-top: 1px solid var(--line); }
+.kicker { font: 0.72rem var(--mono); color: var(--faint); overflow-wrap: anywhere; }
+.title { font-size: 0.97rem; overflow-wrap: anywhere; }
+.list a:hover .title { color: var(--accent); }
+.sum { font-size: 0.88rem; color: var(--muted); }
+.more { display: inline-block; margin-top: 10px; font: 0.76rem var(--mono); }
 
-.work-item {
-  position: relative;
-  max-width: var(--measure);
-  border-top: 1px solid var(--rule);
-  padding-top: 2.2rem;
-  margin-top: 2.6rem;
-  scroll-margin-top: 2rem;
-}
-.work-item h2 {
-  margin: 0 0 0.1rem;
-  font-size: 1.62rem;
-}
-.work-item .claim {
-  font-style: italic;
-  color: var(--ink-2);
-  font-size: 1.12rem;
-  line-height: 1.45;
-  margin: 0 0 1.2rem;
-}
-.work-item .meta {
-  margin: 1.2rem 0 0;
-}
-.work-item .meta p {
-  margin: 0 0 0.3rem;
-  font-family: var(--mono);
-  font-size: var(--text-meta);
-  line-height: 1.6;
-  color: var(--ink-3);
-}
-.work-item .meta a {
-  color: var(--ink-2);
-}
+.toolbox div { display: grid; grid-template-columns: 124px 1fr; gap: 16px; padding: 11px 0; border-top: 1px solid var(--line); }
+.toolbox dd { font-size: 0.95rem; color: var(--muted); }
 
-/* on a wide screen the facts hang in the right margin, where they belong:
-   beside the thing they describe, not under it */
-@media (min-width: 1080px) {
-  .work-item .meta {
-    position: absolute;
-    top: 2.35rem;
-    left: calc(var(--measure) + 2.5rem);
-    width: 15rem;
-    margin: 0;
-  }
-}
+.off { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.off li { padding: 16px; border: 1px solid var(--line); border-radius: 10px; }
+.off strong { display: block; margin-bottom: 2px; font-weight: 600; }
+.off span { font-size: 0.9rem; color: var(--muted); }
 
-/* the row of links at the top of /work/: the page is long on a phone, and this is
-   the way to jump into it without scrolling */
+.lead { max-width: 18em; margin-bottom: 20px; font-size: 1.55rem; line-height: 1.35; letter-spacing: -0.015em; }
+.rows a { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 13px 0; text-decoration: none; border-top: 1px solid var(--line); }
+.rows span:last-child { font: 0.78rem var(--mono); color: var(--muted); text-align: right; overflow-wrap: anywhere; }
 
-.jump {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 1.1rem;
-  margin: 1.6rem 0 0.4rem;
-  padding-bottom: 0.4rem;
-  font-family: var(--mono);
-  font-size: var(--text-meta);
-}
-.jump a {
-  display: inline-block;
-  padding-block: 0.65rem;
-  color: var(--ink-2);
-  text-decoration: none;
-}
-.jump a:hover {
-  color: var(--accent);
-}
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 80px; padding: 24px 0 48px; border-top: 1px solid var(--line); font: 0.72rem var(--mono); color: var(--faint); }
 
-/* ------------------------------------------------------------------ record */
+/* inner pages */
+.page-head { padding-top: 36px; }
+.page-head p { margin-top: 12px; color: var(--muted); }
+.project { margin-top: 52px; scroll-margin-top: 16px; }
+.project h2 { margin-bottom: 6px; font: 1.15rem var(--mono); color: var(--accent); }
+.meta { margin-top: 4px; font: 0.72rem var(--mono); color: var(--faint); }
+.limit { margin-top: 10px; font-size: 0.93rem; color: var(--muted); }
+.limit .label { margin-right: 10px; }
+.prose > * + * { margin-top: 14px; }
+.prose ul { padding-left: 18px; list-style: disc; }
+.project .prose { margin-top: 12px; font-size: 0.95rem; color: var(--muted); }
+.about { margin-top: 22px; font-size: 1.08rem; }
+.post { margin-top: 28px; font-size: 1.05rem; }
+pre { overflow-x: auto; padding: 12px 14px; font: 0.76rem/1.6 var(--mono); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+code { font-family: var(--mono); font-size: 0.9em; overflow-wrap: anywhere; }
+pre code { overflow-wrap: normal; }
 
-.repo {
-  margin: 0 0 2.8rem;
-  max-width: 46rem;
-}
-.repo h3 {
-  font-family: var(--mono);
-  font-size: var(--text-meta);
-  font-weight: 400;
-  letter-spacing: 0.02em;
-  color: var(--ink-2);
-  margin: 0 0 0.55rem;
-}
-.repo h3 .n {
-  color: var(--ink-3);
-}
+/* résumé */
+.inline-links { display: flex; flex-wrap: wrap; gap: 4px 16px; font: 0.78rem var(--mono); }
+.print { display: none; margin-top: 18px; padding: 7px 16px; font: 0.85rem var(--sans); color: var(--text); background: none; border: 1px solid var(--tick); border-radius: 999px; cursor: pointer; }
+.js .print { display: inline-block; }
+.print:hover { border-color: var(--accent); }
+.resume section { margin-top: 48px; }
+.resume .job { padding-bottom: 24px; }
 
-.prs {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.prs li {
-  border-top: 1px solid var(--rule);
-  padding: 0.5rem 0;
-  margin: 0;
-  font-size: 0.98rem;
-  line-height: 1.45;
-}
-.prs li:last-child {
-  border-bottom: 1px solid var(--rule);
-}
-.prs a {
-  text-decoration: none;
-  color: var(--ink);
-  /* a long unbroken PR title wraps here instead of running off the page; there
-     is no overflow-x: clip to hide it any more, and hiding it was the bug. */
-  overflow-wrap: anywhere;
-}
-.prs a:hover {
-  text-decoration: underline;
-  text-decoration-color: var(--accent);
-}
-.prs .num {
-  color: var(--accent);
-  font-size: var(--text-meta);
-  margin-right: 0.5rem;
-  font-variant-numeric: tabular-nums;
-}
-
-/* ------------------------------------------------------------------ notes */
-
-.footnotes {
-  max-width: var(--measure);
-  margin-top: 3rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--rule);
-  font-size: 0.86rem;
-  color: var(--ink-2);
-}
-.footnotes ol {
-  padding-left: 1.1rem;
-}
-.footnotes li {
-  margin-bottom: 0.5rem;
-}
-.fn {
-  font-size: 0.72em;
-  line-height: 0;
-}
-.fn a,
-.fn-back {
-  text-decoration: none;
-  color: var(--accent);
-}
-.fn-back {
-  font-size: 0.9em;
-}
+/* command menu */
+#cmdk { width: min(92vw, 480px); margin: 12vh auto auto; padding: 0; color: var(--text); background: var(--panel); border: 1px solid var(--tick); border-radius: 12px; }
+#cmdk::backdrop { background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(3px); }
+#cmdk input { width: 100%; padding: 14px 16px; font: 1rem var(--sans); color: inherit; background: none; border: 0; border-bottom: 1px solid var(--line); outline: none; }
+#cmdk ul { max-height: 48vh; overflow: auto; padding: 6px; }
+#cmdk li > * { display: block; width: 100%; padding: 7px 10px; font: 0.92rem var(--sans); color: inherit; text-align: left; text-decoration: none; background: none; border: 0; border-radius: 6px; cursor: pointer; }
+#cmdk li.active > *, #cmdk li > *:hover { color: var(--accent); background: var(--accent-soft); }
+.hint { padding: 8px 16px; font: 0.68rem var(--mono); color: var(--faint); border-top: 1px solid var(--line); }
 
 @media (max-width: 620px) {
-  body {
-    font-size: 1.03125rem;
-  }
-  /* four nav items at the metadata size wrapped, leaving About alone on a second
-     line; a size down fits the row on the narrowest phone */
-  .nav {
-    gap: 0.85rem;
-    font-size: 0.72rem;
-  }
-  /* the trueline block is real output, so the lines are the program's and not
-     shortened to fit. A smaller size on a phone fits most of them, and the block
-     scrolls inside its own border for the long ones rather than running off the
-     page. Wrapping would destroy the column alignment, which is the evidence, so
-     instead the right edge fades: the text visibly continues, which is the only
-     thing that tells a thumb there is more. background-attachment: scroll keeps
-     the fade still while the code moves under it. */
-  pre {
-    font-size: 0.7rem;
-    padding: 0.75rem 0.6rem;
-  }
-  /* the text is real output and wrapping it would destroy the column alignment,
-     which is the evidence. So the right edge fades instead: an overlay above the
-     code, not a background behind it, because a background cannot fade text. The
-     1px inset leaves the card's own border visible. */
-  .code::after {
-    content: "";
-    position: absolute;
-    top: 1px;
-    right: 1px;
-    bottom: 1px;
-    width: 2.6rem;
-    background: linear-gradient(to right, rgba(20, 17, 13, 0), var(--paper-lift) 88%);
-    pointer-events: none;
-  }
-  /* the one line saying what he does has to stay on one line on a phone, and at
-     14px this sentence is a few pixels too wide for 390; the metadata size is
-     what the nav and the labels beside it already use */
-  .hero-side .kicker {
-    font-size: var(--text-meta);
-  }
-}
-@media (max-width: 400px) {
-  /* at 320 the one line saying what he does broke before "Chennai" and left a
-     dangling separator; a size down fits it on one line on the narrowest phone */
-  .hero-side .kicker {
-    font-size: 0.7rem;
-  }
-  pre code {
-    font-size: 0.82rem;
-  }
-  /* The console block on the home page is a shape rather than a transcript, so on a
-     phone it wraps instead of being cut off. It is the one block carrying the
-     study's real numbers, and it was clipped mid-word with nothing to say so. */
-  pre[data-lang="console"] {
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-    overflow-x: hidden;
-  }
-  .code-console::after {
-    display: none;
-  }
-  .entries li {
-    grid-template-columns: 1.6rem 1fr;
-    column-gap: 0.7rem;
-  }
-  .entries li::before {
-    padding-top: 0.5rem;
-  }
-  .head {
-    padding-block: 1.2rem 0.9rem;
-  }
+  header.top { gap: 14px; }
+  header nav { gap: 13px; }
+  .mark span, .tools button[data-cmdk-open] { display: none; }
+  .hero { grid-template-areas: 'head gauge' 'intro intro' 'status status' 'links links' 'readouts readouts'; column-gap: 12px; padding-top: 28px; }
+  .hero-head { align-self: center; }
+  .dial, .dial svg { width: 104px; }
+  .dial svg { height: 104px; }
+  .dial figcaption { margin-top: -10px; font-size: 0.68rem; }
+  .readouts { grid-template-columns: 1fr 1fr; }
+  .readouts li:nth-child(3) { border-left: 0; }
+  .readouts li:nth-child(n + 3) { border-top: 1px solid var(--line); }
+  section { margin-top: 56px; }
+  .cards, .off { grid-template-columns: 1fr; }
+  .now li, .toolbox div { grid-template-columns: 1fr; gap: 0; }
 }
 
-/* ------------------------------------------------------------------ print
-   Printed on white paper, the warm near-black palette printed as pale grey text on
-   nothing. This is the page as a document: black on white, the address of every
-   link written out, and no navigation or link rows. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
 
 @media print {
-  :root {
-    --paper: #ffffff;
-    --paper-lift: #f6f4f0;
-    --ink: #111111;
-    --ink-2: #333333;
-    --ink-3: #555555;
-    --ink-hover: #000000;
-    --rule: #c8c4bd;
-    --accent: #6b4e29;
-    --accent-text: #6b4e29;
-    --accent-dim: #b0a494;
-    --code-bg: #f2efe9;
-    --code-ink: #111111;
-    --select-bg: #e6e0d4;
-    --select-ink: #111111;
-  }
-  html {
-    color-scheme: light;
-  }
-  body {
-    background: #ffffff;
-    color: #111111;
-    font-size: 11pt;
-  }
-  .skip,
-  .nav,
-  .links,
-  .jump {
-    display: none;
-  }
-  a {
-    color: #111111;
-    text-decoration-color: var(--rule);
-  }
-  a.ext::after {
-    content: none;
-  }
-  a[href^="http"]::after,
-  a.ext[href^="http"]::after {
-    content: " (" attr(href) ")";
-    font-family: var(--mono);
-    font-size: 0.72em;
-    color: #555555;
-    text-decoration: none;
-  }
-  pre {
-    background: #f6f4f0;
-    border: 1px solid var(--rule);
-    page-break-inside: avoid;
-  }
-  .snote {
-    float: none;
-    width: auto;
-    margin: 0.7rem 0;
-    border-left: 1px solid var(--rule);
-  }
-  .work-item,
-  .repo {
-    page-break-inside: avoid;
-  }
-  h1,
-  h2,
-  h3,
-  h2.label {
-    page-break-after: avoid;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  a {
-    transition: color 0.12s ease, text-decoration-color 0.12s ease;
-  }
-}
-
-/* ------------------------------------------------------------------ the claims
-   The home page is a set of claims, and every claim carries the thing that settles
-   it. The receipt is the signature element: a line of mono under the claim, set on
-   the lifted paper so it reads as an attachment rather than as more prose. Where a
-   claim has nothing to run, the receipt says that instead. */
-
-.claim {
-  padding-block: 1.7rem 1.5rem;
-  border-top: 1px solid var(--rule);
-}
-.claim:last-child {
-  border-bottom: 1px solid var(--rule);
-}
-.claim-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.2rem 1.5rem;
-  max-width: var(--measure);
-}
-.claim-head h3 {
-  margin: 0;
-  font-size: 1.32rem;
-  font-weight: 400;
-  letter-spacing: -0.01em;
-}
-.claim-head h3 a {
-  color: var(--ink);
-  text-decoration: none;
-}
-.claim-head h3 a:hover {
-  color: var(--ink-hover);
-  text-decoration: underline;
-  text-underline-offset: 0.16em;
-}
-.claim-tag {
-  margin: 0;
-  font-size: var(--text-meta);
-  color: var(--ink-3);
-}
-.claim-line {
-  margin: 0.55rem 0 0;
-  max-width: var(--measure);
-  color: var(--ink-2);
-  font-size: 1.02rem;
-  line-height: 1.55;
-}
-
-.receipt {
-  margin: 0.9rem 0 0;
-  max-width: 44rem;
-  padding: 0.7rem 0.85rem;
-  background: var(--paper-lift);
-  border-left: 2px solid var(--accent-dim);
-}
-.receipt .cmd {
-  margin: 0;
-  font-size: var(--text-meta);
-  line-height: 1.6;
-  color: var(--code-ink);
-  overflow-wrap: anywhere;
-}
-.receipt .prompt {
-  color: var(--accent-text);
-  margin-right: 0.15rem;
-}
-.receipt .cmd-note {
-  margin: 0.35rem 0 0;
-  font-size: var(--text-note);
-  line-height: 1.55;
-  color: var(--ink-3);
-  font-family: var(--serif);
-}
-.receipt .cmd-note code {
-  font-family: var(--mono);
-  font-size: 0.92em;
-  color: var(--ink-2);
-}
-
-/* the live block. Two numbers, the moment they were read, and the query that read
-   them: the only part of the page that is different every time it is built. */
-.record {
-  margin: 1.6rem 0 0;
-  padding: 1.5rem 0 1.7rem;
-  border-block: 1px solid var(--rule);
-}
-.record-big {
-  margin: 0;
-  font-family: var(--serif);
-  font-size: 1.5rem;
-  color: var(--ink);
-}
-.record-big .n {
-  font-size: 2.6rem;
-  color: var(--accent-text);
-  letter-spacing: -0.02em;
-}
-.record-big .sep {
-  color: var(--ink-3);
-  margin-inline: 0.5rem;
-}
-.record-what {
-  margin: 0.4rem 0 0;
-  max-width: var(--measure);
-  color: var(--ink-2);
-  font-size: var(--text-note);
-}
-.record-repos {
-  margin: 1.1rem 0 0;
-  max-width: 44rem;
-  font-size: var(--text-meta);
-}
-.record-repos div {
-  display: grid;
-  grid-template-columns: 4.6rem minmax(0, 1fr);
-  gap: 0.9rem;
-  padding-block: 0.32rem;
-  border-bottom: 1px solid #1b1712;
-}
-.record-repos dt {
-  color: var(--ink-3);
-}
-.record-repos dd {
-  margin: 0;
-  font-family: var(--mono);
-  color: var(--ink-2);
-}
-
-/* The eight that are not on the front. This was nine identical blocks of claim,
-   receipt and limit, and the eye slid off it by the third: repetition at that length
-   reads as a wall rather than a list. It is a two-column list now, name and claim,
-   and the limits live at the top of the notes it links to. */
-.others {
-  list-style: none;
-  margin: 1.2rem 0 0;
-  padding: 0;
-  max-width: 46rem;
-  border-top: 1px solid var(--rule);
-}
-.others li {
-  margin: 0;
-  border-bottom: 1px solid var(--rule);
-}
-.others li > a {
-  display: grid;
-  grid-template-columns: 11.5rem minmax(0, 1fr);
-  gap: 0 1.4rem;
-  align-items: baseline;
-  padding: 0.72rem 0;
-  text-decoration: none;
-}
-.others .o-name {
-  font-family: var(--mono);
-  font-size: var(--text-meta);
-  color: var(--ink);
-}
-.others a:hover .o-name {
-  color: var(--accent);
-}
-.others .o-claim {
-  color: var(--ink-2);
-  font-size: 0.98rem;
-  line-height: 1.45;
-}
-@media (max-width: 620px) {
-  .others li > a {
-    grid-template-columns: 1fr;
-    gap: 0.15rem;
-    padding: 0.9rem 0;
-  }
-}
-
-@media (max-width: 620px) {
-  .record-big .n {
-    font-size: 2.1rem;
-  }
-  .record-repos div {
-    grid-template-columns: 4rem minmax(0, 1fr);
-    gap: 0.6rem;
-  }
-}
-
-/* the line that says the receipt was actually run, and what came back. It sits
-   inside the receipt because it is part of the same evidence, and it is the only
-   line in there that could not have been written without running the command. */
-.receipt .cmd-run {
-  margin: 0.55rem 0 0;
-  padding-top: 0.5rem;
-  border-top: 1px solid var(--rule);
-  font-size: var(--text-note);
-  line-height: 1.55;
-  color: var(--ink-2);
-}
-.receipt .cmd-run .when {
-  display: block;
-  font-size: var(--text-meta);
-  color: var(--accent-text);
-  margin-bottom: 0.15rem;
-}
-
-/* The three numbers of the day job, on the first screen: the page was text from
-   top to bottom until the receipts started, and this is the one place a figure
-   carries the argument better than a sentence. */
-.stats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 2.2rem;
-  margin: 1.4rem 0 0.4rem;
-  padding: 1.1rem 0 0;
-  border-top: 1px solid var(--rule);
-}
-.stats div {
-  margin: 0 0 0.6rem;
-}
-.stats dt {
-  font-family: var(--mono);
-  font-size: 1.5rem;
-  color: var(--accent-text);
-  letter-spacing: -0.01em;
-}
-.stats dd {
-  margin: 0.1rem 0 0;
-  font-size: var(--text-note);
-  color: var(--ink-2);
-  max-width: 12rem;
-  line-height: 1.4;
-}
-
-/* the limit, in the compact list of the eight: the sentence and its quotation stay,
-   the file line goes, because the note one click away has it in full */
-.limit-min {
-  margin: 0.55rem 0 0.2rem;
-  padding-left: 0.75rem;
-  border-left-width: 1px;
-  max-width: 34rem;
-}
-.limit-min .limit-what {
-  font-size: 0.94rem;
-  color: var(--ink-3);
-}
-.limit-min .limit-quote {
-  font-size: 0.94rem;
-  color: var(--ink-2);
-}
-.limit-min .limit-from {
-  display: none;
-}
-
-/* the kicker is one sentence, and it broke with the city alone on the last line */
-.kicker {
-  text-wrap: balance;
-}
-
-/* on the projects page the compact entries name the file their limit is read from,
-   so the link is checkable where the detail lives; the home list keeps it hidden */
-.limit-min-full .limit-from {
-  display: block;
-  margin-top: 0.3rem;
-  color: var(--ink-3);
+  :root, :root[data-theme] { --bg: #fff; --panel: #fff; --text: #000; --muted: #222; --faint: #444; --line: #bbb; --tick: #999; --accent: #000; }
+  @page { margin: 12mm 14mm; }
+  body, .label, h4, .dates, .inline-links { font-family: Arial, Helvetica, 'Liberation Sans', sans-serif; }
+  body { font-size: 10pt; line-height: 1.32; }
+  header.top, footer, #cmdk, .print, .skip, .no-print { display: none !important; }
+  header.top, main, footer { width: 100%; }
+  a { text-decoration: none; }
+  .page-head { padding-top: 0; }
+  .page-head p { margin-top: 2pt; }
+  h1 { font-size: 18pt; letter-spacing: 0; }
+  h2 { margin-bottom: 4pt; padding-bottom: 1pt; font-size: 11pt; border-bottom: 1px solid var(--line); }
+  h3 { font-size: 10.5pt; }
+  h4 { margin: 3pt 0 1pt; line-height: 1.4; }
+  .label, h4, .dates, .inline-links { font-size: 8.5pt; letter-spacing: 0; }
+  .resume section { margin-top: 8pt; }
+  .resume section::before { display: none; }
+  .resume .job { padding: 0 0 5pt; border: 0; }
+  .job::before { display: none; }
+  .role { margin: 0; font-size: 9.5pt; }
+  .points li { margin-bottom: 1pt; font-size: 10pt; }
+  .toolbox div { grid-template-columns: 78pt 1fr; gap: 8pt; padding: 0; border: 0; }
+  .toolbox dd { font-size: 10pt; }
+  .edu { padding-left: 0; font-size: 10pt; }
+  h2, h3, h4 { break-after: avoid; }
+  li { break-inside: avoid; }
 }

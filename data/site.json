@@ -1,0 +1,133 @@
+{
+  "name": "Phanindra Sai",
+  "full_name": "Phanindra Sai Bollarapu",
+  "tagline": "Analytics, product and applied AI",
+  "location": "Chennai, India",
+  "intro": "I work at Royal Enfield on dashboards, registration apps and AI agents. Outside work I build small tools that check whether software does what it says it does.",
+  "email": "",
+  "photo": "",
+  "resume": "",
+  "open_to": "",
+  "links": {
+    "github": "https://github.com/phanindrasai27",
+    "linkedin": "https://linkedin.com/in/phanindra-sai",
+    "x": "",
+    "notion": "https://phanindrasai.notion.site"
+  },
+  "updated": "January 2027",
+
+  "now": [
+    ["At work", "A multi-agent Field Visit System for Area Sales Managers, built in Microsoft Copilot Studio."],
+    ["On the side", "AI evals: checking claims that nothing currently tests. The latest run is docclaims, across 71 open-source repositories."],
+    ["Off hours", "The motorcycle, the gym, and films in a theatre."]
+  ],
+
+  "readouts": [
+    ["1,000+", "dealers use the dashboards"],
+    ["25+", "Power BI dashboards"],
+    ["{merged}", "PRs merged upstream"],
+    ["71", "repos graded by docclaims"]
+  ],
+
+  "work": [
+    {
+      "org": "Royal Enfield",
+      "org_note": "Eicher Motors",
+      "role": "Associate Consultant (Analyst)",
+      "place": "Chennai",
+      "from": "Aug 2024",
+      "to": "now",
+      "summary": "Power BI dashboards, Copilot Studio agents, and the product side of the UK and Germany registration apps.",
+      "groups": [
+        {
+          "title": "Agents",
+          "points": [
+            "Designed and built a multi-agent Field Visit System in Microsoft Copilot Studio for Area Sales Managers. An orchestrator coordinates Field Sales and Field Service data agents on Microsoft Fabric over MCP, captures meeting minutes into Dataverse, sends email through a Gmail connector and reads documents with AI Builder.",
+            "Built a Dealer Intelligence Agent on Power BI semantic models: plain language questions across the sales funnel, inventory ageing, targets, scorecards and finance tables for 1,000+ dealers."
+          ]
+        },
+        {
+          "title": "Dashboards and data",
+          "points": [
+            "Built 25+ Power BI dashboards on 25+ KPIs (product sales, service SLAs, retention, callbacks, the RE App and Wingman), used daily by 1,000+ dealers to find bottlenecks and track escalations.",
+            "Service job card dashboards with daily email alerts on turnaround time and SLA breaches, replacing manual tracking.",
+            "Databricks pipelines in Python and SQL with validation, anomaly checks and quality monitoring, built with the cloud and engineering teams.",
+            "Product analytics for the RE App and Wingman: DAU and MAU, churn signals, funnels, event telemetry and ride data.",
+            "Resolved 100+ support tickets across sales, service, spares and apparel."
+          ]
+        },
+        {
+          "title": "Product",
+          "points": [
+            "Product management for the Germany (SWR) and UK bike registration and warranty apps on Power Apps: requirements, PRDs and BRDs, user flows, API evaluation, Postman testing and fixes after launch.",
+            "Led the UK DVLA vehicle registration API integration (Azure APIM to Power Apps): wrote the API contracts and validated general and private registration flows across 8 VINs."
+          ]
+        }
+      ]
+    },
+    {
+      "org": "customerinsights.ai",
+      "org_note": "Novartis partner",
+      "role": "Data Steward Intern",
+      "place": "Hyderabad",
+      "from": "Apr 2024",
+      "to": "May 2024",
+      "summary": "Entity resolution and data validation for pharma analytics.",
+      "groups": [
+        {
+          "title": "",
+          "points": [
+            "Fuzzy matching and entity resolution in Python and Pandas to cluster hospital records across fragmented datasets.",
+            "Automated validation across sources with SQL, Python and Excel macros."
+          ]
+        }
+      ]
+    }
+  ],
+
+  "education": {
+    "school": "Vellore Institute of Technology, Chennai",
+    "degree": "Integrated M.Tech, Computer Science Engineering (Business Analytics)",
+    "year": "2024",
+    "score": "CGPA 8.0"
+  },
+
+  "certifications": [
+    "Generative AI Fundamentals",
+    "Computer Vision with Embedded Machine Learning",
+    "Data Analytics Essentials",
+    "Product Strategy (micro-certification)",
+    "Product Launches (micro-certification)"
+  ],
+
+  "building_intro": "The problem I care about is evals: knowing whether a model, or a piece of software, does what it claims. I work on it through small tools, fixes to other people's projects and writing up what I measure.",
+  "earlier": "Crop price forecasting with an R Shiny dashboard, leaf disease detection, chest X-ray classification with ResNet and Grad-CAM, and product prototypes in healthcare, pet care, crypto and real estate.",
+
+  "writing_links": [
+    {
+      "kind": "Paper",
+      "title": "docclaims: how much of a README does anything check?",
+      "summary": "71 repositories, graded claim by claim. Two of them run their own documentation as written.",
+      "url": "https://phanindrasai27.github.io/docclaims/"
+    }
+  ],
+
+  "toolbox": [
+    ["Analytics", "Power BI (DAX, RLS), Databricks, SQL, Tableau, Excel"],
+    ["AI and agents", "Copilot Studio, Fabric data agents, MCP, LangGraph, RAG, prompt design"],
+    ["ML", "Python, Pandas, scikit-learn, PyTorch, TensorFlow, Grad-CAM"],
+    ["Product", "PRDs and BRDs, API integration, Azure APIM, Power Apps, Postman, JIRA"]
+  ],
+
+  "off_clock": [
+    ["Ride", "The motorcycle."],
+    ["Train", "The gym."],
+    ["Watch", "Films, in a theatre."]
+  ],
+
+  "about": [
+    "I studied computer science with business analytics at VIT Chennai, did a short data steward internship working on pharma records, and joined Royal Enfield as an analyst in August 2024.",
+    "The work there covers dashboards, data pipelines, registration apps and, more recently, agents. I like the part where a messy operational question turns into something a dealer or a manager can act on.",
+    "Outside work I build small tools that check claims, send fixes to other people's projects, ride a motorcycle, go to the gym and watch films in a theatre."
+  ]
+}

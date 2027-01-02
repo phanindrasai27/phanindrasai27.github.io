@@ -1,83 +1,50 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Open source · Phanindra Sai Bollarapu</title>
-<meta name="description" content="Changes merged into other people’s projects, reviewed by their maintainers.">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0e0c0a">
+<title>Open source · Phanindra Sai</title>
+<meta name="description" content="Pull requests to other people’s projects.">
 <link rel="canonical" href="https://phanindrasai27.github.io/open-source/">
-<meta property="og:title" content="Open source · Phanindra Sai Bollarapu">
-<meta property="og:description" content="Changes merged into other people’s projects, reviewed by their maintainers.">
 <meta property="og:type" content="website">
+<meta property="og:title" content="Open source · Phanindra Sai">
+<meta property="og:description" content="Pull requests to other people’s projects.">
 <meta property="og:url" content="https://phanindrasai27.github.io/open-source/">
-<meta property="og:site_name" content="Phanindra Sai Bollarapu">
 <meta property="og:image" content="https://phanindrasai27.github.io/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Phanindra Sai Bollarapu · Analytics, product and applied AI · Chennai">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Open source · Phanindra Sai Bollarapu">
-<meta name="twitter:description" content="Changes merged into other people’s projects, reviewed by their maintainers.">
-<meta name="twitter:image" content="https://phanindrasai27.github.io/assets/og-image.png">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0f0f0e">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="preload" href="/assets/fonts/newsreader-roman.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="preload" href="/assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=e8b623fa">
+<script>(function(d){d.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')d.dataset.theme=t}catch(e){}})(document.documentElement)</script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to text</a>
-<header class="head wrap">
-  <a class="brand" href="/">Phanindra Sai Bollarapu</a>
-  <nav class="nav"><a href="/work/">Projects</a><a href="/experience/">Experience</a><a href="/open-source/" class="here" aria-current="page">Open source</a><a href="/about/">About</a></nav>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<a class="mark" href="/" aria-label="Phanindra Sai, home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7.5 24.5a12 12 0 1 1 17 0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M16 16l6.5-6.5" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="16" r="2.5" fill="var(--accent)"/></svg><span>phanindra sai</span></a>
+<nav aria-label="Main"><a href="/#work">Work</a><a href="/#building">Building</a><a href="/#writing">Writing</a><a href="/about/">About</a></nav>
+<div class="tools"><button type="button" data-cmdk-open aria-label="⌘K, open command menu">⌘K</button><button type="button" data-theme-toggle aria-label="Switch light or dark">◐</button></div>
 </header>
-<main id="main" class="wrap">
-<h1 class="page-title">Open source</h1>
-<p>This page is the other half of the work: changes to code other people own, merged by their maintainers. inspect_ai is the UK AI Security Institute’s evaluation framework, pypdf reads and writes PDFs, and FinancePy prices financial products.</p>
-<h2 class="label">Merged</h2>
-<div class="repo">
-  <h3>UKGovernmentBEIS/inspect_ai <span class="n">· 1</span></h3>
-  <ul class="prs">
-    <li><a href="https://github.com/UKGovernmentBEIS/inspect_ai/pull/7403"><span class="num mono">#7403</span> fix(read_file): read a relative name that looks like an awk assignment</a></li>
-  </ul>
-</div>
-<div class="repo">
-  <h3>py-pdf/pypdf <span class="n">· 3</span></h3>
-  <ul class="prs">
-    <li><a href="https://github.com/py-pdf/pypdf/pull/4653"><span class="num mono">#4653</span> ROB: Fall back to the endstream scan when /Length is not a number</a></li>
-    <li><a href="https://github.com/py-pdf/pypdf/pull/4651"><span class="num mono">#4651</span> ROB: Tolerate a trailer without /Size when cloning a reader</a></li>
-    <li><a href="https://github.com/py-pdf/pypdf/pull/4649"><span class="num mono">#4649</span> ROB: Raise PdfReadError when a content stream operand is an indirect reference</a></li>
-  </ul>
-</div>
-<div class="repo">
-  <h3>FinancePy-Org/FinancePy <span class="n">· 13</span></h3>
-  <ul class="prs">
-    <li><a href="https://github.com/FinancePy-Org/FinancePy/pull/687"><span class="num mono">#687</span> test(date): stop the unit tests leaking the global date format</a></li>
-    <li><a href="https://github.com/FinancePy-Org/FinancePy/pull/673"><span class="num mono">#673</span> fix(bond-frn): measure convexity against the discount margin</a></li>
-    <li><a href="https://github.com/FinancePy-Org/FinancePy/pull/601"><span class="num mono">#601</span> Run the tests on three operating systems and four Python versions</a></li>
-    <li><a href="https://github.com/FinancePy-Org/FinancePy/pull/600"><span class="num mono">#600</span> Default the forward rate between times to simple interest</a></li>
-    <li><a href="https://github.com/FinancePy-Org/FinancePy/pull/598"><span class="num mono">#598</span> Accept the contract coupon of a bond future as a percentage</a></li>
-    <li><a href="https://github.com/FinancePy-Org/FinancePy/pull/596"><span class="num mono">#596</span> fix(bond-annuity): prorate an ICMA short first period against the regular coupon period</a></li>
-    <li><a href="https://github.com/FinancePy-Org/FinancePy/pull/595"><span class="num mono">#595</span> fix(bond-perpetual): measure an ICMA short first period against the regular coupon period</a></li>
-    <li><a href="https://github.com/FinancePy-Org/FinancePy/pull/593"><span class="num mono">#593</span> Name last_fixing when a cap is valued inside an accrual period</a></li>
-    <li><a href="https://github.com/FinancePy-Org/FinancePy/pull/591"><span class="num mono">#591</span> fix(day-count): count a leap day in a middle year for ACT/365L</a></li>
-    <li><a href="https://github.com/FinancePy-Org/FinancePy/pull/590"><span class="num mono">#590</span> Use the Sobol sequence in the Longstaff-Schwartz pricer when asked</a></li>
-    <li><a href="https://github.com/FinancePy-Org/FinancePy/pull/589"><span class="num mono">#589</span> Raise when a curve fit does not converge</a></li>
-    <li><a href="https://github.com/FinancePy-Org/FinancePy/pull/584"><span class="num mono">#584</span> Use the first and penultimate coupon dates in the schedule</a></li>
-    <li><a href="https://github.com/FinancePy-Org/FinancePy/pull/573"><span class="num mono">#573</span> Keep every call, put and dividend that shares a convertible bond tree date</a></li>
-  </ul>
-</div>
-<h2 class="label">How to read this</h2>
-<p>Seventeen merged, read from GitHub on 2 January 2027. The counts are a snapshot and the links are the record: if a line here disagrees with the pull request, the pull request is right.</p>
-<p>Open changes are not listed here. An unmerged change is a claim I make, not one a maintainer has checked, and this page carries only the second kind. The <a href="https://github.com/phanindrasai27" class="ext" rel="noopener">GitHub profile</a> has all of them.</p>
-<p>Merged is the only thing counted. Thirteen of the seventeen were merged with no review written on the pull request, and four carry one; a missing review means none was recorded there, not that nobody looked.</p>
-<p>Two repositories were tried and left alone. sqlglot and hono keep pull requests to collaborators, so the patches sit on forks instead of in the queue.</p>
+<main id="main">
+<div class="page-head"><h1>Open source</h1><p>Pull requests to other people's projects, as of 2027-01-01.</p></div>
+<section><h2>Merged (17)</h2>
+<ul class="list"><li><a href="https://github.com/UKGovernmentBEIS/inspect_ai/pull/7403"><span class="kicker">UKGovernmentBEIS/inspect_ai #7403</span><span class="title">fix(read_file): read a relative name that looks like an awk assignment</span></a></li><li><a href="https://github.com/py-pdf/pypdf/pull/4653"><span class="kicker">py-pdf/pypdf #4653</span><span class="title">ROB: Fall back to the endstream scan when /Length is not a number</span></a></li><li><a href="https://github.com/py-pdf/pypdf/pull/4651"><span class="kicker">py-pdf/pypdf #4651</span><span class="title">ROB: Tolerate a trailer without /Size when cloning a reader</span></a></li><li><a href="https://github.com/py-pdf/pypdf/pull/4649"><span class="kicker">py-pdf/pypdf #4649</span><span class="title">ROB: Raise PdfReadError when a content stream operand is an indirect reference</span></a></li><li><a href="https://github.com/FinancePy-Org/FinancePy/pull/687"><span class="kicker">FinancePy-Org/FinancePy #687</span><span class="title">test(date): stop the unit tests leaking the global date format</span></a></li><li><a href="https://github.com/FinancePy-Org/FinancePy/pull/673"><span class="kicker">FinancePy-Org/FinancePy #673</span><span class="title">fix(bond-frn): measure convexity against the discount margin</span></a></li><li><a href="https://github.com/FinancePy-Org/FinancePy/pull/601"><span class="kicker">FinancePy-Org/FinancePy #601</span><span class="title">Run the tests on three operating systems and four Python versions</span></a></li><li><a href="https://github.com/FinancePy-Org/FinancePy/pull/600"><span class="kicker">FinancePy-Org/FinancePy #600</span><span class="title">Default the forward rate between times to simple interest</span></a></li><li><a href="https://github.com/FinancePy-Org/FinancePy/pull/598"><span class="kicker">FinancePy-Org/FinancePy #598</span><span class="title">Accept the contract coupon of a bond future as a percentage</span></a></li><li><a href="https://github.com/FinancePy-Org/FinancePy/pull/596"><span class="kicker">FinancePy-Org/FinancePy #596</span><span class="title">fix(bond-annuity): prorate an ICMA short first period against the regular coupon period</span></a></li><li><a href="https://github.com/FinancePy-Org/FinancePy/pull/595"><span class="kicker">FinancePy-Org/FinancePy #595</span><span class="title">fix(bond-perpetual): measure an ICMA short first period against the regular coupon period</span></a></li><li><a href="https://github.com/FinancePy-Org/FinancePy/pull/593"><span class="kicker">FinancePy-Org/FinancePy #593</span><span class="title">Name last_fixing when a cap is valued inside an accrual period</span></a></li><li><a href="https://github.com/FinancePy-Org/FinancePy/pull/591"><span class="kicker">FinancePy-Org/FinancePy #591</span><span class="title">fix(day-count): count a leap day in a middle year for ACT/365L</span></a></li><li><a href="https://github.com/FinancePy-Org/FinancePy/pull/590"><span class="kicker">FinancePy-Org/FinancePy #590</span><span class="title">Use the Sobol sequence in the Longstaff-Schwartz pricer when asked</span></a></li><li><a href="https://github.com/FinancePy-Org/FinancePy/pull/589"><span class="kicker">FinancePy-Org/FinancePy #589</span><span class="title">Raise when a curve fit does not converge</span></a></li><li><a href="https://github.com/FinancePy-Org/FinancePy/pull/584"><span class="kicker">FinancePy-Org/FinancePy #584</span><span class="title">Use the first and penultimate coupon dates in the schedule</span></a></li><li><a href="https://github.com/FinancePy-Org/FinancePy/pull/573"><span class="kicker">FinancePy-Org/FinancePy #573</span><span class="title">Keep every call, put and dividend that shares a convertible bond tree date</span></a></li></ul></section>
+<section><h2>Open (9)</h2>
+<ul class="list"><li><a href="https://github.com/Data-Engineering-for-Multimodal-AI/playbook-08-multimodal-mlops/pull/15"><span class="kicker">Data-Engineering-for-Multimodal-AI/playbook-08-multimodal-mlops #15</span><span class="title">Alert when a labeled batch scores far below the validation F1</span></a></li><li><a href="https://github.com/Data-Engineering-for-Multimodal-AI/playbook-08-multimodal-mlops/pull/14"><span class="kicker">Data-Engineering-for-Multimodal-AI/playbook-08-multimodal-mlops #14</span><span class="title">Exclude retraining windows from held-out test scores</span></a></li><li><a href="https://github.com/Data-Engineering-for-Multimodal-AI/playbook-08-multimodal-mlops/pull/13"><span class="kicker">Data-Engineering-for-Multimodal-AI/playbook-08-multimodal-mlops #13</span><span class="title">Reject invalid INS inputs at ingestion</span></a></li><li><a href="https://github.com/docling-project/docling-core/pull/1159"><span class="kicker">docling-project/docling-core #1159</span><span class="title">fix(validation): report a dangling reference instead of raising IndexError</span></a></li><li><a href="https://github.com/EleutherAI/lm-evaluation-harness/pull/4877"><span class="kicker">EleutherAI/lm-evaluation-harness #4877</span><span class="title">fix(metrics): give rolling perplexity and brier score a bootstrapped stderr</span></a></li><li><a href="https://github.com/promptfoo/promptfoo/pull/13778"><span class="kicker">promptfoo/promptfoo #13778</span><span class="title">fix(blobs): read media data URLs with the shared parser</span></a></li><li><a href="https://github.com/punkpeye/awesome-mcp-servers/pull/24080"><span class="kicker">punkpeye/awesome-mcp-servers #24080</span><span class="title">Add trueline: a retrieval regression gate for CI</span></a></li><li><a href="https://github.com/python-humanize/humanize/pull/585"><span class="kicker">python-humanize/humanize #585</span><span class="title">Space the unit in metric()'s scientific-notation fallback</span></a></li><li><a href="https://github.com/tox-dev/filelock/pull/1241"><span class="kicker">tox-dev/filelock #1241</span><span class="title">🐛 fix(strict-soft): honor explicit group permissions on new locks</span></a></li></ul></section>
 </main>
-<footer class="foot wrap">
-  <p class="mono">Chennai, India</p>
-  <ul class="links foot-links"><li><a class="ext" href="https://github.com/phanindrasai27">GitHub</a></li><li><a class="ext" href="https://www.linkedin.com/in/phanindra-sai">LinkedIn</a></li><li><a href="mailto:bollarapuphanindra1375645@gmail.com">Email</a></li></ul>
-  <p class="dim">Set in Newsreader and Fragment Mono. Markdown in, HTML out. No analytics, no cookies. <a href="/colophon/">Colophon</a></p>
+<footer>
+<span>Phanindra Sai Bollarapu, Chennai, India</span>
+<span>Updated January 2027 · <a href="/colophon/">Colophon</a></span>
 </footer>
+<dialog id="cmdk" aria-label="Command menu">
+<input type="text" placeholder="Jump to" aria-label="Filter the menu" autocomplete="off" spellcheck="false">
+<ul><li><a href="/">Home</a></li><li><a href="/#now">Now</a></li><li><a href="/#work">Work</a></li><li><a href="/#building">Building</a></li><li><a href="/#open-source">Open source</a></li><li><a href="/#writing">Writing</a></li><li><a href="/#off-the-clock">Off the clock</a></li><li><a href="/#contact">Contact</a></li><li><a href="/work/">All projects</a></li><li><a href="/experience/">Résumé, printable</a></li><li><a href="/about/">About</a></li><li><a href="/colophon/">Colophon</a></li><li><a href="/work/#docclaims">Project: docclaims</a></li><li><a href="/work/#trueline">Project: trueline</a></li><li><a href="/work/#precedent">Project: precedent</a></li><li><a href="/work/#undone">Project: undone</a></li><li><a href="https://linkedin.com/in/phanindra-sai">LinkedIn</a></li><li><a href="https://github.com/phanindrasai27">GitHub</a></li><li><button type="button" data-theme-toggle>Switch light or dark</button></li></ul>
+<p class="hint">↑ ↓ to move · Enter to open · Esc to close</p>
+</dialog>
+<script src="/assets/app.js?v=e8b623fa" defer></script>
 </body>
 </html>
