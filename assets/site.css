@@ -170,7 +170,8 @@ code { font-family: var(--mono); font-size: 0.9em; overflow-wrap: anywhere; }
 pre code { overflow-wrap: normal; }
 
 /* résumé */
-.inline-links { display: flex; flex-wrap: wrap; gap: 4px 16px; font: 0.78rem var(--mono); }
+.inline-links { display: flex; flex-wrap: wrap; gap: 6px 20px; font: 0.78rem var(--mono); }
+.inline-links a { display: inline-block; padding: 5px 0; min-height: 26px; }
 .print { display: none; margin-top: 18px; padding: 7px 16px; font: 0.85rem var(--sans); color: var(--text); background: none; border: 1px solid var(--tick); border-radius: 999px; cursor: pointer; }
 .js .print { display: inline-block; }
 .print:hover { border-color: var(--accent); }
@@ -185,6 +186,16 @@ pre code { overflow-wrap: normal; }
 #cmdk li > * { display: block; width: 100%; padding: 7px 10px; font: 0.92rem var(--sans); color: inherit; text-align: left; text-decoration: none; background: none; border: 0; border-radius: 6px; cursor: pointer; }
 #cmdk li.active > *, #cmdk li > *:hover { color: var(--accent); background: var(--accent-soft); }
 .hint { padding: 8px 16px; font: 0.68rem var(--mono); color: var(--faint); border-top: 1px solid var(--line); }
+
+/* colophon */
+.facts div { display: grid; grid-template-columns: 176px 1fr; gap: 16px; padding: 11px 0; border-top: 1px solid var(--line); }
+.facts dt { font-size: 0.95rem; }
+.facts dd { font-size: 0.92rem; color: var(--muted); }
+.swatch { display: inline-block; width: 9px; height: 9px; margin-right: 7px; border: 1px solid var(--tick); border-radius: 2px; }
+.bio { margin-top: 6px; padding: 14px 16px; font-size: 0.95rem; color: var(--muted); white-space: pre-line; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+.sources { grid-column: 1 / -1; margin-top: 12px; font-size: 0.82rem; color: var(--faint); }
+.sources a { color: var(--muted); }
+section > h3 { margin-top: 26px; }
 
 @media (max-width: 620px) {
   header.top { gap: 14px; }
@@ -201,6 +212,7 @@ pre code { overflow-wrap: normal; }
   section { margin-top: 56px; }
   .cards, .off { grid-template-columns: 1fr; }
   .now li, .toolbox div { grid-template-columns: 1fr; gap: 0; }
+  .facts div { grid-template-columns: 1fr; gap: 2px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

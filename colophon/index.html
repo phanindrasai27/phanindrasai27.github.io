@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Colophon · Phanindra Sai</title>
-<meta name="description" content="How this site is built.">
+<meta name="description" content="How this site is made, what it was checked against, and where the numbers come from.">
 <link rel="canonical" href="https://phanindrasai27.github.io/colophon/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Colophon · Phanindra Sai">
-<meta property="og:description" content="How this site is built.">
+<meta property="og:description" content="How this site is made, what it was checked against, and where the numbers come from.">
 <meta property="og:url" content="https://phanindrasai27.github.io/colophon/">
 <meta property="og:image" content="https://phanindrasai27.github.io/assets/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -19,7 +19,7 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=e8b623fa">
+<link rel="stylesheet" href="/assets/site.css?v=3b0b312d">
 <script>(function(d){d.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')d.dataset.theme=t}catch(e){}})(document.documentElement)</script>
 </head>
 <body>
@@ -30,13 +30,56 @@
 <div class="tools"><button type="button" data-cmdk-open aria-label="⌘K, open command menu">⌘K</button><button type="button" data-theme-toggle aria-label="Switch light or dark">◐</button></div>
 </header>
 <main id="main">
-<div class="page-head"><h1>Colophon</h1></div>
+<div class="page-head"><h1>Colophon</h1><p>How this site is made, what it was checked against, and where the numbers come from.</p></div>
+<section><h2>How it is built</h2>
 <div class="prose about">
-<p>One data file, a folder of Markdown and a small Node script with no dependencies. GitHub Actions rebuilds the pages on every change and once a day to refresh the open-source counts.</p>
-<p>Type is <a href="https://github.com/Instrument/instrument-sans">Instrument Sans</a> and Fragment Mono, served from this site. The dial in the header of the home page reads the time in Chennai.</p>
-<p>A little JavaScript runs the dial, the theme switch and the ⌘K menu. The pages read fine without it. No analytics, no cookies and no third-party requests.</p>
-<p><a href="https://github.com/phanindrasai27/phanindrasai27.github.io">Source on GitHub</a></p>
-</div>
+<p>One data file, one folder of Markdown and a small Node script with no dependencies. GitHub Actions rebuilds every page on a push to main and once a day, which is what keeps the open source counts current.</p>
+<p>The text lives in <code>data/site.json</code>. Projects are files in <code>content/work/</code> and posts in <code>content/writing/</code>. The script writes plain HTML at the repository root and GitHub Pages serves it. No framework, no build service, no third party requests.</p>
+<p>Type is <a href="https://github.com/Instrument/instrument-sans">Instrument Sans</a> and Fragment Mono, served from this site. The dial beside my name reads the time in Chennai.</p>
+<p>A little JavaScript runs the dial, the theme switch and the command menu. Every page reads fine without it.</p>
+<p><a href="https://github.com/phanindrasai27/phanindrasai27.github.io">Source on GitHub</a>, with <a href="https://github.com/phanindrasai27/phanindrasai27.github.io/blob/main/README.md">notes on changing anything</a>.</p>
+</div></section>
+<section id="numbers"><h2>Where the numbers come from</h2>
+<p class="note">Each figure on the home page, and the record behind it.</p>
+<dl class="facts"><div><dt>1,000+ dealers</dt><dd>The audience for the Royal Enfield dealer dashboards I built. My own work record: the dealer users the dashboards are published to, not a published figure.</dd></div><div><dt>25+ Power BI dashboards</dt><dd>Dashboards I built and still maintain at Royal Enfield. Counted from that work, not from a public list.</dd></div><div><dt>17 pull requests merged</dt><dd>A GitHub search anyone can run: is:pull-request author:phanindrasai27 is:merged. The daily build refreshes it and never drops below the saved count in data/oss.json.</dd></div><div><dt>71 repositories graded</dt><dd>The docclaims run across open-source repositories, recorded in that project.</dd></div><div><dt>100+ support tickets</dt><dd>Tickets I resolved across sales, service, spares and apparel at Royal Enfield. My own work record.</dd></div><div><dt>8 VINs</dt><dd>Vehicles used to test the DVLA registration flows end to end before launch. My own work record.</dd></div></dl>
+</section>
+<section><h2>What was checked</h2>
+<p class="note">Last full pass: 2 January 2027. Every page, in both themes.</p>
+<dl class="facts"><div><dt>Accessibility</dt><dd>axe-core on every page, both themes: 0 violations.</dd></div><div><dt>Performance</dt><dd>Lighthouse on every page, mobile and desktop: 100 in performance, accessibility, best practices and SEO.</dd></div><div><dt>Widths</dt><dd>Every page at 390px and 1200px: no sideways scroll.</dd></div><div><dt>Links</dt><dd>Every internal link and anchor resolves. Script errors: none.</dd></div></dl>
+</section>
+<section><h2>The design</h2>
+<h3>Colour</h3>
+<dl class="facts"><div><dt><span class="swatch" style="background:#0f0f0e"></span><code>bg</code></dt><dd><code>#0f0f0e</code> dark, <code>#f7f6f1</code> light. the page.</dd></div><div><dt><span class="swatch" style="background:#161614"></span><code>panel</code></dt><dd><code>#161614</code> dark, <code>#fffefb</code> light. cards, readouts, the command menu.</dd></div><div><dt><span class="swatch" style="background:#ecebe5"></span><code>text</code></dt><dd><code>#ecebe5</code> dark, <code>#1a1915</code> light. main text.</dd></div><div><dt><span class="swatch" style="background:#a8a69c"></span><code>muted</code></dt><dd><code>#a8a69c</code> dark, <code>#535148</code> light. secondary text.</dd></div><div><dt><span class="swatch" style="background:#8f8d83"></span><code>faint</code></dt><dd><code>#8f8d83</code> dark, <code>#67655b</code> light. labels and dates.</dd></div><div><dt><span class="swatch" style="background:#282722"></span><code>line</code></dt><dd><code>#282722</code> dark, <code>#e2dfd4</code> light. borders.</dd></div><div><dt><span class="swatch" style="background:#4a473d"></span><code>tick</code></dt><dd><code>#4a473d</code> dark, <code>#bfbbac</code> light. ruler and dial ticks.</dd></div><div><dt><span class="swatch" style="background:#f2a93b"></span><code>accent</code></dt><dd><code>#f2a93b</code> dark, <code>#875000</code> light. the needle, numbers, links on hover.</dd></div></dl>
+<h3>Type and spacing</h3>
+<dl class="facts"><div><dt>Text</dt><dd>Instrument Sans, 1rem at 1.65 line height. The intro is 1.125rem.</dd></div><div><dt>Name</dt><dd>2.1 to 3rem, weight 600, letter spacing -0.03em.</dd></div><div><dt>Labels</dt><dd>Fragment Mono, 0.72rem, uppercase, 0.08em spacing.</dd></div></dl>
+<dl class="facts"><div><dt>Column</dt><dd>680px wide, 20px side gutters.</dd></div><div><dt>Sections</dt><dd>72px apart, 56px on a phone. One breakpoint at 620px.</dd></div><div><dt>Corners</dt><dd>10px on boxes, fully round on link pills. No shadows and no gradients as decoration.</dd></div></dl>
+<p class="note">One motif, instruments: a tick scale between sections and a 24 hour dial. Nothing else is decoration. Only the needle moves, and it stops for anyone who prefers reduced motion.</p>
+</section>
+<section><h2>Bios and profile lines</h2>
+<p class="note">The same story in the lengths other places ask for, so the site, LinkedIn and GitHub say one thing.</p>
+<p class="label">One line</p>
+<div class="bio">Analyst at Royal Enfield who builds dashboards, agents and tools that check what software claims.</div>
+<p class="label">Short bio</p>
+<div class="bio">I am an analyst at Royal Enfield in Chennai. I build Power BI dashboards and Copilot Studio agents, and work on the product side of registration apps for the UK and Germany. Outside work I build small tools that check whether software does what it says it does.</div>
+<p class="label">Long bio, also the LinkedIn About</p>
+<div class="bio">I am an Associate Consultant (Analyst) at Royal Enfield in Chennai. My work covers Power BI dashboards used by 1,000+ dealers, a multi-agent Field Visit System and a Dealer Intelligence Agent in Microsoft Copilot Studio, Databricks pipelines, and product management for bike registration and warranty apps in the UK and Germany. Before this I was a data steward intern at customerinsights.ai, a Novartis partner, and I studied computer science with business analytics at VIT Chennai. Outside work I build small tools for AI evals and send fixes to other people's open-source projects.</div>
+<p class="label">LinkedIn headline</p>
+<div class="bio">Analyst at Royal Enfield | Power BI and product analytics | Copilot Studio agents | AI eval tools</div>
+<p class="label">GitHub bio</p>
+<div class="bio">Analyst at Royal Enfield. Building tools that check whether software does what it claims.</div>
+<p class="label">Email signature</p>
+<div class="bio">Phanindra Sai
+Analytics, product and applied AI
+https://phanindrasai27.github.io</div>
+</section>
+<section><h2>Privacy</h2>
+<div class="prose">
+<p>No phone number, home area, birthday, finances or health on this site. Nothing from my employer's systems, no dashboard screenshots and no dealer data. No analytics, no cookies and no third party requests.</p>
+<p>The only contact details are the ones listed on the home page.</p>
+</div></section>
+<section><h2>Upkeep</h2>
+<dl class="facts"><div><dt>Daily</dt><dd>The build refreshes the open source counts on its own.</dd></div><div><dt>Monthly</dt><dd>Update Now and the date in data/site.json.</dd></div><div><dt>Every quarter</dt><dd>Open the site on a phone and click every link.</dd></div><div><dt>Before applying anywhere</dt><dd>Print /experience/ and read it aloud.</dd></div></dl>
+</section>
 </main>
 <footer>
 <span>Phanindra Sai Bollarapu, Chennai, India</span>
@@ -44,9 +87,9 @@
 </footer>
 <dialog id="cmdk" aria-label="Command menu">
 <input type="text" placeholder="Jump to" aria-label="Filter the menu" autocomplete="off" spellcheck="false">
-<ul><li><a href="/">Home</a></li><li><a href="/#now">Now</a></li><li><a href="/#work">Work</a></li><li><a href="/#building">Building</a></li><li><a href="/#open-source">Open source</a></li><li><a href="/#writing">Writing</a></li><li><a href="/#off-the-clock">Off the clock</a></li><li><a href="/#contact">Contact</a></li><li><a href="/work/">All projects</a></li><li><a href="/experience/">Résumé, printable</a></li><li><a href="/about/">About</a></li><li><a href="/colophon/">Colophon</a></li><li><a href="/work/#docclaims">Project: docclaims</a></li><li><a href="/work/#trueline">Project: trueline</a></li><li><a href="/work/#precedent">Project: precedent</a></li><li><a href="/work/#undone">Project: undone</a></li><li><a href="https://linkedin.com/in/phanindra-sai">LinkedIn</a></li><li><a href="https://github.com/phanindrasai27">GitHub</a></li><li><button type="button" data-theme-toggle>Switch light or dark</button></li></ul>
+<ul><li><a href="/">Home</a></li><li><a href="/#now">Now</a></li><li><a href="/#work">Work</a></li><li><a href="/#building">Building</a></li><li><a href="/#open-source">Open source</a></li><li><a href="/#writing">Writing</a></li><li><a href="/writing/">Writing, all posts</a></li><li><a href="/#off-the-clock">Off the clock</a></li><li><a href="/#contact">Contact</a></li><li><a href="/work/">All projects</a></li><li><a href="/experience/">Résumé, printable</a></li><li><a href="/about/">About</a></li><li><a href="/colophon/">Colophon</a></li><li><a href="/work/#docclaims">Project: docclaims</a></li><li><a href="/work/#trueline">Project: trueline</a></li><li><a href="/work/#precedent">Project: precedent</a></li><li><a href="/work/#undone">Project: undone</a></li><li><a href="https://linkedin.com/in/phanindra-sai">LinkedIn</a></li><li><a href="https://github.com/phanindrasai27">GitHub</a></li><li><button type="button" data-theme-toggle>Switch light or dark</button></li></ul>
 <p class="hint">↑ ↓ to move · Enter to open · Esc to close</p>
 </dialog>
-<script src="/assets/app.js?v=e8b623fa" defer></script>
+<script src="/assets/app.js?v=3b0b312d" defer></script>
 </body>
 </html>
